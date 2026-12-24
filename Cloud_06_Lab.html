@@ -1,0 +1,253 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>클라우드 실습실 · 소프트웨어 개발 · 대학 수강신청</title>
+<style>
+:root{--ink:#1d223a;--sub:#555f78;--light:#f0f1ff;--deep:#5145b8;--blue:#6358d4;--ok:#07715d;--red:#b84027;--pale:#e6f6ef;--bd:#dfe2ef;--surface:#f4f5fb;--paper:#fff;--mid:#e5e8f6;--warm:#fff1e7;--mono:"Cascadia Mono",Consolas,monospace}
+*{box-sizing:border-box}body,button,input,select,textarea{font:15px/1.55 Pretendard,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans CJK KR",sans-serif;letter-spacing:-.025em;color:var(--ink)}body{margin:0;background:var(--surface);word-break:keep-all;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}button,select,input,textarea{background:var(--paper);border:1px solid var(--bd);border-radius:9px;padding:9px 14px;font-weight:600;max-width:100%}button,select{cursor:pointer}button{font-size:14px;display:inline-flex;justify-content:center;align-items:center;gap:7px;transition:background .15s}button:hover{background:var(--light);border-color:var(--blue)}button:disabled{opacity:.45;cursor:default}button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid #eea548;outline-offset:3px}
+h1,h2,h3,p,fieldset{margin:0}p{color:var(--sub)}h1{font-size:clamp(24px,2.2vw,32px);letter-spacing:-.055em;line-height:1.36}h2{font-size:18px;letter-spacing:-.04em}h3{font-size:16px}small,.fine{font-size:13px;color:var(--sub)}strong{font-weight:750}.line{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.split,.hdr{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap}.wrap{width:min(1180px,94%);margin:auto}header{background:var(--paper);border-bottom:1px solid var(--bd)}.hdr{min-height:70px;padding:11px 0}.hdr strong{font-size:18px}.hdr small{border-left:1px solid var(--bd);padding-left:13px}.logo{background:#5349ba;border-radius:11px;display:inline-flex;width:37px;height:37px;align-items:center;justify-content:center;color:#fff}.chip{color:var(--ok);background:var(--pale);padding:5px 10px;font-size:12px;border-radius:18px;font-weight:700}.chip:before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:6px;background:currentColor}nav{display:flex;gap:24px;overflow:auto;scrollbar-width:thin}nav button{padding:12px 2px 14px;white-space:nowrap;background:none;border-radius:0;border:0;border-bottom:3px solid transparent;font-weight:650;color:var(--sub)}nav button[aria-current=true]{border-color:var(--deep);color:var(--deep)}nav button b{font:700 13px var(--mono)}nav button[data-done=true] b{color:var(--ok)}nav button:last-child{margin-left:auto}.primary{color:white;background:var(--deep);border-color:var(--deep)}.primary:hover{background:#393294;color:white}.quiet{background:transparent;border-color:transparent;color:var(--sub)}.tag{color:var(--deep);font-weight:700;font-size:13px;letter-spacing:.045em}.intro{margin:26px 0 20px;display:flex;align-items:center;gap:18px;justify-content:space-between}.intro p{margin-top:6px}.intro .tag{margin-bottom:6px}.progress{width:142px;flex-shrink:0;font-size:13px;color:var(--sub)}.meter{height:7px;margin-top:8px;border-radius:7px;background:var(--mid);overflow:hidden}.meter i{display:block;border-radius:8px;background:var(--blue);height:100%;transition:width .25s}.grid{display:grid;grid-template-columns:minmax(0,1.98fr) minmax(300px,1fr);gap:18px}.panel,.mission,.rec{background:var(--paper);border:1px solid var(--bd);border-radius:16px;padding:23px;min-width:0}.panel{box-shadow:0 4px 13px #1c265006}.panel>*+*,.rec>*+*{margin-top:17px}.pills{display:flex;align-items:stretch;gap:4px;background:var(--surface);border-radius:11px;padding:4px}.pills button{flex:1;color:var(--sub);background:transparent;padding:8px;border:1px solid transparent}.pills button[aria-pressed=true]{color:var(--deep);background:var(--paper);border-color:var(--bd);box-shadow:0 2px 4px #1612300a}.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}.metric{padding:13px 15px;border-radius:10px;background:var(--surface)}.metric strong{display:block;font-size:clamp(21px,2vw,26px);line-height:1.45;letter-spacing:-.04em}.metric:first-child{background:var(--light);color:var(--deep)}.metric span{font-size:13px;color:var(--sub)}.bad,.bad b{color:var(--red)!important}.good{color:var(--ok)!important}.legend{display:flex;gap:14px;font-size:12px;font-weight:600;color:var(--sub)}.legend i{display:inline-block;width:10px;height:10px;background:var(--blue);border-radius:3px;margin-right:5px}.legend .req{border-radius:10px;background:none;border:2px solid var(--ok)}.legend .miss{background:#f29772}.chart{display:block;width:100%;font-family:inherit;overflow:visible}.chart text{font-size:13px;fill:var(--sub)}.chart .tick{cursor:pointer}.chart .tick:focus{outline:none}.chart .tick:focus .hl,.chart .tick:hover .hl{fill:var(--light);stroke:var(--deep)}.detail{padding:13px 15px;background:var(--surface);border-radius:10px;display:flex;align-items:center;gap:14px;font-size:14px}.detail>b{font:700 17px var(--mono);color:var(--deep)}.detail div{flex:1}.detail button{padding:6px 10px}.range{display:block;margin:20px 0}.range b{font-size:14px}.range output{font-weight:700;color:var(--deep)}input[type=range]{accent-color:var(--deep);display:block;width:100%;padding:0;margin:12px 0 6px;cursor:pointer}.rule{border-top:1px solid var(--bd);padding-top:15px}.hint{background:var(--light);padding:15px;border-radius:10px;font-size:14px;color:var(--ink)}.hint b{display:block;color:var(--deep);margin-bottom:4px}.hint.warn{background:var(--warm)}.hint.warn b{color:var(--red)}.hint.win{background:var(--pale)}.hint.win b{color:var(--ok)}.mission{display:flex;justify-content:space-between;align-items:center;gap:14px;margin-top:18px;padding:19px 22px}.mission p{margin-top:4px;font-size:14px}.mission button{flex:none}.mission b{color:var(--deep)}summary{font-size:14px;cursor:pointer;font-weight:650;color:var(--deep)}details p{font-size:14px;margin-top:10px}details{padding:14px 0}.tableWrap{overflow-x:auto}table{width:100%;font-size:14px;border-collapse:collapse;text-align:left}th,td{padding:12px 10px;border-bottom:1px solid var(--bd);vertical-align:middle}th{color:var(--sub);font-size:13px;background:var(--surface)}td:last-child{text-align:right;font-weight:700}td input{width:96px;text-align:right;padding:8px}input[type=number]{min-width:70px}.bill{display:flex;border-radius:8px;overflow:hidden;height:19px}.bill i{transition:width .2s}.sw{display:inline-block;width:10px;height:10px;margin-right:7px;border-radius:3px}.amount{font:bold 31px var(--mono);color:var(--deep)}.stretch{width:100%}.choices{display:grid;gap:10px}.choices button{text-align:left;justify-content:flex-start;padding:13px;line-height:1.6;font-size:15px}.choices button i{display:grid;place-items:center;min-width:28px;height:28px;background:var(--surface);font:600 14px var(--mono);border-radius:7px}.choices button.sel{border-color:var(--red);color:var(--red);background:var(--warm)}.choices button.right{border-color:var(--ok);color:var(--ok);background:var(--pale)}.steps{display:grid;gap:8px}.steps button{display:flex;text-align:left;justify-content:space-between;gap:7px}.steps .current{border-color:var(--blue);background:var(--light);color:var(--deep)}.steps b{color:var(--ok)}.log{display:grid;gap:7px;font-size:14px}.log div{display:flex;gap:10px;align-items:baseline}.log b{font:600 12px var(--mono);color:var(--sub)}.map{display:grid;grid-template-columns:1fr 28px 1fr 28px 1fr;align-items:center;text-align:center}.map div{background:var(--pale);padding:17px 6px;border:1px solid var(--bd);border-radius:12px}.map div.issue{background:var(--warm);color:var(--red)}.map b{display:block;font-size:18px;margin-top:6px}.map i{color:var(--sub);font-style:normal}.note{min-height:125px;resize:vertical;width:100%;font-weight:400}.recs{display:grid;grid-template-columns:1fr 1fr;gap:14px}.rec{break-inside:avoid}.rec>p{margin-top:8px}.rec b{color:var(--deep)}footer{font-size:13px;color:var(--sub);display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;border-top:1px solid var(--bd);margin:24px 0 0;padding:17px 0 34px}dialog{border:1px solid var(--bd);border-radius:16px;max-width:min(92vw,440px);background:var(--paper);color:var(--ink);padding:24px}dialog p{margin:10px 0 20px}dialog::backdrop{background:#11142e60}#status{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);padding:10px 18px;background:#242648;color:white;font-weight:600;border-radius:10px;z-index:3;max-width:90%;width:max-content}#status:empty{display:none}button:active{transform:translateY(1px)}[hidden]{display:none!important}.printonly{display:none}
+@media(max-width:900px){.grid{grid-template-columns:1fr}.intro{margin:20px 0}.panel,.rec{padding:18px}.hdr small{display:none}nav{gap:18px}.wrap{width:94%}.chart text{font-size:15px}}
+@media(max-width:610px){.progress,.hdr .chip{display:none}.hdr strong{font-size:15px}.hdr button{font-size:13px;padding:6px}.logo{width:31px;height:31px}.wrap{width:94%}.panel,.rec,.mission{padding:15px}.metric{padding:10px 6px}.metric span{font-size:11px}.metric strong{font-size:18px}.metrics{gap:5px}.mission,.detail{flex-wrap:wrap}.mission button{width:100%}.detail{gap:8px;padding:10px}.detail div{min-width:125px}.detail>b{font-size:14px}.recs{grid-template-columns:1fr}.chart text{font-size:21px}.intro p{font-size:14px}.pills button{padding:8px 5px;font-size:13px}.map b{font-size:14px}.map{grid-template-columns:1fr 16px 1fr 16px 1fr}.map small{font-size:11px}.legend{font-size:11px}.tableWrap table{min-width:480px}nav{gap:15px}nav button{font-size:13px}.hdr,.hdr .line{gap:7px}.hdr strong{letter-spacing:-.06em}h2{font-size:17px}}
+@media(prefers-color-scheme:dark){:root{--ink:#f3f2ff;--sub:#bec1da;--light:#303252;--deep:#b8b2ff;--blue:#998fff;--ok:#60d7bf;--red:#ffac85;--pale:#193e39;--bd:#373d5b;--surface:#14172a;--paper:#1e2239;--mid:#373854;--warm:#452b28;color-scheme:dark}.primary{color:#161829}}
+@media print{@page{size:A4;margin:16mm}body{background:white;color:#15172a}header,footer,.mission,#status,.noprint,.progress,#app{display:none!important}.printonly{display:block}.printonly h1{margin-bottom:20px}.printonly p,.printonly h2{margin:10px 0}.printonly p{white-space:pre-wrap}.rec{padding:15px}.rec p{font-size:13px}.wrap{width:100%}}
+.lesson{margin:5px 0 0;padding:14px 0}.lesson>div{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(255px,100%),1fr));gap:12px;margin:15px 0}.lesson section{border-top:2px solid var(--bd);padding:12px 6px}.lesson h3{font-size:15px}.lesson p{margin-top:6px;line-height:1.7}
+@media print{:root{color-scheme:light;--paper:white;--ink:#101827;--sub:#30394b;--bd:#c2c8d3;--deep:#344d8d}.rec{break-inside:avoid}}
+
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:9px}.tiles button{font-size:14px;text-align:left;line-height:1.5}.tiles button[aria-pressed=true]{border-color:var(--blue);color:var(--deep);background:var(--light)}
+.pair{display:grid;grid-template-columns:1fr auto;align-items:center;gap:8px;border-bottom:1px solid var(--bd);padding:10px 1px;font-size:14px}.pair label,.switch{cursor:pointer;display:flex;align-items:center;gap:10px}.switch{padding:11px 5px;border-bottom:1px solid var(--bd);font-size:14px}.switch input{width:19px;height:19px;flex:none;accent-color:var(--deep)}.switch b{display:block}.switch small{font-size:13px;display:block;color:var(--sub);line-height:1.6}.actions{display:flex;gap:9px;flex-wrap:wrap}.actions button{flex:1 1 auto}.ledger{padding:12px 16px;border-radius:10px;background:var(--surface);line-height:1.65;font-size:14px;display:grid;gap:5px}.ledger small{margin-right:12px;font-family:var(--mono);color:var(--sub)}.ledger strong{font-size:13px;color:var(--sub)}.bars{display:grid;gap:18px}.bar{display:grid;grid-template-columns:90px 1fr 64px;gap:8px;align-items:center;font-size:14px}.bar>div{position:relative;height:33px;display:grid;align-content:space-between;background:var(--surface);border-radius:6px;overflow:hidden}.bar i{height:15px;display:block;border-radius:0 5px 5px 0}.need{background:var(--blue)}.use{background:#15977f}.miss{background:#d45632}.key i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px}.key{font-size:13px;gap:18px}.bar b{text-align:right;font:600 14px var(--mono)}.bank{padding:12px;border:1px solid var(--bd);border-radius:12px}.bank>*+*{margin-top:10px}.line>small{color:var(--sub)}.block{width:100%}.stages{display:grid;gap:7px}.stage{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:10px;background:var(--surface);font-size:14px}.stage>span{font:600 12px var(--mono);color:var(--sub)}.stage>b{margin-right:auto}.stage strong{white-space:nowrap}.stage.pass{background:var(--pale)}.stage.fail{background:var(--warm)}.metric strong{overflow-wrap:anywhere}.map>div{min-width:0}.map{grid-template-columns:minmax(0,1fr) 22px minmax(0,1fr) 22px minmax(0,1fr)}.map b{overflow-wrap:anywhere}.finecopy{font-size:13px;line-height:1.65;color:var(--sub)}.wrap,.intro>*{min-width:0}h1{overflow-wrap:anywhere}.tag{word-break:normal}.rec p,#printout>p{white-space:pre-wrap;overflow-wrap:anywhere}
+@media(max-width:760px){.bar{grid-template-columns:65px 1fr 56px;font-size:12px}.bar b{font-size:12px}.metric strong{font-size:clamp(14px,4.2vw,19px)}.map b{font-size:14px}.map small,.metric span{font-size:12px}.tiles button{font-size:13px}.map{grid-template-columns:minmax(0,1fr) 16px minmax(0,1fr) 16px minmax(0,1fr)}.map div{padding:11px 2px}.stage{font-size:13px}.key{gap:8px}.intro h1{font-size:24px}.intro{align-items:flex-start}}
+@media print{.rec{padding:11px}.rec p{font-size:12px}#printout h1{font-size:23px}#printout h2{font-size:17px}#printout p{font-size:13px}}
+
+
+.grid{grid-template-columns:minmax(0,1.86fr) minmax(320px,1fr)}
+.grid .metric strong{font-size:clamp(18px,1.7vw,24px);font-variant-numeric:tabular-nums}
+.pixels{display:grid;grid-template-columns:repeat(20,1fr);gap:5px;margin:.9em 0}.pixels span{display:block;aspect-ratio:1.3;border-radius:4px;background:var(--mid)}.pixels .on{background:var(--blue)}.pixels .risk{background:var(--red)}.pixels .live{background:var(--ok)}
+.signals{display:flex;justify-content:space-between;position:relative;gap:4px;padding:5px 0}
+.signals:before{content:"";position:absolute;height:2px;left:5%;right:5%;top:16px;background:var(--bd)}
+.signals span{position:relative;font-size:12px;min-width:0;line-height:1.5;text-align:center;color:var(--sub);flex:1}
+.signals i{margin:0 auto 5px;display:block;border-radius:50%;border:6px solid var(--paper);background:var(--bd);height:23px;width:23px}
+.signals .past i{background:var(--ok)}.signals .now{font-weight:700;color:var(--deep)}.signals .now i{background:var(--blue);outline:1.5px solid var(--blue)}
+.metrics .metric{min-width:0;padding:.8em}.traces{display:grid;gap:.8em}.track{display:grid;grid-template-columns:90px 1fr 105px;gap:.75em;align-items:center;font-size:13px}
+.track div{background:var(--mid);border-radius:5px;overflow:hidden;height:14px}.track i{display:block;height:100%;transition:width .15s;background:var(--blue)}.track b{text-align:right;font-variant-numeric:tabular-nums}
+.track .green{background:#198671}.track .amber{background:#cd673e}
+.trace{background:var(--surface);border-radius:12px;overflow:hidden;padding:14px}.trace pre{font:14px/1.75 var(--mono);margin:0;white-space:pre-wrap;overflow-wrap:anywhere;color:var(--ink)}.trace b{display:block;color:var(--deep);margin-bottom:8px;font-size:13px}
+.trace .del{color:var(--red)}.trace .ins{color:var(--ok)}
+.route{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.route button{text-align:center;padding:10px 4px;font-size:14px}.route small{display:block;font:12px var(--mono);margin-bottom:.4em;color:var(--sub)}.route button[aria-pressed=true]{background:var(--light);border-color:var(--blue);color:var(--deep)}.grid .pills button{font-size:14px}
+.oplog{max-height:240px;overflow:auto}.oplog>div{padding:4px 0}.tableWrap th,.tableWrap td{font-variant-numeric:tabular-nums}.rec:last-child{grid-column:1/-1}
+#work .actions button:disabled{cursor:default}.graph6{width:100%;display:block}.graph6 text{font-family:inherit;fill:var(--sub);font-size:13px}.track div,.panelfix{min-width:0}.choice6{display:block;margin:0;font-size:14px}.choice6 select{margin-top:6px;width:100%;padding:.6em;border-radius:8px;border:1px solid var(--bd);background:var(--paper);color:inherit}
+#result h2:not(:first-child){margin-top:1.5em}
+@media(max-width:940px){.grid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:640px){.grid .metrics .metric{padding:.65em .4em}.grid .metric strong{font-size:clamp(14px,4.4vw,18px)}.grid .metric span{font-size:12px}.track{grid-template-columns:67px minmax(20px,1fr) 88px;font-size:12px}.pixels{gap:3px;grid-template-columns:repeat(10,1fr)}.pixels span{aspect-ratio:2}.trace pre{font-size:12px}.signals span{font-size:11px}.grid .pills button{font-size:12px}.route button{font-size:12px}.graph6 text{font-size:17px}#tabs{scroll-padding-inline:12px}}
+@media print{.rec:last-child{grid-column:1/-1}#printout h1{margin-bottom:0}#printout .rec{padding:10px;margin:0}#printout .rec p{margin-top:6px}}
+
+.waitMini{margin-top:14px;padding:16px 22px;background:var(--paper);border:1px solid var(--bd);border-radius:15px;font-size:14px;line-height:1.7}
+.waitMini summary{cursor:pointer;color:var(--deep);font-weight:750}
+.waitMini p{margin:10px 0}
+.waitMini input{width:100%;margin:8px 0 18px;accent-color:var(--deep)}
+.waitMini output{color:var(--deep);font-weight:700}
+.waitLine{display:grid;grid-template-columns:120px 1fr 100px;align-items:center;gap:10px;margin:12px 0}
+.waitLine b{text-align:right;color:var(--ok);font-variant-numeric:tabular-nums}
+.waitLine>div{position:relative;height:22px;border-radius:4px;background:var(--surface)}
+.waitLine i{display:block;position:absolute;top:0;bottom:0}
+.waitCpu{left:0%;width:.98%;background:var(--blue)}.waitSpan{left:.98%;width:97.06%;background:repeating-linear-gradient(135deg,#e6e7f6,#e6e7f6 5px,#d0d4e7 5px,#d0d4e7 8px)}
+.waitLine .markerB{border-left:2px dashed var(--ink);top:-5px;bottom:-5px}
+.waitLine .bRun{width:.98%;min-width:3px;background:var(--ok)}
+.waitMini small{font-size:13px;color:var(--sub)}
+.waitMini #diffWait{padding:12px;background:var(--pale);color:var(--ok);border-radius:9px;margin-bottom:0}
+@media(max-width:670px){.waitMini{padding:14px}.waitLine{grid-template-columns:1fr 1fr;gap:5px}.waitLine>div{grid-area:2/1/3/3}}
+@media print{.waitMini{display:none}}
+</style></head>
+<body><header><div class="wrap"><div class="hdr"><div class="line"><span class="logo"><svg viewBox="0 0 32 32" width="26" height="26" stroke="currentColor" fill="none" stroke-width="1.9" stroke-linecap="round"><path d="M10 24C0 24 1 12 9 12C11 3 23 3 24 13C32 13 32 24 24 24Z"/><path d="M12 19v-2m4 2v-7m4 7v-4"/></svg></span><strong>클라우드 실습실</strong><small>제6장　/　소프트웨어 개발 · 대학 수강신청</small></div><div class="line"><span class="chip">모의 환경 · 실제 과금 없음</span><button id="reset" aria-label="전체 실습 초기화">↺　처음부터</button></div></div><nav id="tabs" aria-label="실습 선택"></nav></div></header>
+<main class="wrap"><div id="app"></div><div id="printout" class="printonly"></div><footer><span>제6장 소프트웨어 개발　·　합성 데이터 사용 · 외부 연결 없음</span><span id="saved"></span></footer></main>
+<dialog id="confirm"><h2>처음부터 다시 실습할까요?</h2><p>현재 설정과 다섯 활동의 기록, 작성한 제안서가 모두 지워집니다.</p><div class="line"><button onclick="by('confirm').close()">취소</button><button class="primary" id="clear">전부 초기화</button></div></dialog>
+<div role="status" id="status"></div>
+<script>
+'use strict';
+const by=id=>document.getElementById(id),n=x=>x.toLocaleString('ko-KR',{maximumFractionDigits:2}),money=x=>n(x)+'원',esc=s=>s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;'), key='cloudcampus06-v1';
+let st=initial(),tab=0,timer=null,noticeTimer;
+try{let old=JSON.parse(localStorage.getItem(key));if(old&&old.records?.length===5&&old.answers?.length===8)st=Object.assign(initial(),old)}catch{}
+function save(){try{localStorage.setItem(key,JSON.stringify(st));by('saved').textContent='이 브라우저에 자동 저장됨'}catch{by('saved').textContent='현재 창에서만 유지 · 보고서를 내려받으세요'}}
+function say(t){by('status').textContent=t;clearTimeout(noticeTimer);noticeTimer=setTimeout(()=>by('status').textContent='',2400)}
+function nav(){by('tabs').innerHTML=labels.map((v,i)=>'<button data-done="'+!!st.records[i]+'" aria-current="'+(tab===i)+'" onclick="setTab('+i+')"><b>'+(st.records[i]?'✓':i==5?'▤':'0'+(i+1))+'</b>'+v+'</button>').join('');let x=by('tabs').querySelector('[aria-current=true]');if(x.offsetLeft+x.offsetWidth>innerWidth||by('tabs').scrollLeft)x.scrollIntoView({block:'nearest',inline:'nearest'})}
+function progress(){let c=st.records.filter(Boolean).length;return '<div class="progress">기록 완료　<b>'+c+' / 5</b><div class="meter"><i style="width:'+20*c+'%"></i></div></div>'}
+function connect(i){if(i===5)return '';let [name,entries]=guide[i];return '<details class="lesson"><summary>개념 연결　·　'+name+'</summary><div>'+entries.map(([t,s])=>'<section><h3>'+t+'</h3><p>'+s+'</p></section>').join('')+'</div></details>'}
+function metric(name,val,c=''){return '<div class="metric"><span>'+name+'</span><strong class="'+c+'">'+val+'</strong></div>'}
+function msg(h,t,c=''){return '<div class="hint '+c+'"><b>'+h+'</b>'+t+'</div>'}
+function mission(t,pass){by('task').innerHTML='<div class="mission"><div><b>'+(pass?'목표 달성':'실습 목표')+'</b><p>'+t+'</p></div><button class="primary" id="record" '+(pass?'':'disabled')+' onclick="record()">결과 기록 후 다음　→</button></div>'}
+function slide(id,name,min,max,step,val,unit,fn){return '<label class="range"><span class="split"><b>'+name+'</b><output id="'+id+'Out">'+n(val)+unit+'</output></span><input aria-label="'+name+'" type="range" min="'+min+'" max="'+max+'" step="'+step+'" id="'+id+'" value="'+val+'" oninput="st.'+id+'=+this.value;by(\''+id+'Out\').textContent=n(st.'+id+')+\''+unit+'\';'+fn+'();save()"><span class="split fine"><span>'+min+unit+'</span><span>'+max+unit+'</span></span></label>'}
+function pills(a,index,fn){return '<div class="pills">'+a.map((k,i)=>'<button aria-pressed="'+(i===index)+'" onclick="'+fn+'('+i+')">'+k+'</button>').join('')+'</div>'}
+function stop(){clearInterval(timer);timer=null;if(by('play'))by('play').textContent='▷ 재생'}
+
+let pending='';
+function base(){return {answers:Array(8).fill(-1),q:0,records:['','','','',''],memo:''}}
+function setTab(i){stop();tab=i;nav();by('app').innerHTML='<div class="intro"><div><div class="tag">'+(i===5?'REPORT':'실습 0'+(i+1)+'　/　'+refs[i])+'</div><h1>'+titles[i]+'</h1><p>'+descriptions[i]+'</p></div>'+progress()+'</div><div id="work"></div><div id="task"></div>'+connect(i);draw();window.scrollTo(0,0)}
+function draw(){stop();pending='';[first,second,third,fourth,fifth,report][tab]();save()}
+function ready(t,pass,s){pending=pass?s:'';mission(t,!!pass)}
+function record(){if(!pending||by('record').disabled)return;st.records[tab]=pending;save();say('실습 0'+(tab+1)+' 결과를 기록했습니다.');setTab(tab+1)}
+function layout(l,r){by('work').innerHTML='<div class="grid"><section class="panel" id="result" aria-live="polite">'+l+'</section><section class="panel">'+r+'</section></div>'}
+const h=s=>'<h2>'+s+'</h2>', sub=s=>'<div class="finecopy">'+s+'</div>', met=(...m)=>'<div class="metrics">'+m.map(x=>metric(...x)).join('')+'</div>',btn=(label,fn,active=true,primary=true)=>'<button '+(primary?'class="primary" ':'')+(active?'':'disabled ')+'onclick="'+fn+'">'+label+'</button>',act=(...b)=>'<div class="actions">'+b.join('')+'</div>',ok=v=>v?'good':'bad', set=(k,v)=>{st[k]=v;draw()};
+function checks(items,key,cb='change'){return '<div>'+items.map(([t,s],i)=>'<label class="switch"><input type="checkbox" '+(st[key][i]?'checked':'')+' onchange="'+cb+'(\''+key+'\','+i+',this.checked)"><span><b>'+t+'</b><small>'+s+'</small></span></label>').join('')+'</div>'}
+function change(key,i,v){st[key][i]=v;draw()}
+function gridBtns(items,sel,fn,done=[]){return '<div class="tiles">'+items.map((t,i)=>'<button aria-pressed="'+(i===sel)+'" onclick="'+fn+'('+i+')">'+(done[i]?'✓　':(i+1)+'. ')+t+'</button>').join('')+'</div>'}
+function stages(items,values,empty=false,words=['통과','보완']){return '<div class="stages">'+items.map((s,i)=>'<div class="stage '+(empty?'':values[i]?'pass':'fail')+'"><span>0'+(i+1)+'</span><b>'+s+'</b><strong class="'+(empty?'':ok(values[i]))+'">'+(empty?'대기':values[i]?words[0]:words[1])+'</strong></div>').join('')+'</div>'}
+function map(items){return '<div class="map">'+items.map(([t,v,f])=>'<div class="'+(f?'issue':'')+'"><small>'+t+'</small><b>'+v+'</b></div>').join('<i>→</i>')+'</div>'}
+function ledger(items,t='실행 기록'){return '<div class="ledger"><strong>'+t+'</strong>'+(items.length?items.map((s,i)=>'<div><small>'+String(i+1).padStart(2,'0')+'</small>'+esc(s)+'</div>').join(''):'아직 실행한 기록이 없습니다.')+'</div>'}
+function initial(){return Object.assign(base(),defaults())}
+
+
+const labels=['기능 출시','요청 처리','중복 신청','점진적 전환','Git과 배포','실습 보고서'];
+const refs=['57~59절','61~62절','63절','64~66절','60 · 67절'];
+const titles=['5,000명에게 대기자 기능을 바로 열어도 될까?','수강신청 요청은 어디에서 밀릴까?','신청 버튼을 세 번 누르면 세 자리가 줄어들까?','40개 기능 중 하나를 먼저 옮겨 보자','고친 코드가 운영 환경에 도달했을까?','다섯 가지 실험과 운영 제안서'];
+const descriptions=['개발 환경에서 확인한 코드를 서버에 배포하세요. 일부 학생에게만 공개한 후 오류율에 따라 다음 결정을 내립니다.','같은 요청을 스레드 풀과 이벤트 루프로 처리하고, 백프레셔를 켰을 때 대기가 어디로 이동하는지 비교하세요.','한 학생이 한 과목에 신청합니다. 보호 장치를 바꾸고 같은 ID의 재전송과 새 ID의 신청 결과를 대조하세요.','먼저 독립적인 기능 하나를 분리합니다. 기존 서비스와 결과를 비교해 결함을 고치고 전환 후 학생의 불편이 줄었는지 확인하세요.','오픈 소스 신청 모듈을 개선합니다. 변경 이력과 검사 결과를 보면서 원격 저장소에 제안하고 배포할 버전을 선택하세요.','각 실습에서 마지막으로 기록한 결과가 표시됩니다. 미기록 활동으로 돌아가 실험하거나 결과를 갱신할 수 있습니다.'];
+const guide=[
+ ['배포와 출시의 구분',[['개발과 운영 환경','개발팀 한 명으로는 동시 신청 시 발생하는 결함이 드러나지 않을 수 있습니다. 이 모형은 운영 부하와 중복 처리를 시험합니다.'],['링과 카나리','개발팀과 학사팀을 먼저 거치는 것은 링 배포의 예입니다. 전체 5,000명 중 일부에게 열고 실패율을 관찰한 뒤 확대합니다.'],['KISS와 복구','이 사례는 플래그 한 곳에서 경로를 바꿉니다. 이상 시 기존 기능으로 복귀하되 이미 저장된 데이터의 처리 여부는 별도로 확인합니다.']]],
+ ['스레드와 백프레셔 모형',[['블로킹 방식','가상 요청 하나가 500ms 동안 스레드를 점유합니다. 스레드 100개가 초당 200건을 시작·완료할 수 있다고 가정합니다. 서버의 큐는 충분히 큽니다.'],['반응형 방식','코어 4개에 이벤트 루프 4개를 놓고 요청당 CPU 작업 5ms와 비동기 대기 495ms를 가정합니다. 충분한 동시 입출력 슬롯이 있을 때 연산 한도는 초당 800건입니다. 두 방식 모두 DB의 한도를 추가로 적용합니다.'],['피드백','백프레셔를 켜면 매초 소비 가능한 양만 전달하고 나머지는 생산자 쪽에 보류합니다. 드롭이나 재시도는 없으며 모든 수치는 초 단위 정상 상태의 교육용 계산입니다.']]],
+ ['요청과 업무 규칙',[['요청 ID','한 번의 신청을 재시도할 때는 같은 식별자를 보냅니다. 이 실습은 저장에 성공한 ID를 공유 저장소에 기록합니다.'],['학생과 과목','다른 ID로 같은 과목을 신청하는 경우에는 별도 업무 규칙이 필요합니다. 이 모형에서는 한 학생이 같은 과목을 한 번만 신청할 수 있습니다.'],['TTL과 처리 기록','생성 후 300초가 되면 만료로 판정합니다. 만료 검사를 먼저 하며 신규 ID라도 만료되면 저장하지 않습니다. 병렬 서버에서는 원자적인 저장과 고유 제약이 추가로 필요합니다.']]],
+ ['스트랭글러 패턴과 린 QA',[['범위 결정','이번에 선택한 한 기능만 옮깁니다. 다른 39개 업무의 요청 경로는 바뀌지 않습니다.'],['검증 시점','예외 입력에서 동작이 다르면 새 서비스로 바꾸기 전에 피드백을 받습니다. 린 QA는 설계, 구현, 운영까지 결과를 계속 돌려줍니다.'],['사용자 경험','개선이 실제 사용자에게 미치는 영향을 작업 시간과 재시도 수로 비교합니다. 제시된 수치와 시험 사례는 수업용 합성 자료입니다.']]],
+ ['업스트림과 소스 코드 관리',[['업스트림 기여','로컬에서만 수정하면 다음 릴리스 때 패치를 다시 적용해야 할 수 있습니다. 구현 전 메인테이너와 설계를 논의하고 수정 결과를 검토받습니다.'],['저장 위치','커밋은 로컬 변경 이력입니다. 푸시하면 원격 기능 브랜치에도 보이지만 검토를 거쳐 통합하기 전까지 main은 그대로입니다.'],['배포 증거','이 실습은 가상 저장소에서 병합 커밋을 새로 만들고 검증 후 태그를 붙이는 팀의 예입니다. 실제 Git 명령이나 외부 저장소에는 접속하지 않습니다.']]]
+];
+function defaults(){return {rel:0,kill:false,relLog:[],mode:0,rate:1000,db:600,seconds:60,bp:0,runs:[null,null,null],filters:[false,false,false],ids:[],roster:[],total:0,evidence:[false,false,false,false],logs:[],age:10,service:0,mig:0,qaLog:[],repo:0,history:[],choice:0}}
+function clearPart(keys){let src=defaults();for(let k of keys.split(' '))st[k]=src[k];draw()}
+function resetBtn(keys){return btn('이 실습 다시 시작',"clearPart('"+keys+"')",true,false)}
+function dots(count,on,kind='on'){return '<div class="pixels" role="img" aria-label="전체 '+count+'칸 중 '+on+'칸 활성">'+Array.from({length:count},(_,i)=>'<span class="'+(i<on?kind:'')+'"></span>').join('')+'</div>'}
+function signals(arr,step){return '<div class="signals">'+arr.map((x,i)=>'<span class="'+(i<step?'past':i===step?'now':'')+'"><i></i>'+x+'</span>').join('')+'</div>'}
+function rates(arr,m){return '<div class="traces">'+arr.map(([title,x,fmt,cc])=>'<div class="track"><span>'+title+'</span><div><i class="'+(cc||'')+'" style="width:'+Math.min(100,100*x/Math.max(m,1))+'%"></i></div><b>'+fmt+'</b></div>').join('')+'</div>'}
+function table(head,rows){return '<div class="tableWrap"><table><thead><tr>'+head.map(x=>'<th>'+x+'</th>').join('')+'</tr></thead><tbody>'+rows.map(row=>'<tr>'+row.map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>'}
+function logs(arr,title){return '<div class="oplog">'+ledger(arr,title)+'</div>'}
+const releaseNames=['로컬 테스트 통과','스테이징 검증 통과','v2 배포 · 플래그 꺼짐','5% 공개 · 기준 초과','킬 스위치 적용','v2.1 수정본 검증·배포','5% 재공개','25% 공개','50% 공개','100% 공개'];
+const releaseNotes=['한 명이 수행한 기본 시험은 성공했습니다. 학사팀 계정으로 업무 규칙도 시험하세요.','학사팀 시험 20건이 통과했습니다. 코드 배포 후에도 플래그를 끄면 학생들은 기존 기능을 사용합니다.','운영 서버에 새 코드가 있습니다. 우선 5%에게 열고 신규 기능을 사용한 집단의 오류율을 계산하세요.','신규 기능에서 250건 중 10건이 실패했습니다. 전체 오류율 0.2%만 보면 집단의 이상을 놓칩니다. 신규 집단 오류율 1% 이상이면 즉시 중지하세요.','서버의 코드는 v2로 유지되고 학생은 모두 기존 경로로 돌아왔습니다. 동시 요청 결함을 고친 뒤 실패한 10건의 처리 내역도 대조합니다.','중복 처리 회귀 시험과 스테이징 검증이 끝났습니다. 다시 작은 집단부터 시작하세요.','신규 요청 250건 중 실패가 없습니다. 다음 집단으로 확대하세요.','1,250건 중 정상 처리 1,250건입니다. 다음 단계의 응답 시간도 관찰하세요.','2,500건에 이상이 없습니다. 정식 공개 조건을 충족했습니다.','5,000명 모두 수정된 대기자 기능을 이용합니다. 장애 시 중지 절차와 임시 플래그 제거 일정을 남기세요.'];
+const releaseButtons=['스테이징 시험','v2 코드 배포','5% 공개','25% 확대 시도','수정 및 재검증','5% 재공개','25%로 확대','50%로 확대','전체 공개'];
+function advanceRelease(){
+ if(st.rel===3){say('신규 집단 오류율 4% · 확대 보류. 킬 스위치를 사용하세요.');return}
+ if(st.rel<9){st.rel++;st.relLog.unshift(releaseNames[st.rel]);draw()}
+}
+function killFlag(){if(st.rel!==3)return;st.kill=true;st.rel=4;st.relLog.unshift('5% → 0% · 기존 경로 복귀');draw()}
+function first(){
+ let i=st.rel,pct=[0,0,0,5,0,0,5,25,50,100][i],err=i===3?10:0,count=pct*50,fail=err>0,done=i===9;
+ layout(h('운영 사용자 5,000명')+met(['서버 버전',i<2?'v1':i<5?'v2':'v2.1'],['신규 기능',pct+'%'],['신규 오류율',count?n(err*100/count)+'%':'측정 전',count?ok(!fail):''])+'<div class="bank"><div class="split"><b>기능 노출 범위</b><small>한 칸에 학생 50명</small></div>'+dots(100,pct,fail?'risk':'on')+'<div class="split"><small>기존 경로 '+n(5000-count)+'명</small><b class="'+(fail?'bad':'')+'">신규 경로 '+n(count)+'명</b></div></div>'+table(['관찰 대상','수행 요청','실패','오류율'],[['개발자 로컬','1건','0건','0%'],['스테이징',i?'20건':'대기',i?'0건':'—',i?'0%':'—'],['전체 운영','5,000건',err+'건',n(err/50)+'%'],['신규 이용자',n(count)+'건',count?err+'건':'—',count?n(err*100/count)+'%':'—']])+sub('각 단계에서 학생이 한 번씩 요청한 새 측정 구간입니다. 빨간 칸은 오류 기준을 넘은 대상 집단을 표시합니다.'),
+ h('기능 출시 결정')+signals(['개발','검증','배포','공개','복구','확대'],[0,1,2,3,4,4,5,5,5,5][i])+msg(releaseNames[i],releaseNotes[i],fail?'warn':done?'win':'')+act(done?'':btn(releaseButtons[i],'advanceRelease()',true,!fail),btn('킬 스위치','killFlag()',fail,fail))+logs(st.relLog.slice(0,4),'최근 변경')+act(resetBtn('rel kill relLog')));
+ ready('최초 공개 때 신규 집단의 오류율을 확인하세요. 이상 기능을 중지한 뒤 수정 버전을 5%부터 100%까지 공개하세요.',done&&st.kill,'v2를 배포해도 플래그를 열기 전에는 노출 0명. 5% 공개 시 신규 집단 10/250건(4%), 전체 0.2%로 1% 중지 기준을 적용했다. 기존 경로로 복귀한 뒤 v2.1을 단계적으로 5,000명에게 공개했다.')
+}
+function model6(mode=st.mode,bp=st.bp){
+ let server=mode?800:200,limit=Math.min(server,st.db),per=Math.min(st.rate,limit),sent=bp?per:st.rate,t=st.seconds;
+ return {server,limit,per,sent,t,done:per*t,queue:(sent-per)*t,held:(st.rate-sent)*t,source:st.rate*t};
+}
+function duration(){stop();showQueue()}
+function speed(i){st.mode=i;draw()}
+function pressure(i){st.bp=i;draw()}
+function tick(){if(st.seconds>=60){stop();return}st.seconds++;by('seconds').value=st.seconds;by('secondsOut').textContent=st.seconds+'초';showQueue();save();if(st.seconds===60)stop()}
+function animateQ(){if(timer){stop();return}if(st.seconds>=60){st.seconds=0;by('seconds').value=0;by('secondsOut').textContent='0초';showQueue()}timer=setInterval(tick,135);by('play').textContent='Ⅱ 일시 정지'}
+function sampleQ(){
+ let r=model6();if(st.rate!==1000||st.db!==600||st.seconds!==60||!st.mode&&st.bp){say('기본 조건 60초에서 요청한 조합을 선택하세요.');return}
+ st.runs[st.mode?st.bp?2:1:0]=[r.done,r.queue,r.held];draw()
+}
+function second(){
+ layout('',h('비교 조건')+pills(['스레드 풀','이벤트 루프'],st.mode,'speed')+pills(['제어 없음','백프레셔 켜기'],st.bp,'pressure')+slide('rate','생산 속도',200,1500,100,st.rate,'건/초','duration')+slide('db','DB 처리 한도',200,1200,100,st.db,'건/초','duration')+slide('seconds','가상 경과 시간',0,60,1,st.seconds,'초','duration')+act('<button id="play" onclick="animateQ()">▷ 재생</button>',btn('기본 조건 60초','st.rate=1000;st.db=600;st.seconds=60;draw()',true,false))+act(btn('현재 조건 측정','sampleQ()'))+sub('아래 세 조합을 측정합니다. 생산 1,000건/초, DB 600건/초, 60초로 맞추세요. 기록한 결과는 모드를 바꿔도 유지됩니다.')+act(resetBtn('mode bp rate db seconds runs')));showQueue();addWaitView()
+}
+function showQueue(){
+ let r=model6(),all=st.runs.every(Boolean),desc=st.mode?'이벤트 루프 4개 · CPU 5ms/건, 외부 대기는 비동기':'스레드 100개 · 요청당 0.5초 동안 점유';
+ by('result').innerHTML=h('생성된 요청은 지금 어디에 있을까?')+map([['생산자',n(st.rate)+'건/초'],['서버 한도',n(r.server)+'건/초',r.server<=st.db&&r.server<st.rate],['DB 한도',n(st.db)+'건/초',st.db<=r.server&&st.db<st.rate]])+sub(desc+' · 실제 처리 '+n(r.per)+'건/초')+met([r.t+'초간 생성',n(r.source)+'건'],['처리 완료',n(r.done)+'건','good'],['미완료 합계',n(r.queue+r.held)+'건'])+rates([['처리 완료',r.done,n(r.done)+'건','green'],['서버 대기',r.queue,n(r.queue)+'건','amber'],['생산자 보류',r.held,n(r.held)+'건','']],r.source)+sub('완료 '+n(r.done)+' + 서버 대기 '+n(r.queue)+' + 생산자 보류 '+n(r.held)+' = 전체 '+n(r.source)+'건')+msg(st.rate<=r.limit?'처리 한도 안에 있습니다.':st.bp?'서버 유입량을 조절했습니다.':'초당 '+n(st.rate-r.per)+'건이 서버에 쌓입니다.',st.bp?'초당 '+r.sent+'건만 서버로 보냅니다. 생산자가 보낼 수 없는 요청은 보류되며 처리량 자체는 늘지 않습니다.':'처리량은 생산 속도, 서버 한도와 DB 한도 중 가장 작은 값으로 결정됩니다. 세부 계산은 개념 연결을 참고하세요.',r.queue?'warn':'')+h('동일 부하에서의 측정 결과')+table(['측정 조합','완료','서버 대기','생산자 보류'],['풀 · 제어 없음','루프 · 제어 없음','루프 · 백프레셔'].map((x,i)=>[x,...(st.runs[i]||['—','—','—']).map(n)]));
+ ready('기본 조건 60초에서 표의 세 조합을 차례로 측정하세요. 백프레셔 적용 전후에 미완료 요청 수가 같은지 확인하세요.',all,'60초 동안 60,000건 생성. 스레드 풀은 12,000건 완료, 이벤트 루프는 36,000건 완료. 백프레셔를 켜자 서버 대기 24,000건이 생산자 보류로 이동했다. DB 처리 한도는 초당 600건이다.')
+}
+
+
+const guardLabels=[['요청 ID 검사','처리한 요청의 결과를 반환'],['학생·과목 검사','새 ID로 같은 과목을 또 신청하면 거부'],['TTL 검사','생성 후 300초 이상이면 만료 처리']];
+function restartRequests(){st.ids=[];st.roster=[];st.logs=[];st.total=0;st.age=10}
+function changeGuard(key,i,v){st.filters[i]=v;restartRequests();draw()}
+function sendReq(type){
+ let arr=type===0?['REQ-1001','REQ-1001','REQ-1001']:type===1?['REQ-1002']:type===2?['REQ-1003']:['REQ-1004'];
+ let who=type>=2?'S002':'S001',age=type===0?10:type===2?301:st.age,key=who+'/C101',f=st.filters;
+ if(type===0){const ageSetting=st.age;restartRequests();st.age=ageSetting}
+ for(const id of arr){
+  let verdict;
+  if(f[2]&&age>=300){verdict='TTL 만료';if(type===2&&f.every(Boolean))st.evidence[3]=true}
+  else if(f[0]&&st.ids.includes(id)){verdict='기존 결과 반환'}
+  else if(f[1]&&st.roster.includes(key)){verdict='같은 수강 거부';if(type===1&&f.every(Boolean)&&st.ids.includes('REQ-1001'))st.evidence[2]=true}
+  else {verdict='신청 저장';st.ids.push(id);st.roster.push(key)}
+  st.total++;st.logs.unshift([st.total,id,who,age,verdict,st.roster.length]);if(st.logs.length>7)st.logs.pop()
+ }
+ if(type===0&&f.every(x=>!x)&&st.roster.length===3)st.evidence[0]=true;
+ if(type===0&&f[0]&&st.roster.length===1)st.evidence[1]=true;
+ draw()
+}
+function ageOut(){by('ageOut').textContent=st.age+'초';const tip=by('ageAdvice');if(tip)tip.textContent=st.age>=300?'추가 요청이 만료됩니다. 300초 미만으로 조정한 뒤 ‘새 ID로 같은 신청’을 누르세요.':'‘새 ID로 같은 신청’을 눌러 중복 수강을 확인하세요.'}
+function third(){
+ const f=st.filters,e=st.evidence,count=st.roster.length,unique=new Set(st.roster).size,bad=count>unique,complete=e.every(Boolean)&&f.every(Boolean)&&!bad&&st.ids.includes('REQ-1001');
+ let guide=!e[0]?'보호 장치 세 개를 끄고 ‘같은 ID 세 번’을 누릅니다.':!e[1]?'요청 ID 검사를 켜고 ‘같은 ID 세 번’을 다시 누르세요.':!f.every(Boolean)?'세 검사를 모두 켜세요. 설정을 바꾸면 가상 저장소가 비워집니다.':!st.ids.includes('REQ-1001')?'‘같은 ID 세 번’으로 S001을 등록하세요.':!e[2]?'<span id="ageAdvice">'+(st.age>=300?'추가 요청이 만료됩니다. 300초 미만으로 조정한 뒤 ‘새 ID로 같은 신청’을 누르세요.':'‘새 ID로 같은 신청’을 눌러 중복 수강을 확인하세요.')+'</span>':!e[3]?'‘301초 지난 요청’을 보내 만료 처리를 확인하세요.':'기존 결과 반환, 중복 수강 거부와 만료 처리를 비교했습니다.';
+ layout(h('C101 · 신청 처리 기록')+met(['도착 요청',n(st.total)+'건'],['실제 저장',n(count)+'건',ok(!bad)],['중복 저장',n(count-unique)+'건',ok(!bad)])+msg('다음 확인',guide,complete?'win':bad?'warn':'')+table(['순서','요청 ID','학생','경과','처리','저장 누계'],st.logs.length?st.logs.map(([k,id,w,t,s,r])=>[k,id,w,t+'초',s,r+'건']):[['—','아직 요청 없음','—','—','—','—']])+sub('최근 7건을 위에서부터 표시합니다. REQ-1001은 10초, REQ-1003은 301초에 도착합니다. 나머지 요청에는 오른쪽에서 정한 경과 시간을 적용합니다.')+stages(['보호 장치 없이 3건 저장','요청 ID 검사로 1건 저장','새 ID의 중복 수강 거부','오래된 신청의 TTL 만료'],e,false,['확인','미확인']),
+ h('처리 규칙')+checks(guardLabels,'filters','changeGuard')+sub('규칙을 바꾸면 요청 이력과 가상 DB가 초기화됩니다. 확인한 항목은 유지합니다.')+act(btn('같은 ID 세 번','sendReq(0)'))+sub('S001 · REQ-1001을 빈 저장소로 세 번 전송합니다.')+slide('age','추가 요청의 경과 시간',0,350,1,st.age,'초','ageOut')+act(btn('새 ID로 같은 신청','sendReq(1)',true,false),btn('301초 지난 요청','sendReq(2)',true,false),btn('S002 신규 신청','sendReq(3)',true,false))+sub('추가 요청은 각각 REQ-1002, REQ-1003, REQ-1004입니다. 만료 → 요청 ID → 학생·과목 순으로 검사합니다.')+act(resetBtn('filters ids roster total evidence logs age')));
+ ready('네 항목을 확인한 뒤 세 검사를 유지하고 S001이 한 번만 저장되었는지 확인하세요.',complete,'같은 ID 3회 전송 시 3건에서 1건으로 감소했다. 동일한 학생·과목의 다른 ID 요청은 업무 규칙으로 거부했다. 301초 요청은 TTL 300초를 넘겨 만료됐다. 현재 C101의 고유 신청 '+unique+'건, 중복 저장 0건.')
+}
+const operations=[
+ ['문서 출력','재학증명서 발급','한글 성명 줄바꿈','출력 형식 수정',92,29,3,0],
+ ['대기자 알림','여석 자동 알림','중복 메시지 발송','ID 검사 추가',180,25,6,0],
+ ['시간표 검사','수강 시간 중복 확인','연속 강의 경계 오판','시간 구간 비교 수정',120,34,4,1]
+];
+function service(i){st.service=i;st.mig=0;st.qaLog=[];draw()}
+function qaStep(){
+ const i=st.mig,r=operations[st.service];
+ if(i>=7)return;
+ st.qaLog.unshift(['기존 경로 유지 · 독립된 서비스 준비','비교 시험 2/3 통과 · '+r[2],r[3]+' · 재시험 대기','비교 시험 3/3 통과 · QA 검토 완료','신규 서비스에 요청 전달 · 기존 경로 복귀 가능','사용자 관찰 · '+r[4]+'초에서 '+r[5]+'초로 단축','중복 구현 제거 · 나머지 39개 정상 운영'][i]);st.mig++;draw()
+}
+function backToOld(){st.qaLog.unshift('기존 경로 복귀 · 검증한 신규 서비스 대기');st.mig=4;draw()}
+function fourth(){
+ const r=operations[st.service],m=st.mig,live=m>=5,meas=m>=6,fail=m===2,pass=m===7;
+ const actions=['기능 분리','기존 결과와 대조','결함 수정','다시 시험','요청 경로 전환','운영 결과 확인','기존 중복 코드 제거'];
+ let next=['나머지 39개 업무의 경로는 그대로 둡니다. 선택한 기능만 분리하세요.','동일한 자료로 일반 입력, 빈 입력, 경계 입력을 비교합니다.','경계 입력에서 기존 결과와 다릅니다. 경로를 바꾸기 전에 수정하세요.','수정한 코드로 기존 세 가지 입력을 다시 실행하세요.','전체 비교 시험을 통과했습니다. 해당 기능의 요청만 신규 서비스로 보낼 수 있습니다.','학생이 실제로 업무를 완료하는 데 걸린 시간과 재시도 횟수를 확인하세요.','정상 동작을 확인했습니다. 복귀가 더 필요하지 않다고 판단한 뒤 기존 중복 코드를 제거하세요.','한 기능의 이전을 마쳤습니다. 학생에게 주는 가치와 추가 이전 비용을 비교해 여기서 멈출 수도 있습니다.'][m];
+ layout(h('업무 흐름 40개 · '+r[0])+met(['기존 경로',live?'39개':'40개'],['신규 경로',live?'1개':'0개'],['비교 시험',m<2?'대기':m===3?'재시험 전':fail?'2 / 3':'3 / 3',m>=2?ok(m>=4):''])+'<div class="bank"><div class="split"><b>현재 요청 경로</b><small>한 칸에 업무 하나</small></div>'+dots(40,live?1:0,'live')+sub((live?'녹색 1개 · 신규 서비스가 처리합니다.':'현재는 모두 기존 시스템에서 처리합니다.')+(live&&!pass?' 기존 구현으로 복귀할 수 있습니다.':''))+'</div>'+map([['학생 요청',r[0]],['전달 대상',live?'새 서비스':'기존 시스템'],['결과 검증',meas?'운영 확인':m>=4?'시험 통과':fail?'불일치':'확인 전',fail]])+h('사용자 경험 · '+r[1])+table(['측정 항목','기존','전환 후'],[['완료 시간',r[4]+'초',meas?r[5]+'초':'관찰 전'],['재시도',r[6]+'회',meas?r[7]+'회':'관찰 전']])+logs(st.qaLog.slice(0,4),'최근 QA 피드백'),
+ h('먼저 분리할 기능')+pills(operations.map(x=>x[0]),st.service,'service')+sub('다른 기능을 고르면 이번 전환 실험을 처음부터 시작합니다.')+signals(['분리','대조','수정','검증','전환','관찰','제거'],m===7?7:m)+msg(fail?r[2]:pass?'이전 완료':(m+1)+'단계 · '+actions[m],next,fail?'warn':pass?'win':'')+act(pass?'':btn(actions[m],'qaStep()'),btn('기존 경로 복귀','backToOld()',live&&!pass,false))+sub('기존 중복 구현을 제거한 후에는 이 모형의 즉시 복귀 기능이 종료됩니다. 기존 기능의 폐기와 요청 경로 변경을 구분하세요.')+act(resetBtn('service mig qaLog')));
+ ready('한 기능을 분리하고 비교 시험 실패를 해결하세요. 재시험, 요청 전환, 사용자 경험 측정과 중복 코드 제거까지 진행하세요.',pass,r[0]+' 기능을 분리했다. '+r[2]+' 문제를 고쳐 3개 시험을 통과했다. 완료 시간 '+r[4]+'초 → '+r[5]+'초, 재시도 '+r[6]+'회 → '+r[7]+'회. 나머지 39개 업무는 기존 시스템에서 운영한다.')
+}
+const repoActs=['설계 제안','브랜치 생성','첫 커밋','원격 푸시','PR과 CI 실행','수정 커밋','다시 푸시','CI 재실행','검토와 머지','버전 태그','운영 배포'];
+const repoMsgs=['메인테이너가 재전송 시험을 제안했습니다.','feature/once가 C1에서 분기했습니다.','C2 · 만료 검사 추가, 로컬에만 기록했습니다.','원격 feature/once가 C2를 가리킵니다.','PR #6 · CI 실패, 같은 요청 3회에 3건 저장','C3 · 요청 ID와 학생·과목 고유 검사 추가','원격 feature/once에 C3 반영','CI 통과 · 최초 1건, 재시도 추가 0건, 만료 추가 0건','메인테이너 승인 · C4 병합 및 통합 시험 통과','원격 main의 C4에 v1.1 태그 지정','v1.1 운영 반영 · 요청 3회 재생 결과 1건'];
+const repoNotes=['반복 신청 문제와 검증 방법을 원본 프로젝트에 먼저 제안하세요.','공동 저장소의 main을 변경하지 않고 작업할 흐름을 만드세요.','만료 시간을 검사하는 첫 변경을 로컬 이력에 저장하세요.','커밋은 로컬에만 있습니다. 검토를 받을 수 있도록 원격 기능 브랜치로 보내세요.','원격의 기능 브랜치에서 변경 제안을 열고 가상 CI를 실행하세요.','TTL 안에서 같은 요청이 반복됐습니다. 고유 조건을 적용한 수정안을 로컬에 기록하세요.','로컬의 C3와 원격의 C2가 다릅니다. 변경을 다시 보내세요.','수정한 원격 커밋으로 세 가지 테스트를 다시 실행하세요.','CI를 통과한 기능을 검토하고 main에 통합합니다. 이 모형은 별도 병합 커밋을 만듭니다.','통합이 끝났습니다. 운영에 배포할 수 있는 검증 버전에 이름을 지정하세요.','태그가 가리키는 코드와 운영 중인 버전이 다릅니다. 검증된 버전을 배포하세요.','같은 요청을 다시 보내도 한 건만 저장됨을 확인했습니다.'];
+function gitStep(i){
+ if(st.repo!==i){say('지금 필요한 작업은 ‘'+repoActs[st.repo]+'’입니다. '+(i>=8&&st.repo<8?'검증 전에는 통합할 수 없습니다.':''));return}
+ st.history.unshift(repoMsgs[i]);st.repo++;draw()
+}
+function historyDiagram(){
+ let i=st.repo,merge=i>=9,xs=[62,202,348,502];
+ let path='<path d="M62 46 H502 M62 46 C130 46 118 126 202 126 H348 C426 126 416 46 502 46" stroke="var(--bd)" stroke-width="3" fill="none"/>';
+ if(i>=2)path+='<path d="M62 46 C130 46 118 126 202 126 '+(i>=6?'H348':'')+(merge?' C426 126 416 46 502 46':'')+'" fill="none" stroke="var(--blue)" stroke-width="3" '+(i===2?'stroke-dasharray="6 4"':'')+'/>';
+ if(merge)path+='<path d="M62 46H502" stroke="var(--ok)" stroke-width="3"/>';
+ return '<svg role="img" class="graph6" aria-label="브랜치 이력. 현재 단계 '+i+'" viewBox="0 0 560 178">'+path+'<text x="12" y="20">main · v1.0</text><text x="12" y="134">feature/once</text>'+xs.map((x,j)=>{let y=j===0||j===3?46:126,active=i>=[0,3,6,9][j];return '<circle cx="'+x+'" cy="'+y+'" r="18" fill="'+(active?(y===46?'var(--ok)':'var(--blue)'):'var(--mid)')+'"/><text x="'+x+'" y="'+(y+5)+'" style="fill:'+(active?'white':'var(--sub)')+'" text-anchor="middle">C'+(j+1)+'</text><text x="'+x+'" y="'+(y+40)+'" text-anchor="middle">'+['기준 버전','TTL 검사','중복 검사','통합'][j]+'</text>'}).join('')+'<text x="502" y="19" text-anchor="middle">'+(i>=10?'v1.1':'')+'</text></svg>'
+}
+function fifth(){
+ let i=st.repo,pass=i===11,bad=i===5,loc=i>=6?'C3':i>=3?'C2':i>=2?'C1':'—',rem=i>=7?'C3':i>=4?'C2':'—';
+ layout(h('공동 저장소 · 신청 모듈')+met(['원격 main',i>=9?'C4':'C1'],['CI 상태',i<5?'대기':i<8?'실패':'통과',i>=5?ok(i>=8):''],['운영 버전',pass?'v1.1':'v1.0',pass?'good':''])+historyDiagram()+sub('회색은 아직 생성하지 않은 커밋입니다. C4는 C1과 C3의 작업을 결합한 병합 커밋입니다.')+table(['위치','현재 커밋','의미'],[['로컬 feature/once',loc,i>=2?'개발자 작업':'생성 전'],['원격 feature/once',rem,i>=4?'검토 대상':'전송 전'],['릴리스 태그',i>=10?'v1.1 → C4':'v1.0 → C1',pass?'운영 반영':'지정된 버전']])+(i>=5?msg(i>=8?'CI 재검증 통과':'직전 CI 실패 · C2',i>=8?'C3에서 첫 신청만 등록됩니다. 동일 ID 재전송과 오래된 요청은 추가 기록을 만들지 않습니다.':'기대 1건, 실제 3건. 만료 시간 안의 재전송이 중복 저장됐습니다.'+(i>=6?' 수정본의 CI 재실행이 필요합니다.':''),i>=8?'win':'warn'):'')+logs(st.history.slice(0,4),'최근 작업 이력'),
+ h('다음 작업 선택')+msg(pass?'배포 완료':'진행 '+i+' / 11',repoNotes[i],bad?'warn':pass?'win':'')+'<div class="tiles">'+repoActs.map((name,j)=>'<button '+(j<i?'disabled':'')+' onclick="gitStep('+j+')">'+(i>j?'✓ ':'')+name+'</button>').join('')+'</div>'+sub('작업을 고르면 저장 위치와 커밋 이력이 바뀝니다. 잘못된 순서는 상태를 바꾸지 않습니다. Git 설치나 계정이 필요 없는 모의 환경입니다.')+act(resetBtn('repo history')));
+ ready('메인테이너와 설계를 논의하고, 첫 CI 실패를 해결한 후 C4에 v1.1 태그를 붙여 배포하세요.',pass,'업스트림과 설계를 논의하고 feature/once를 생성했다. C2는 재전송 시험에 실패, 수정한 C3는 통과했다. 검토와 병합 후 C4를 v1.1로 배포해 요청 3회에 1건만 저장됨을 확인했다.')
+}
+
+function addWaitView(){
+ const host=by('task');
+ if(by('arrivalB'))return;
+ host.insertAdjacentHTML('afterend',`<details class="waitMini"><summary>추가 실험　·　A가 DB 응답을 기다릴 때 B는 언제 끝날까?</summary>
+ <p>처리 자원 하나를 확대해서 봅니다. A는 0~5ms에 계산하고, 500ms에 DB 결과를 받습니다. B는 A와 무관하며 계산에 5ms만 필요합니다. B가 도착하는 시점을 바꿔 두 방식의 완료 시각을 비교하세요.</p>
+ <label for="arrivalB" class="split"><b>요청 B 도착 시각</b><output id="arriveTime">50ms</output></label>
+ <input type="range" id="arrivalB" min="5" max="500" step="5" value="50" oninput="waitBars(this.value)">
+ <div class="waitLine"><span>스레드 1개</span><div><i class="waitCpu"></i><i class="waitSpan"></i><i class="markerB"></i><i class="bRun" style="left:98.04%"></i></div><b>505ms 완료</b></div>
+ <div class="waitLine"><span>이벤트 루프 1개</span><div><i class="waitCpu"></i><i class="markerB"></i><i class="bRun" id="greenB"></i></div><b id="asyncTime">55ms 완료</b></div>
+ <small>보라색은 A의 연산, 사선은 스레드가 대기로 묶인 시간, 점선은 B의 도착, 초록색은 B의 연산입니다.</small>
+ <p id="diffWait" aria-live="polite"></p></details>`);
+ waitBars(50)
+}
+function waitBars(v){
+ const at=Number(v),pos=at/510*100+'%';
+ by('arriveTime').textContent=at+'ms';
+ by('asyncTime').textContent=(at+5)+'ms 완료';
+ by('greenB').style.left=pos;
+ document.querySelectorAll('.markerB').forEach(a=>a.style.left=pos);
+ by('diffWait').textContent=at<500?'스레드가 하나이고 블로킹 방식이면 B는 '+(500-at)+'ms를 기다립니다. 이 모형의 이벤트 루프는 B를 즉시 처리하므로 B의 완료 시각이 '+(500-at)+'ms 빨라집니다.':'B가 도착한 시점에 A의 대기가 끝났으므로 두 방식 모두 B를 505ms에 완료합니다.'
+}
+function cards(){return '<div class="recs">'+st.records.map((r,i)=>'<div class="rec"><div class="split"><b>0'+(i+1)+'　'+labels[i]+'</b><small>'+(r?'기록 완료':'미기록')+'</small></div><p>'+esc(r||'이 실습은 아직 기록하지 않았습니다.')+'</p><button class="noprint" onclick="setTab('+i+')">'+(r?'다시 실습':'실습하러 가기')+' →</button></div>').join('')+'</div>'}
+function report(){
+ by('work').innerHTML=cards()+'<div class="panel" style="margin-top:16px"><h2>대학 운영 담당자에게 제안하기</h2><p>신청이 두 번 저장되는 상황을 막을 방법과 새 기능의 출시·중단 기준을 제안하세요. 대기량, 실제 저장 건수, 사용자 작업 시간 등 두 가지 이상의 근거를 활용하세요. 기록은 각 활동에서 마지막으로 저장한 결과입니다.</p><textarea id="memo" aria-label="운영 제안서" class="note" maxlength="1500" placeholder="관찰한 수치와 원인을 쓰고, 다음 배포에서 무엇을 확인할지 적으세요." oninput="st.memo=this.value;save()"></textarea><div class="split"><small>완료한 실습과 작성한 제안이 함께 출력됩니다.</small><div class="line"><button onclick="printReport()">인쇄</button><button class="primary" onclick="download()">보고서 내려받기 ↓</button></div></div></div>';by('memo').value=st.memo
+}
+function download(){
+ let contents='클라우드 컴퓨팅 제6장 · 소프트웨어 개발 실습 보고서\r\n학사 서비스 모의 실습 · 합성 데이터 사용\r\n\r\n'+st.records.map((r,i)=>'0'+(i+1)+' '+labels[i]+'\r\n'+(r||'미기록')).join('\r\n\r\n')+'\r\n\r\n운영 제안\r\n'+(st.memo||'미작성');
+ let a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff',contents],{type:'text/plain;charset=utf-8'}));a.download='Cloud_06_Report.txt';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)
+}
+function prepare(){by('printout').innerHTML='<h1>소프트웨어 개발 실습 보고서</h1><p>소프트웨어 개발　/　학사 서비스 모의 실습 · 합성 데이터 사용</p>'+cards()+'<h2>운영 제안</h2><p>'+esc(st.memo||'미작성')+'</p>'}
+function printReport(){prepare();window.print()}
+window.addEventListener('beforeprint',prepare);
+by('reset').onclick=()=>{stop();by('confirm').showModal()};by('clear').onclick=()=>{by('confirm').close();st=initial();setTab(0)};
+window.addEventListener('pagehide',stop);setTab(0);
+</script></body></html>

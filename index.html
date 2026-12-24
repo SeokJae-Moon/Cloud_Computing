@@ -1,0 +1,475 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="클라우드 컴퓨팅 보안 1~12장 강의교안과 실습 자료. 장 번호나 제목으로 원하는 자료를 찾을 수 있습니다.">
+  <title>클라우드 컴퓨팅 보안 | 강의 목차</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect fill='%231c56d9' width='32' height='32' rx='8'/%3E%3Cpath fill='white' d='M9 23a6 6 0 0 1 0-12 7 7 0 0 1 13 1 5.5 5.5 0 1 1 1 11Z'/%3E%3C/svg%3E">
+  <style>
+    :root{--ink:#142541;--muted:#5a6c84;--blue:#1958ce;--line:#d9e2ee;--paper:#f6f8fc;--width:1136px}
+    *{box-sizing:border-box}
+    html{-webkit-text-size-adjust:100%;scroll-padding:12px}
+    body{margin:0;background:var(--paper);font:16px/1.55 "Pretendard","Apple SD Gothic Neo","Malgun Gothic","Noto Sans CJK KR",sans-serif;color:var(--ink);letter-spacing:-.03em;word-break:keep-all}
+    h1,h2,h3,p,ul{margin:0;padding:0}
+    a{color:inherit;text-decoration:none}
+    button,input{font:inherit;letter-spacing:inherit;color:inherit}
+    button{background:none;border:0;padding:0;cursor:pointer}
+    button,a{touch-action:manipulation}
+    button,a,input{-webkit-tap-highlight-color:transparent}
+    [hidden]{display:none!important}
+    :focus-visible{outline:3px solid #2c63da;outline-offset:3px}
+    .blind{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+    .icon{width:20px;height:20px;flex:none;display:block;fill:none;stroke:currentColor;stroke-width:1.85;stroke-linecap:round;stroke-linejoin:round}
+    .wrap{width:min(var(--width),90%);margin-inline:auto}
+    .hero{position:relative;isolation:isolate;overflow:hidden;border-bottom:1px solid #d3e2f6;background:linear-gradient(112deg,#f2f7ff 0%,#e6efff 46%,#cfe2ff 100%)}
+    .hero:after{content:"";position:absolute;inset:0;z-index:-2;background-image:radial-gradient(#719aff55 1px,transparent 1.15px);background-size:18px 18px;mask-image:linear-gradient(90deg,transparent 28%,black 76%,#0005)}
+    .hero .wrap{min-height:234px;position:relative;display:flex;align-items:center}
+    .intro{padding-block:38px 40px}
+    .kicker{display:flex;align-items:center;gap:11px;color:#2559bb;font:700 12px/1.4 Arial,sans-serif;letter-spacing:.18em}
+    .kicker:before{content:"";display:block;width:26px;height:3px;border-radius:3px;background:#2661db}
+    h1{margin:12px 0 22px;font-size:clamp(38px,4.05vw,56px);font-weight:800;letter-spacing:-.065em;line-height:1.25;color:#112949}
+    .stats,.stats span{display:flex;align-items:center}
+    .stats{gap:17px;font-size:15px;color:#465d78}
+    .stats span{gap:5px}
+    .stats .icon{color:#3968b7;margin-right:3px;width:18px;height:18px}
+    .stats b{color:#173558;font-weight:700}
+    .stats i{height:14px;width:1px;background:#bccde3}
+    .art{position:absolute;z-index:-1;right:-3.6%;width:55%;height:100%;top:0;overflow:visible;pointer-events:none}
+    .toolbar{display:flex;gap:14px;align-items:center;justify-content:space-between;margin:30px 0 19px}
+    h2{font-size:24px;line-height:1.35;letter-spacing:-.05em}
+    .tools,.views,.search{display:flex;align-items:center}
+    .tools{gap:12px}
+    .search,.views{border:1px solid var(--line);border-radius:10px;background:white;height:43px}
+    .search{padding:0 12px;gap:9px;color:#5b6f89;width:272px}
+    .search:focus-within{box-shadow:0 0 0 3px #cddfff;border-color:#588af0}
+    .search input{width:100%;min-width:0;height:100%;color:var(--ink);border:0;outline:0;background:transparent;padding:0;font-size:14px}
+    .search input::placeholder{color:#687990;opacity:1}
+    .search .icon{width:18px;height:18px}
+    .views{padding:4px;gap:3px}
+    .views button{border-radius:6px;display:grid;place-items:center;width:37px;height:100%;color:#61718b}
+    .views button[aria-pressed=true]{background:#e8f0ff;color:#1d58ca}
+    .views button[aria-pressed=false]:hover{background:#f4f7fc;color:#193269}
+    .views .icon{width:18px;height:18px;stroke-width:2}
+    .catalog{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:17px}
+    .chapter{display:flex;flex-direction:column;justify-content:space-between;gap:21px;border:1px solid #dce4ef;border-radius:16px;padding:21px 21px 18px;background:#fff;box-shadow:0 2px 4px #203e6705}
+    .topic{display:flex;align-items:center;gap:14px}
+    .badge{flex:none;width:50px;height:50px;display:grid;place-items:center;border-radius:14px;color:var(--tint,#215bd0);background:var(--fill,#eaf2ff)}
+    .badge .icon{width:28px;height:28px;stroke-width:1.7}
+    .purple{--tint:#6a51c7;--fill:#f1edff}
+    .teal{--tint:#008477;--fill:#e2f7f3}
+    .orange{--tint:#bc611a;--fill:#fff1df}
+    .num{display:block;font:700 11px/1.5 Arial,sans-serif;letter-spacing:.115em;color:#5c708c;margin-bottom:3px}
+    h3{font-size:20px;line-height:1.4;letter-spacing:-.048em}
+    .links{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+    .links a{display:flex;align-items:center;justify-content:center;gap:8px;min-height:42px;font-size:14px;font-weight:600;border-radius:9px;transition:background .15s,border-color .15s,color .15s}
+    .links a:first-child{color:#1d54bd;background:#eef4ff;border:1px solid #dfebff}
+    .links a:last-child{color:#34475f;background:white;border:1px solid #d7e0eb}
+    .links .icon{width:17px;height:17px}
+    .links a:first-child:is(:hover,:focus-visible){color:white;background:#205bce;border-color:#205bce}
+    .links a:last-child:is(:hover,:focus-visible){background:#eff5fe;color:#1d54bd;border-color:#91b6f3}
+    .catalog.list{grid-template-columns:1fr;gap:10px}
+    .list .chapter{flex-direction:row;align-items:center;border-radius:12px;padding:14px 19px}
+    .list .links{width:310px}
+    .list .badge{width:45px;height:45px}
+    .list .badge .icon{width:25px;height:25px}
+    .list .num{display:inline-block;margin:0 23px 0 4px;vertical-align:middle}
+    .list h3{display:inline;vertical-align:middle;font-size:18px}
+    .empty{text-align:center;padding:60px 12px;border:1px dashed #c2d2e7;border-radius:14px}
+    .empty button{margin-top:14px;font-size:15px;color:var(--blue);font-weight:700;text-decoration:underline;text-underline-offset:4px}
+    footer.wrap{display:flex;align-items:center;justify-content:space-between;gap:18px;font-size:14px;color:var(--muted);margin:26px auto 38px}
+    footer p,footer a{display:flex;gap:6px;align-items:center}
+    footer a{flex-shrink:0;font-weight:600;padding:5px 0 5px 6px}
+    footer a:hover{color:var(--blue)}
+    footer .icon{width:16px;height:16px}
+    @media (min-width:1550px){.hero .wrap{min-height:250px}}
+    @media (max-width:1110px) and (min-width:951px){
+      .wrap{width:93%}.chapter{padding:18px 15px 15px}.badge{width:44px;height:44px}.topic{gap:10px}h3{font-size:18px}.catalog{gap:14px}
+    }
+    @media (max-width:950px){
+      .catalog{grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}
+      .hero .wrap{min-height:204px}.art{width:53%;right:-6%}
+      .stats{font-size:14px;gap:12px}.kicker{font-size:11px}
+      .list .num{display:block;margin:0 0 2px}.list .links{width:267px}
+      .chapter{padding:19px 18px 16px}h3{font-size:19px}
+    }
+    @media (max-width:740px){
+      .art{right:-9%;width:52%}.hero .wrap{min-height:182px}
+      h1{font-size:clamp(28px,4.95vw,36px);margin:11px 0 16px}
+      .intro{padding-block:29px}.kicker{font-size:10px;letter-spacing:.12em}
+      .stats{gap:9px;font-size:13px}.stats .icon{display:none}
+      .badge{width:42px;height:42px;border-radius:12px}.badge .icon{width:24px;height:24px}
+      .topic{gap:10px}.chapter{padding:15px 13px;gap:15px}.catalog{gap:12px}
+      h3{font-size:17px}.links{gap:7px}.links a{gap:6px}
+      .toolbar{margin:22px 0 15px}h2{font-size:21px}.search{width:235px}
+      .list .links{width:235px}.list .chapter{padding:12px}.list h3{font-size:17px}
+    }
+    @media (max-width:630px){
+      .wrap{width:92%}.hero .wrap{min-height:158px}
+      .catalog{grid-template-columns:1fr}.chapter{padding:17px 18px 15px;gap:17px}
+      .art{width:44%;right:-5%}.topic{gap:13px}
+      h1{font-size:clamp(24px,5.75vw,33px)}.badge{width:45px;height:45px}
+      .intro{padding-block:28px}.kicker{font-size:9px;letter-spacing:.11em;gap:7px}.kicker:before{width:17px;height:2px}
+      h3{font-size:19px}.num{font-size:10px}
+      .toolbar{margin:20px 0 14px;gap:12px;flex-wrap:wrap}
+      .toolbar h2{font-size:20px}.tools{gap:8px;flex:1;justify-content:flex-end}
+      .views button{width:32px}.search{flex:1;max-width:240px;padding:0 9px;gap:6px}
+      .search input{font-size:16px}.search input::placeholder{font-size:13px}
+      .list .badge{display:none}.list .chapter{gap:9px;padding:12px 14px}.list .links{width:auto;flex:none}
+      .list .links a{width:55px;min-height:44px;flex-direction:column;gap:2px;font-size:11px;line-height:1.25}
+      .list .links .icon{width:15px;height:15px}.list h3{display:block;font-size:16px}
+      footer.wrap{font-size:12px;gap:12px;margin:18px auto 24px}footer p{align-items:flex-start}footer p .icon{margin-top:2px}
+    }
+    @media (max-width:490px){
+      .hero .wrap{min-height:152px}.intro{padding:23px 0}
+      .art{width:48%;right:-8%;top:-8px}
+      .stats{font-size:12px;gap:9px}.stats span{gap:3px}.stats i{height:10px}
+      h1{font-size:clamp(22px,6.3vw,30px);margin:9px 0 17px}
+      .kicker{font-size:8.5px;letter-spacing:.12em}
+      .toolbar{display:grid;grid-template-columns:1fr auto;margin-top:17px;gap:11px}
+      .tools{display:contents}.search{grid-row:2;grid-column:1/-1;max-width:none;width:100%;padding:0 13px;gap:8px}
+      .search input::placeholder{font-size:14px}.views{height:39px}.views button{width:34px}
+      .links a{min-height:44px}
+    }
+    @media (max-width:365px){.art{width:43%;right:-7%}.stats{font-size:11px}.chapter{padding:14px}h3{font-size:17px}.list .links a{width:49px}.list h3{font-size:14px}}
+    @media print{
+      body{background:#fff}.wrap{width:100%}.art,.tools,footer a,.hero:after{display:none}.hero .wrap{min-height:0}.intro{padding:8px 0 14px}
+      h1{font-size:24pt;margin:4px 0}.stats{font-size:10pt}.toolbar{margin:12px 0}.catalog{display:block}.chapter,.list .chapter{break-inside:avoid;flex-direction:row;align-items:center;border:0;border-bottom:1px solid #c7d0dc;padding:8px 0;border-radius:0;box-shadow:none}
+      .badge{display:none}.num,.list .num{display:inline-block;font-size:8pt;margin:0 10px 0 0}h3,.list h3{display:inline;font-size:11pt}
+      .links,.list .links{width:220px}.links a{min-height:28px;font-size:10pt}footer.wrap{margin:12px 0}
+    }
+  </style>
+</head>
+<body id="top">
+  <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <symbol id="book" viewBox="0 0 24 24"><path d="M12 6C9 4 5 4 2 5v14c3-1 7-1 10 1 3-2 7-2 10-1V5c-3-1-7-1-10 1Zm0 0v14"/></symbol>
+      <symbol id="terminal" viewBox="0 0 24 24"><rect x="2.25" y="3.75" width="19.5" height="16.5" rx="2.7"/><path d="m6.5 9 3 3-3 3m6 0h4.5"/></symbol>
+      <symbol id="layers" viewBox="0 0 24 24"><path d="m2 7 10-5 10 5-10 5ZM2 12l10 5 10-5M2 17l10 5 10-5"/></symbol>
+      <symbol id="grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.3"/><rect x="14" y="3" width="7" height="7" rx="1.3"/><rect x="3" y="14" width="7" height="7" rx="1.3"/><rect x="14" y="14" width="7" height="7" rx="1.3"/></symbol>
+      <symbol id="rows" viewBox="0 0 24 24"><path d="M3 5h1m5 0h12M3 12h1m5 0h12M3 19h1m5 0h12"/></symbol>
+      <symbol id="search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7.4"/><path d="m16.1 16.1 5.1 5.1"/></symbol>
+      <symbol id="info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.4"/><path d="M12 11v5m0-9v.3"/></symbol>
+      <symbol id="up" viewBox="0 0 24 24"><path d="M12 21V4m-7 7 7-7 7 7"/></symbol>
+      <symbol id="cloud" viewBox="0 0 24 24"><path d="M6 18.8a4.8 4.8 0 0 1-.7-9.55 6.85 6.85 0 0 1 13.2 1.1A4.25 4.25 0 0 1 18 18.8Z"/></symbol>
+      <symbol id="arch" viewBox="0 0 24 24"><rect x="8.2" y="2.4" width="7.6" height="5.1" rx="1.3"/><rect x="1.9" y="16.4" width="7.3" height="5.1" rx="1.3"/><rect x="14.8" y="16.4" width="7.3" height="5.1" rx="1.3"/><path d="M12 7.5V12m-6.5 4.2V12h13v4.2"/></symbol>
+      <symbol id="move" viewBox="0 0 24 24"><path d="M3 7h17m-4.5-4.5L20 7l-4.5 4.5M21 17H4m4.5-4.5L4 17l4.5 4.5"/></symbol>
+      <symbol id="shield" viewBox="0 0 24 24"><path d="M12 2a22 22 0 0 0 8.4 3v6c0 5-3.7 8.7-8.4 11-4.7-2.3-8.4-6-8.4-11V5A22 22 0 0 0 12 2Z"/><path d="m8.25 11.8 2.55 2.55 5-5"/></symbol>
+      <symbol id="pulse" viewBox="0 0 24 24"><path d="M2 12h4l3.2-8 5.1 16 3.3-8H22"/></symbol>
+      <symbol id="code" viewBox="0 0 24 24"><path d="m6.7 7-5 5 5 5m10.6-10 5 5-5 5M14 3l-4 18"/></symbol>
+      <symbol id="cost" viewBox="0 0 24 24"><path d="M3 3v18h18M7.5 16v-4m5.4 4V9m5.4 7V5" stroke-width="2"/></symbol>
+      <symbol id="automation" viewBox="0 0 24 24"><path d="M9.6 2.2h4.8l.5 2.6 1.9 1.1 2.5-.8 2.4 4.1-2 1.8v2l2 1.8-2.4 4.1-2.5-.8-1.9 1.1-.5 2.6H9.6l-.5-2.6-1.9-1.1-2.5.8-2.4-4.1 2-1.8v-2l-2-1.8 2.4-4.1 2.5.8 1.9-1.1Z"/><circle cx="12" cy="12" r="3.4"/></symbol>
+      <symbol id="data" viewBox="0 0 24 24"><ellipse cx="12" cy="5.7" rx="8.2" ry="3.1"/><path d="M3.8 5.7v12.6a8.2 3.1 0 0 0 16.4 0V5.7M3.8 12a8.2 3.1 0 0 0 16.4 0"/></symbol>
+      <symbol id="globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.6"/><ellipse cx="12" cy="12" rx="4.35" ry="9.6"/><path d="M2.5 12h19"/></symbol>
+      <symbol id="people" viewBox="0 0 24 24"><circle cx="9.2" cy="7.7" r="3.6"/><path d="M2 20v-1.3c0-3.2 3.3-5 7.2-5s7.2 1.8 7.2 5V20M16 4.3a3.5 3.5 0 0 1 0 6.8m2.2 3.2c2.2.7 3.8 2.2 3.8 4.4V20"/></symbol>
+      <symbol id="cap" viewBox="0 0 24 24"><path d="M1.5 9 12 4l10.5 5L12 14ZM5 11v5.8Q12 22 19 16.8V11m3.5-2v7"/></symbol>
+    </defs>
+  </svg>
+  <header class="hero">
+    <div class="wrap">
+      <div class="intro">
+        <p class="kicker" lang="en">CLOUD COMPUTING SECURITY</p>
+        <h1>클라우드 컴퓨팅 보안</h1>
+        <div class="stats">
+          <span><svg class="icon" aria-hidden="true"><use href="#layers"/></svg>전체 <b>12장</b></span><i></i>
+          <span><svg class="icon" aria-hidden="true"><use href="#book"/></svg>강의교안 <b>12개</b></span><i></i>
+          <span><svg class="icon" aria-hidden="true"><use href="#terminal"/></svg>실습 <b>11개</b></span>
+        </div>
+      </div>
+      <svg class="art" viewBox="0 0 570 240" fill="none" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="ice" x2=".16" y2="1">
+            <stop stop-color="white"/><stop offset="1" stop-color="#b5d6ff"/>
+          </linearGradient>
+          <linearGradient id="edge" x2=".75" y2=".65">
+            <stop stop-color="#cfe9ff"/><stop offset=".5" stop-color="#97c6ff"/><stop offset="1" stop-color="#4283f5"/>
+          </linearGradient>
+          <linearGradient id="plate">
+            <stop stop-color="#a9ccff"/><stop offset=".47" stop-color="#7aacf6"/><stop offset=".5" stop-color="#497fe3"/><stop offset="1" stop-color="#2864cb"/>
+          </linearGradient>
+          <linearGradient id="deck" x2=".8" y2=".65">
+            <stop stop-color="#d6ebff"/><stop offset="1" stop-color="#88baff"/>
+          </linearGradient>
+          <linearGradient id="deep" x2=".72" y2="1">
+            <stop stop-color="#549fff"/><stop offset=".5" stop-color="#256cf2"/><stop offset="1" stop-color="#1046c4"/>
+          </linearGradient>
+          <linearGradient id="white" x2=".33" y2="1">
+            <stop stop-color="#fff"/><stop offset=".58" stop-color="#f6fbff"/><stop offset="1" stop-color="#daedff"/>
+          </linearGradient>
+          <filter id="blur" x="-.7" y="-1" width="2.4" height="3"><feGaussianBlur stdDeviation="7"/></filter>
+          <path id="topface" d="M-103-5-11-49Q0-54 11-49L103-5Q114 0 103 5L11 49Q0 54-11 49L-103 5Q-114 0-103-5Z"/>
+          <g id="tile">
+            <path d="M-108.5 0H108.5V10Q108.5 13 103 15L11 59Q0 64-11 59L-103 15Q-108.5 13-108.5 10Z" fill="url(#plate)"/>
+            <use href="#topface" fill="url(#deck)" stroke="#e4f5ff" stroke-width="1.5"/>
+          </g>
+          <g id="server">
+            <path fill="url(#plate)" d="M-42-1H42V13Q42 15 39 17L4 34Q0 36-4 34L-39 17Q-42 15-42 13Z"/>
+            <path fill="url(#white)" d="M-42-1 0 19V35Q-2 35-4 34L-39 17Q-42 15-42 13Z"/>
+            <path d="M-39-3-4-20Q0-22 4-20L39-3Q45 0 39 3L4 20Q0 22-4 20L-39 3Q-45 0-39-3Z" fill="url(#ice)" stroke="#fff" stroke-width="1.4"/>
+            <path d="m-33 13 13 6" stroke="#3b79d5" stroke-width="3" stroke-linecap="round"/>
+            <circle cx="-9" cy="24.5" r="2.2" fill="#10b1ac"/>
+            <path d="m25 15 10-5" stroke="#b9deff" stroke-width="2.4" stroke-linecap="round"/>
+          </g>
+          <g id="db">
+            <path d="M-32 0H32V16a32 13 0 0 1-64 0Z" fill="url(#plate)"/>
+            <ellipse rx="32" ry="13" fill="url(#ice)" stroke="white" stroke-width="1.3"/>
+            <path d="m-22 13 7 2.4" stroke="#fcffff" stroke-width="2.7" stroke-linecap="round"/>
+          </g>
+          <g id="cube">
+            <path d="M0-10 17-2V17L0 25-17 17V-2Z" fill="url(#plate)"/>
+            <path d="M0 6V25L-17 17V-2Z" fill="url(#ice)"/>
+            <path d="M0-10 17-2 0 6-17-2Z" fill="#f4faff" stroke="white" stroke-linejoin="round"/>
+          </g>
+          <g id="point">
+            <ellipse rx="7" ry="4.5" fill="#fff" stroke="#6596f6" stroke-width="1.5"/>
+            <ellipse rx="3" ry="1.9" fill="#2c71fe"/>
+          </g>
+          <path id="cloudbody" d="M-60 45C-81 45-96 30-96 10S-81-24-61-25C-55-48-37-65-9-65C18-65 38-47 43-24C66-26 85-11 85 11C85 30 71 45 50 45Z"/>
+          <path id="seal" d="M0-40Q16-30 36-27V-2Q36 26 0 45Q-36 26-36-2V-27Q-16-30 0-40Z"/>
+        </defs>
+        <g stroke="#8fbbfb" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round">
+          <path d="m-20 163 96-46 81 39 133-64 110 53 99-47 108 52M128 258l118-57m164-139 79-38 108 52M35 84l73 35 94-45m210 115 55 26 143-69" stroke-dasharray="4 6"/>
+          <path d="m37 228 87-42 37 18 34-16m-63-86 42-20-60-29 55-26m253 119 112 54 55-27M394 61l-45-22 77-37M24 79l57-28" opacity=".8"/>
+          <path d="m74 157 101-49 48 23M326 102l66-32 54 26m-81 78 31 15 99-48M263 181l-61 30-99-48" stroke="#6499f1" stroke-width="2"/>
+        </g>
+        <use href="#point" x="202" y="211"/><use href="#point" x="175" y="108"/>
+        <use href="#point" x="392" y="70"/><use href="#point" x="396" y="189"/>
+        <use href="#point" x="114" y="53"/><use href="#point" x="535" y="200"/>
+        <use href="#point" x="491" y="24"/><use href="#point" x="37" y="228"/>
+        <use href="#cube" transform="translate(159 49) scale(.71)"/>
+        <use href="#cube" transform="translate(60 97) scale(.48)"/>
+        <use href="#cube" transform="translate(429 36) scale(.72)"/>
+        <use href="#cube" transform="translate(537 113) scale(.53)"/>
+        <use href="#cube" transform="translate(436 195) scale(.61)"/>
+        <g transform="translate(102 145)">
+          <ellipse cy="23" rx="51" ry="14" fill="#3174da" opacity=".19" filter="url(#blur)"/>
+          <use href="#server"/><use href="#server" y="-19"/><use href="#server" y="-38"/>
+          <path d="m-19-38 19-9 19 9-19 9Z" stroke="#86b4fa" stroke-width="1.2"/>
+          <path d="m-10-38 10-5 10 5-10 5Z" fill="#85b6ff"/>
+        </g>
+        <g transform="translate(475 130)">
+          <ellipse cy="22" rx="43" ry="13" fill="#3174da" opacity=".21" filter="url(#blur)"/>
+          <use href="#db"/><use href="#db" y="-19"/><use href="#db" y="-38"/>
+          <ellipse cy="-38" rx="22" ry="8.2" stroke="#97bef9" stroke-width="1.1"/>
+        </g>
+        <g transform="translate(285 152)">
+          <use href="#topface" transform="translate(0 24)" fill="#4889ef" opacity=".37" filter="url(#blur)"/>
+          <use href="#tile" y="12"/>
+          <use href="#tile" y="-4"/>
+          <use href="#topface" y="-4" fill="url(#ice)"/>
+          <use href="#topface" transform="translate(0 -4) scale(.89)" fill="url(#deck)" stroke="#fff" stroke-width="1.2"/>
+          <ellipse cy="-2" rx="68" ry="16" fill="#2361d7" opacity=".47" filter="url(#blur)"/>
+        </g>
+        <g transform="translate(281 96)">
+          <use href="#cloudbody" x="15" y="-8" fill="url(#edge)" stroke="#80b3fc"/>
+          <use href="#cloudbody" x="11.25" y="-6" fill="url(#edge)"/>
+          <use href="#cloudbody" x="7.5" y="-4" fill="url(#edge)"/>
+          <use href="#cloudbody" x="3.75" y="-2" fill="url(#edge)"/>
+          <use href="#cloudbody" fill="url(#white)" stroke="white" stroke-width="2.5"/>
+          <path d="M-85 15c-1-16 11-29 30-29m6-6c5-24 21-34 41-34" stroke="white" stroke-width="3.6" stroke-linecap="round" opacity=".8"/>
+        </g>
+        <g transform="translate(290 122)">
+          <use href="#seal" transform="translate(-6 6)" opacity=".25" filter="url(#blur)" fill="#1d57d2"/>
+          <use href="#seal" x="6" y="-2" fill="#0c44b5" stroke="#3775e2" stroke-width="2"/>
+          <use href="#seal" fill="url(#deep)" stroke="#dbeeff" stroke-width="2"/>
+          <use href="#seal" transform="scale(.855)" stroke="#85bdff" stroke-width="1.3"/>
+          <rect x="-13.8" y="-4" width="27.6" height="22" rx="4.6" fill="url(#white)"/>
+          <path d="M-8.5-3v-6a8.5 8.5 0 0 1 17 0v6" stroke="white" stroke-width="4.5"/>
+          <circle cy="5" r="3.2" fill="#2360d1"/><path d="M0 6v5" stroke="#2360d1" stroke-width="3.3" stroke-linecap="round"/>
+        </g>
+      </svg>
+    </div>
+  </header>
+  <main class="wrap">
+    <div class="toolbar">
+      <h2 id="heading">강의 목차</h2>
+      <div class="tools" hidden>
+        <label class="search">
+          <svg class="icon" aria-hidden="true"><use href="#search"/></svg>
+          <input id="query" type="search" placeholder="장 번호 또는 제목 검색" aria-label="장 번호 또는 제목 검색" aria-controls="catalog" autocomplete="off" spellcheck="false">
+        </label>
+        <div class="views" role="group" aria-label="보기 방식">
+          <button type="button" data-view="grid" aria-pressed="true" aria-label="카드 보기" title="카드 보기"><svg class="icon" aria-hidden="true"><use href="#grid"/></svg></button>
+          <button type="button" data-view="list" aria-pressed="false" aria-label="목록 보기" title="목록 보기"><svg class="icon" aria-hidden="true"><use href="#rows"/></svg></button>
+        </div>
+      </div>
+    </div>
+    <p class="blind" id="count" role="status"></p>
+    <!-- 교안과 실습 파일은 이 문서와 같은 폴더에 둡니다. 10장과 11장은 실습 파일 하나를 공유합니다. -->
+    <ul class="catalog" id="catalog" aria-labelledby="heading">
+      <li class="chapter blue" data-no="01" data-tags="cloud foundations 멀티 클라우드 관리형 서비스">
+        <div class="topic">
+          <span class="badge"><svg class="icon" aria-hidden="true"><use href="#cloud"/></svg></span>
+          <div><span class="num" lang="en">CHAPTER 01</span><h3>클라우드 기초</h3></div>
+        </div>
+        <div class="links">
+          <a href="./Cloud_01_Lecture.html" target="_blank" rel="noopener" title="Cloud_01_Lecture.html · 새 탭에서 열기" aria-label="1장 클라우드 기초 강의교안 (새 탭)"><svg class="icon" aria-hidden="true"><use href="#book"/></svg>강의교안</a>
+          <a href="./Cloud_01_Lab.html" target="_blank" rel="noopener" title="Cloud_01_Lab.html · 새 탭에서 열기" aria-label="1장 클라우드 기초 실습 (새 탭)"><svg class="icon" aria-hidden="true"><use href="#terminal"/></svg>실습</a>
+        </div>
+      </li>
+      <li class="chapter purple" data-no="02" data-tags="architecture 컨테이너 확장성 마이크로서비스">
+        <div class="topic">
+          <span class="badge"><svg class="icon" aria-hidden="true"><use href="#arch"/></svg></span>
+          <div><span class="num" lang="en">CHAPTER 02</span><h3>클라우드 아키텍처</h3></div>
+        </div>
+        <div class="links">
+          <a href="./Cloud_02_Lecture.html" target="_blank" rel="noopener" title="Cloud_02_Lecture.html · 새 탭에서 열기" aria-label="2장 클라우드 아키텍처 강의교안 (새 탭)"><svg class="icon" aria-hidden="true"><use href="#book"/></svg>강의교안</a>
+          <a href="./Cloud_02_Lab.html" target="_blank" rel="noopener" title="Cloud_02_Lab.html · 새 탭에서 열기" aria-label="2장 클라우드 아키텍처 실습 (새 탭)"><svg class="icon" aria-hidden="true"><use href="#terminal"/></svg>실습</a>
+        </div>
+      </li>
+      <li class="chapter teal" data-no="03" data-tags="migration 이전 패턴">
+        <div class="topic">
+          <span class="badge"><svg class="icon" aria-hidden="true"><use href="#move"/></svg></span>
+          <div><span class="num" lang="en">CHAPTER 03</span><h3>마이그레이션</h3></div>
+        </div>
+        <div class="links">
+          <a href="./Cloud_03_Lecture.html" target="_blank" rel="noopener" title="Cloud_03_Lecture.html · 새 탭에서 열기" aria-label="3장 마이그레이션 강의교안 (새 탭)"><svg class="icon" aria-hidden="true"><use href="#book"/></svg>강의교안</a>
+          <a href="./Cloud_03_Lab.html" target="_blank" rel="noopener" title="Cloud_03_Lab.html · 새 탭에서 열기" aria-label="3장 마이그레이션 실습 (새 탭)"><svg class="icon" aria-hidden="true"><use href="#terminal"/></svg>실습</a>
+        </div>
+      </li>
+      <li class="chapter blue" data-no="04" data-tags="security compliance 접근 관리 IAM 시크릿 거버넌스">
+        <div class="topic">
+          <span class="badge"><svg class="icon" aria-hidden="true"><use href="#shield"/></svg></span>
+          <div><span class="num" lang="en">CHAPTER 04</span><h3>보안과 컴플라이언스</h3></div>
+        </div>
+        <div class="links">
+          <a href="./Cloud_04_Lecture.html" target="_blank" rel="noopener" title="Cloud_04_Lecture.html · 새 탭에서 열기" aria-label="4장 보안과 컴플라이언스 강의교안 (새 탭)"><svg class="icon" aria-hidden="true"><use href="#book"/></svg>강의교안</a>
+          <a href="./Cloud_04_Lab.html" target="_blank" rel="noopener" title="Cloud_04_Lab.html · 새 탭에서 열기" aria-label="4장 보안과 컴플라이언스 실습 (새 탭)"><svg class="icon" aria-hidden="true"><use href="#terminal"/></svg>실습</a>
+        </div>
+      </li>
+      <li class="chapter teal" data-no="05" data-tags="operations reliability SRE 복구 테스트 모니터링">
+        <div class="topic">
+          <span class="badge"><svg class="icon" aria-hidden="true"><use href="#pulse"/></svg></span>
+          <div><span class="num" lang="en">CHAPTER 05</span><h3>운영과 신뢰성</h3></div>
+        </div>
+        <div class="links">
+          <a href="./Cloud_05_Lecture.html" target="_blank" rel="noopener" title="Cloud_05_Lecture.html · 새 탭에서 열기" aria-label="5장 운영과 신뢰성 강의교안 (새 탭)"><svg class="icon" aria-hidden="true"><use href="#book"/></svg>강의교안</a>
+          <a href="./Cloud_05_Lab.html" target="_blank" rel="noopener" title="Cloud_05_Lab.html · 새 탭에서 열기" aria-label="5장 운영과 신뢰성 실습 (새 탭)"><svg class="icon" aria-hidden="true"><use href="#terminal"/></svg>실습</a>
+        </div>
+      </li>
+      <li class="chapter purple" data-no="06" data-tags="software development 개발 환경 기능 플래그 프로그래밍">
+        <div class="topic">
+          <span class="badge"><svg class="icon" aria-hidden="true"><use href="#code"/></svg></span>
+          <div><span class="num" lang="en">CHAPTER 06</span><h3>소프트웨어 개발</h3></div>
+        </div>
+        <div class="links">
+          <a href="./Cloud_06_Lecture.html" target="_blank" rel="noopener" title="Cloud_06_Lecture.html · 새 탭에서 열기" aria-label="6장 소프트웨어 개발 강의교안 (새 탭)"><svg class="icon" aria-hidden="true"><use href="#book"/></svg>강의교안</a>
+          <a href="./Cloud_06_Lab.html" target="_blank" rel="noopener" title="Cloud_06_Lab.html · 새 탭에서 열기" aria-label="6장 소프트웨어 개발 실습 (새 탭)"><svg class="icon" aria-hidden="true"><use href="#terminal"/></svg>실습</a>
+        </div>
+      </li>
+      <li class="chapter orange" data-no="07" data-tags="cost FinOps 핀옵스 손익분기점 재무 관리">
+        <div class="topic">
+          <span class="badge"><svg class="icon" aria-hidden="true"><use href="#cost"/></svg></span>
+          <div><span class="num" lang="en">CHAPTER 07</span><h3>클라우드 경제와 비용 측정</h3></div>
+        </div>
+        <div class="links">
+          <a href="./Cloud_07_Lecture.html" target="_blank" rel="noopener" title="Cloud_07_Lecture.html · 새 탭에서 열기" aria-label="7장 클라우드 경제와 비용 측정 강의교안 (새 탭)"><svg class="icon" aria-hidden="true"><use href="#book"/></svg>강의교안</a>
+          <a href="./Cloud_07_Lab.html" target="_blank" rel="noopener" title="Cloud_07_Lab.html · 새 탭에서 열기" aria-label="7장 클라우드 경제와 비용 측정 실습 (새 탭)"><svg class="icon" aria-hidden="true"><use href="#terminal"/></svg>실습</a>
+        </div>
+      </li>
+      <li class="chapter blue" data-no="08" data-tags="automation IaC 코드형 인프라 CLI">
+        <div class="topic">
+          <span class="badge"><svg class="icon" aria-hidden="true"><use href="#automation"/></svg></span>
+          <div><span class="num" lang="en">CHAPTER 08</span><h3>자동화</h3></div>
+        </div>
+        <div class="links">
+          <a href="./Cloud_08_Lecture.html" target="_blank" rel="noopener" title="Cloud_08_Lecture.html · 새 탭에서 열기" aria-label="8장 자동화 강의교안 (새 탭)"><svg class="icon" aria-hidden="true"><use href="#book"/></svg>강의교안</a>
+          <a href="./Cloud_08_Lab.html" target="_blank" rel="noopener" title="Cloud_08_Lab.html · 새 탭에서 열기" aria-label="8장 자동화 실습 (새 탭)"><svg class="icon" aria-hidden="true"><use href="#terminal"/></svg>실습</a>
+        </div>
+      </li>
+      <li class="chapter teal" data-no="09" data-tags="data database 데이터베이스 데이터옵스">
+        <div class="topic">
+          <span class="badge"><svg class="icon" aria-hidden="true"><use href="#data"/></svg></span>
+          <div><span class="num" lang="en">CHAPTER 09</span><h3>데이터</h3></div>
+        </div>
+        <div class="links">
+          <a href="./Cloud_09_Lecture.html" target="_blank" rel="noopener" title="Cloud_09_Lecture.html · 새 탭에서 열기" aria-label="9장 데이터 강의교안 (새 탭)"><svg class="icon" aria-hidden="true"><use href="#book"/></svg>강의교안</a>
+          <a href="./Cloud_09_Lab.html" target="_blank" rel="noopener" title="Cloud_09_Lab.html · 새 탭에서 열기" aria-label="9장 데이터 실습 (새 탭)"><svg class="icon" aria-hidden="true"><use href="#terminal"/></svg>실습</a>
+        </div>
+      </li>
+      <li class="chapter purple" data-no="10" data-tags="network 장애 대응 10·11장 공통 통합 실습">
+        <div class="topic">
+          <span class="badge"><svg class="icon" aria-hidden="true"><use href="#globe"/></svg></span>
+          <div><span class="num" lang="en">CHAPTER 10</span><h3>네트워크</h3></div>
+        </div>
+        <div class="links">
+          <a href="./Cloud_10_Lecture.html" target="_blank" rel="noopener" title="Cloud_10_Lecture.html · 새 탭에서 열기" aria-label="10장 네트워크 강의교안 (새 탭)"><svg class="icon" aria-hidden="true"><use href="#book"/></svg>강의교안</a>
+          <a href="./Cloud_10_11_Lab.html" target="_blank" rel="noopener" title="Cloud_10_11_Lab.html · 새 탭에서 열기" aria-label="10장과 11장 통합 실습 (새 탭)"><svg class="icon" aria-hidden="true"><use href="#terminal"/></svg>통합 실습</a>
+        </div>
+      </li>
+      <li class="chapter orange" data-no="11" data-tags="culture 조직문화 서비스 연속성 10·11장 공통 통합 실습">
+        <div class="topic">
+          <span class="badge"><svg class="icon" aria-hidden="true"><use href="#people"/></svg></span>
+          <div><span class="num" lang="en">CHAPTER 11</span><h3>조직 문화</h3></div>
+        </div>
+        <div class="links">
+          <a href="./Cloud_11_Lecture.html" target="_blank" rel="noopener" title="Cloud_11_Lecture.html · 새 탭에서 열기" aria-label="11장 조직 문화 강의교안 (새 탭)"><svg class="icon" aria-hidden="true"><use href="#book"/></svg>강의교안</a>
+          <a href="./Cloud_10_11_Lab.html" target="_blank" rel="noopener" title="Cloud_10_11_Lab.html · 새 탭에서 열기" aria-label="10장과 11장 통합 실습 (새 탭)"><svg class="icon" aria-hidden="true"><use href="#terminal"/></svg>통합 실습</a>
+        </div>
+      </li>
+      <li class="chapter blue" data-no="12" data-tags="professional development 경력 자기 계발 클라우드 엔지니어">
+        <div class="topic">
+          <span class="badge"><svg class="icon" aria-hidden="true"><use href="#cap"/></svg></span>
+          <div><span class="num" lang="en">CHAPTER 12</span><h3>개인과 전문성 개발</h3></div>
+        </div>
+        <div class="links">
+          <a href="./Cloud_12_Lecture.html" target="_blank" rel="noopener" title="Cloud_12_Lecture.html · 새 탭에서 열기" aria-label="12장 개인과 전문성 개발 강의교안 (새 탭)"><svg class="icon" aria-hidden="true"><use href="#book"/></svg>강의교안</a>
+          <a href="./Cloud_12_Lab.html" target="_blank" rel="noopener" title="Cloud_12_Lab.html · 새 탭에서 열기" aria-label="12장 개인과 전문성 개발 실습 (새 탭)"><svg class="icon" aria-hidden="true"><use href="#terminal"/></svg>실습</a>
+        </div>
+      </li>
+    </ul>
+    <div class="empty" hidden>
+      <p>검색어와 일치하는 장이 없습니다.</p>
+      <button id="reset" type="button">전체 목차 보기</button>
+    </div>
+  </main>
+  <footer class="wrap">
+    <p><svg class="icon" aria-hidden="true"><use href="#info"/></svg>10장과 11장은 하나의 통합 실습을 사용합니다.</p>
+    <a href="#top">맨 위로<svg class="icon" aria-hidden="true"><use href="#up"/></svg></a>
+  </footer>
+  <script>
+    (() => {
+      const catalog = document.getElementById('catalog');
+      const chapters = Array.from(catalog.children);
+      const query = document.getElementById('query');
+      const count = document.getElementById('count');
+      const empty = document.querySelector('.empty');
+      const buttons = document.querySelectorAll('[data-view]');
+      const normalize = s => s.normalize('NFC').toLowerCase().replace(/\s+/g, '');
+      function search() {
+        const text = normalize(query.value);
+        const chapter = text.match(/^(?:제|chapter|ch\.?)?0*(\d{1,2})장?(.*)$/);
+        let matches = 0;
+        for (const row of chapters) {
+          const number = Number(row.dataset.no);
+          const target = normalize(row.querySelector('h3').textContent + ' ' + row.dataset.tags + ' ' +
+            [...row.querySelectorAll('a')].map(a => a.getAttribute('href') + a.textContent).join(' '));
+          const show = chapter ? number === Number(chapter[1]) && target.includes(chapter[2]) : target.includes(text);
+          row.hidden = !show;
+          if (show) matches++;
+        }
+        count.textContent = '검색 결과 ' + matches + '개 장';
+        empty.hidden = matches !== 0;
+      }
+      function switchTo(mode) {
+        catalog.classList.toggle('list', mode === 'list');
+        buttons.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.view === mode)));
+      }
+      buttons.forEach(button => button.addEventListener('click', () => {
+        switchTo(button.dataset.view);
+        try { localStorage.setItem('cloud-course-view', button.dataset.view); } catch {}
+      }));
+      try { if (localStorage.getItem('cloud-course-view') === 'list') switchTo('list'); } catch {}
+      query.addEventListener('input', search);
+      document.getElementById('reset').addEventListener('click', () => {
+        query.value = '';
+        search();
+        query.focus();
+      });
+      window.addEventListener('pageshow', search);
+      document.querySelector('.tools').hidden = false;
+      search();
+    })();
+  </script>
+</body>
+</html>

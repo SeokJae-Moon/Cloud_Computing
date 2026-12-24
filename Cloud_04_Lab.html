@@ -1,0 +1,174 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>클라우드 실습실 · 대학 학사 시스템 · 보안과 컴플라이언스</title>
+<style>
+:root{--ink:#1d223a;--sub:#555f78;--light:#f0f1ff;--deep:#5145b8;--blue:#6358d4;--ok:#07715d;--red:#b84027;--pale:#e6f6ef;--bd:#dfe2ef;--surface:#f4f5fb;--paper:#fff;--mid:#e5e8f6;--warm:#fff1e7;--mono:"Cascadia Mono",Consolas,monospace}
+*{box-sizing:border-box}body,button,input,select,textarea{font:15px/1.55 Pretendard,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans CJK KR",sans-serif;letter-spacing:-.025em;color:var(--ink)}body{margin:0;background:var(--surface);word-break:keep-all;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}button,select,input,textarea{background:var(--paper);border:1px solid var(--bd);border-radius:9px;padding:9px 14px;font-weight:600;max-width:100%}button,select{cursor:pointer}button{font-size:14px;display:inline-flex;justify-content:center;align-items:center;gap:7px;transition:background .15s}button:hover{background:var(--light);border-color:var(--blue)}button:disabled{opacity:.45;cursor:default}button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid #eea548;outline-offset:3px}
+h1,h2,h3,p,fieldset{margin:0}p{color:var(--sub)}h1{font-size:clamp(24px,2.2vw,32px);letter-spacing:-.055em;line-height:1.36}h2{font-size:18px;letter-spacing:-.04em}h3{font-size:16px}small,.fine{font-size:13px;color:var(--sub)}strong{font-weight:750}.line{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.split,.hdr{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap}.wrap{width:min(1180px,94%);margin:auto}header{background:var(--paper);border-bottom:1px solid var(--bd)}.hdr{min-height:70px;padding:11px 0}.hdr strong{font-size:18px}.hdr small{border-left:1px solid var(--bd);padding-left:13px}.logo{background:#5349ba;border-radius:11px;display:inline-flex;width:37px;height:37px;align-items:center;justify-content:center;color:#fff}.chip{color:var(--ok);background:var(--pale);padding:5px 10px;font-size:12px;border-radius:18px;font-weight:700}.chip:before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:6px;background:currentColor}nav{display:flex;gap:24px;overflow:auto;scrollbar-width:thin}nav button{padding:12px 2px 14px;white-space:nowrap;background:none;border-radius:0;border:0;border-bottom:3px solid transparent;font-weight:650;color:var(--sub)}nav button[aria-current=true]{border-color:var(--deep);color:var(--deep)}nav button b{font:700 13px var(--mono)}nav button[data-done=true] b{color:var(--ok)}nav button:last-child{margin-left:auto}.primary{color:white;background:var(--deep);border-color:var(--deep)}.primary:hover{background:#393294;color:white}.quiet{background:transparent;border-color:transparent;color:var(--sub)}.tag{color:var(--deep);font-weight:700;font-size:13px;letter-spacing:.045em}.intro{margin:26px 0 20px;display:flex;align-items:center;gap:18px;justify-content:space-between}.intro p{margin-top:6px}.intro .tag{margin-bottom:6px}.progress{width:142px;flex-shrink:0;font-size:13px;color:var(--sub)}.meter{height:7px;margin-top:8px;border-radius:7px;background:var(--mid);overflow:hidden}.meter i{display:block;border-radius:8px;background:var(--blue);height:100%;transition:width .25s}.grid{display:grid;grid-template-columns:minmax(0,1.98fr) minmax(300px,1fr);gap:18px}.panel,.mission,.rec{background:var(--paper);border:1px solid var(--bd);border-radius:16px;padding:23px;min-width:0}.panel{box-shadow:0 4px 13px #1c265006}.panel>*+*,.rec>*+*{margin-top:17px}.pills{display:flex;align-items:stretch;gap:4px;background:var(--surface);border-radius:11px;padding:4px}.pills button{flex:1;color:var(--sub);background:transparent;padding:8px;border:1px solid transparent}.pills button[aria-pressed=true]{color:var(--deep);background:var(--paper);border-color:var(--bd);box-shadow:0 2px 4px #1612300a}.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}.metric{padding:13px 15px;border-radius:10px;background:var(--surface)}.metric strong{display:block;font-size:clamp(21px,2vw,26px);line-height:1.45;letter-spacing:-.04em}.metric:first-child{background:var(--light);color:var(--deep)}.metric span{font-size:13px;color:var(--sub)}.bad,.bad b{color:var(--red)!important}.good{color:var(--ok)!important}.legend{display:flex;gap:14px;font-size:12px;font-weight:600;color:var(--sub)}.legend i{display:inline-block;width:10px;height:10px;background:var(--blue);border-radius:3px;margin-right:5px}.legend .req{border-radius:10px;background:none;border:2px solid var(--ok)}.legend .miss{background:#f29772}.chart{display:block;width:100%;font-family:inherit;overflow:visible}.chart text{font-size:13px;fill:var(--sub)}.chart .tick{cursor:pointer}.chart .tick:focus{outline:none}.chart .tick:focus .hl,.chart .tick:hover .hl{fill:var(--light);stroke:var(--deep)}.detail{padding:13px 15px;background:var(--surface);border-radius:10px;display:flex;align-items:center;gap:14px;font-size:14px}.detail>b{font:700 17px var(--mono);color:var(--deep)}.detail div{flex:1}.detail button{padding:6px 10px}.range{display:block;margin:20px 0}.range b{font-size:14px}.range output{font-weight:700;color:var(--deep)}input[type=range]{accent-color:var(--deep);display:block;width:100%;padding:0;margin:12px 0 6px;cursor:pointer}.rule{border-top:1px solid var(--bd);padding-top:15px}.hint{background:var(--light);padding:15px;border-radius:10px;font-size:14px;color:var(--ink)}.hint b{display:block;color:var(--deep);margin-bottom:4px}.hint.warn{background:var(--warm)}.hint.warn b{color:var(--red)}.hint.win{background:var(--pale)}.hint.win b{color:var(--ok)}.mission{display:flex;justify-content:space-between;align-items:center;gap:14px;margin-top:18px;padding:19px 22px}.mission p{margin-top:4px;font-size:14px}.mission button{flex:none}.mission b{color:var(--deep)}summary{font-size:14px;cursor:pointer;font-weight:650;color:var(--deep)}details p{font-size:14px;margin-top:10px}details{padding:14px 0}.tableWrap{overflow-x:auto}table{width:100%;font-size:14px;border-collapse:collapse;text-align:left}th,td{padding:12px 10px;border-bottom:1px solid var(--bd);vertical-align:middle}th{color:var(--sub);font-size:13px;background:var(--surface)}td:last-child{text-align:right;font-weight:700}td input{width:96px;text-align:right;padding:8px}input[type=number]{min-width:70px}.bill{display:flex;border-radius:8px;overflow:hidden;height:19px}.bill i{transition:width .2s}.sw{display:inline-block;width:10px;height:10px;margin-right:7px;border-radius:3px}.amount{font:bold 31px var(--mono);color:var(--deep)}.stretch{width:100%}.choices{display:grid;gap:10px}.choices button{text-align:left;justify-content:flex-start;padding:13px;line-height:1.6;font-size:15px}.choices button i{display:grid;place-items:center;min-width:28px;height:28px;background:var(--surface);font:600 14px var(--mono);border-radius:7px}.choices button.sel{border-color:var(--red);color:var(--red);background:var(--warm)}.choices button.right{border-color:var(--ok);color:var(--ok);background:var(--pale)}.steps{display:grid;gap:8px}.steps button{display:flex;text-align:left;justify-content:space-between;gap:7px}.steps .current{border-color:var(--blue);background:var(--light);color:var(--deep)}.steps b{color:var(--ok)}.log{display:grid;gap:7px;font-size:14px}.log div{display:flex;gap:10px;align-items:baseline}.log b{font:600 12px var(--mono);color:var(--sub)}.map{display:grid;grid-template-columns:1fr 28px 1fr 28px 1fr;align-items:center;text-align:center}.map div{background:var(--pale);padding:17px 6px;border:1px solid var(--bd);border-radius:12px}.map div.issue{background:var(--warm);color:var(--red)}.map b{display:block;font-size:18px;margin-top:6px}.map i{color:var(--sub);font-style:normal}.note{min-height:125px;resize:vertical;width:100%;font-weight:400}.recs{display:grid;grid-template-columns:1fr 1fr;gap:14px}.rec{break-inside:avoid}.rec>p{margin-top:8px}.rec b{color:var(--deep)}footer{font-size:13px;color:var(--sub);display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;border-top:1px solid var(--bd);margin:24px 0 0;padding:17px 0 34px}dialog{border:1px solid var(--bd);border-radius:16px;max-width:min(92vw,440px);background:var(--paper);color:var(--ink);padding:24px}dialog p{margin:10px 0 20px}dialog::backdrop{background:#11142e60}#status{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);padding:10px 18px;background:#242648;color:white;font-weight:600;border-radius:10px;z-index:3;max-width:90%;width:max-content}#status:empty{display:none}button:active{transform:translateY(1px)}[hidden]{display:none!important}.printonly{display:none}
+@media(max-width:900px){.grid{grid-template-columns:1fr}.intro{margin:20px 0}.panel,.rec{padding:18px}.hdr small{display:none}nav{gap:18px}.wrap{width:94%}.chart text{font-size:15px}}
+@media(max-width:610px){.progress,.hdr .chip{display:none}.hdr strong{font-size:15px}.hdr button{font-size:13px;padding:6px}.logo{width:31px;height:31px}.wrap{width:94%}.panel,.rec,.mission{padding:15px}.metric{padding:10px 6px}.metric span{font-size:11px}.metric strong{font-size:18px}.metrics{gap:5px}.mission,.detail{flex-wrap:wrap}.mission button{width:100%}.detail{gap:8px;padding:10px}.detail div{min-width:125px}.detail>b{font-size:14px}.recs{grid-template-columns:1fr}.chart text{font-size:21px}.intro p{font-size:14px}.pills button{padding:8px 5px;font-size:13px}.map b{font-size:14px}.map{grid-template-columns:1fr 16px 1fr 16px 1fr}.map small{font-size:11px}.legend{font-size:11px}.tableWrap table{min-width:480px}nav{gap:15px}nav button{font-size:13px}.hdr,.hdr .line{gap:7px}.hdr strong{letter-spacing:-.06em}h2{font-size:17px}}
+@media(prefers-color-scheme:dark){:root{--ink:#f3f2ff;--sub:#bec1da;--light:#303252;--deep:#b8b2ff;--blue:#998fff;--ok:#60d7bf;--red:#ffac85;--pale:#193e39;--bd:#373d5b;--surface:#14172a;--paper:#1e2239;--mid:#373854;--warm:#452b28;color-scheme:dark}.primary{color:#161829}}
+@media print{@page{size:A4;margin:16mm}body{background:white;color:#15172a}header,footer,.mission,#status,.noprint,.progress,#app{display:none!important}.printonly{display:block}.printonly h1{margin-bottom:20px}.printonly p,.printonly h2{margin:10px 0}.printonly p{white-space:pre-wrap}.rec{padding:15px}.rec p{font-size:13px}.wrap{width:100%}}
+.lesson{margin:5px 0 0;padding:14px 0}.lesson>div{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(255px,100%),1fr));gap:12px;margin:15px 0}.lesson section{border-top:2px solid var(--bd);padding:12px 6px}.lesson h3{font-size:15px}.lesson p{margin-top:6px;line-height:1.7}
+@media print{:root{color-scheme:light;--paper:white;--ink:#101827;--sub:#30394b;--bd:#c2c8d3;--deep:#344d8d}.rec{break-inside:avoid}}
+
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:9px}.tiles button{font-size:14px;text-align:left;line-height:1.5}.tiles button[aria-pressed=true]{border-color:var(--blue);color:var(--deep);background:var(--light)}
+.pair{display:grid;grid-template-columns:1fr auto;align-items:center;gap:8px;border-bottom:1px solid var(--bd);padding:10px 1px;font-size:14px}.pair label,.switch{cursor:pointer;display:flex;align-items:center;gap:10px}.switch{padding:11px 5px;border-bottom:1px solid var(--bd);font-size:14px}.switch input{width:19px;height:19px;flex:none;accent-color:var(--deep)}.switch b{display:block}.switch small{font-size:13px;display:block;color:var(--sub);line-height:1.6}.actions{display:flex;gap:9px;flex-wrap:wrap}.actions button{flex:1 1 auto}.ledger{padding:12px 16px;border-radius:10px;background:var(--surface);line-height:1.65;font-size:14px;display:grid;gap:5px}.ledger small{margin-right:12px;font-family:var(--mono);color:var(--sub)}.ledger strong{font-size:13px;color:var(--sub)}.bars{display:grid;gap:18px}.bar{display:grid;grid-template-columns:90px 1fr 64px;gap:8px;align-items:center;font-size:14px}.bar>div{position:relative;height:33px;display:grid;align-content:space-between;background:var(--surface);border-radius:6px;overflow:hidden}.bar i{height:15px;display:block;border-radius:0 5px 5px 0}.need{background:var(--blue)}.use{background:#15977f}.miss{background:#d45632}.key i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px}.key{font-size:13px;gap:18px}.bar b{text-align:right;font:600 14px var(--mono)}.bank{padding:12px;border:1px solid var(--bd);border-radius:12px}.bank>*+*{margin-top:10px}.line>small{color:var(--sub)}.block{width:100%}.stages{display:grid;gap:7px}.stage{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:10px;background:var(--surface);font-size:14px}.stage>span{font:600 12px var(--mono);color:var(--sub)}.stage>b{margin-right:auto}.stage strong{white-space:nowrap}.stage.pass{background:var(--pale)}.stage.fail{background:var(--warm)}.metric strong{overflow-wrap:anywhere}.map>div{min-width:0}.map{grid-template-columns:minmax(0,1fr) 22px minmax(0,1fr) 22px minmax(0,1fr)}.map b{overflow-wrap:anywhere}.finecopy{font-size:13px;line-height:1.65;color:var(--sub)}.wrap,.intro>*{min-width:0}h1{overflow-wrap:anywhere}.tag{word-break:normal}.rec p,#printout>p{white-space:pre-wrap;overflow-wrap:anywhere}
+@media(max-width:760px){.bar{grid-template-columns:65px 1fr 56px;font-size:12px}.bar b{font-size:12px}.metric strong{font-size:clamp(14px,4.2vw,19px)}.map b{font-size:14px}.map small,.metric span{font-size:12px}.tiles button{font-size:13px}.map{grid-template-columns:minmax(0,1fr) 16px minmax(0,1fr) 16px minmax(0,1fr)}.map div{padding:11px 2px}.stage{font-size:13px}.key{gap:8px}.intro h1{font-size:24px}.intro{align-items:flex-start}}
+@media print{.rec{padding:11px}.rec p{font-size:12px}#printout h1{font-size:23px}#printout h2{font-size:17px}#printout p{font-size:13px}}
+
+</style></head>
+<body><header><div class="wrap"><div class="hdr"><div class="line"><span class="logo"><svg viewBox="0 0 32 32" width="26" height="26" stroke="currentColor" fill="none" stroke-width="1.9" stroke-linecap="round"><path d="M10 24C0 24 1 12 9 12C11 3 23 3 24 13C32 13 32 24 24 24Z"/><path d="M12 19v-2m4 2v-7m4 7v-4"/></svg></span><strong>클라우드 실습실</strong><small>제4장　/　대학 학사 시스템 · 보안과 컴플라이언스</small></div><div class="line"><span class="chip">모의 환경 · 실제 과금 없음</span><button id="reset" aria-label="전체 실습 초기화">↺　처음부터</button></div></div><nav id="tabs" aria-label="실습 선택"></nav></div></header>
+<main class="wrap"><div id="app"></div><div id="printout" class="printonly"></div><footer><span>제4장 보안과 컴플라이언스　·　합성 데이터와 가상 단가 사용</span><span id="saved"></span></footer></main>
+<dialog id="confirm"><h2>처음부터 다시 실습할까요?</h2><p>현재 설정과 네 활동의 기록, 작성한 제안서가 모두 지워집니다.</p><div class="line"><button onclick="by('confirm').close()">취소</button><button class="primary" id="clear">전부 초기화</button></div></dialog>
+<div role="status" id="status"></div>
+<script>
+'use strict';
+const by=id=>document.getElementById(id),n=x=>x.toLocaleString('ko-KR',{maximumFractionDigits:2}),money=x=>n(x)+'원',esc=s=>s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;'), key='cloudcampus04-v1';
+let st=initial(),tab=0,timer=null,noticeTimer;
+try{let old=JSON.parse(localStorage.getItem(key));if(old&&old.records?.length===4&&old.answers?.length===8)st=Object.assign(initial(),old)}catch{}
+function save(){try{localStorage.setItem(key,JSON.stringify(st));by('saved').textContent='이 브라우저에 자동 저장됨'}catch{by('saved').textContent='현재 창에서만 유지 · 보고서를 내려받으세요'}}
+function say(t){by('status').textContent=t;clearTimeout(noticeTimer);noticeTimer=setTimeout(()=>by('status').textContent='',2400)}
+function nav(){by('tabs').innerHTML=labels.map((v,i)=>'<button data-done="'+!!st.records[i]+'" aria-current="'+(tab===i)+'" onclick="setTab('+i+')"><b>'+(st.records[i]?'✓':i==4?'▤':'0'+(i+1))+'</b>'+v+'</button>').join('');let x=by('tabs').querySelector('[aria-current=true]');if(x.offsetLeft+x.offsetWidth>innerWidth||by('tabs').scrollLeft)x.scrollIntoView({block:'nearest',inline:'nearest'})}
+function progress(){let c=st.records.filter(Boolean).length;return '<div class="progress">기록 완료　<b>'+c+' / 4</b><div class="meter"><i style="width:'+25*c+'%"></i></div></div>'}
+function connect(i){if(i===4)return '';let [name,entries]=guide[i];return '<details class="lesson"><summary>개념 연결　·　'+name+'</summary><div>'+entries.map(([t,s])=>'<section><h3>'+t+'</h3><p>'+s+'</p></section>').join('')+'</div></details>'}
+function metric(name,val,c=''){return '<div class="metric"><span>'+name+'</span><strong class="'+c+'">'+val+'</strong></div>'}
+function msg(h,t,c=''){return '<div class="hint '+c+'"><b>'+h+'</b>'+t+'</div>'}
+function mission(t,pass){by('task').innerHTML='<div class="mission"><div><b>'+(pass?'목표 달성':'실습 목표')+'</b><p>'+t+'</p></div><button class="primary" id="record" '+(pass?'':'disabled')+' onclick="record()">결과 기록 후 다음　→</button></div>'}
+function slide(id,name,min,max,step,val,unit,fn){return '<label class="range"><span class="split"><b>'+name+'</b><output id="'+id+'Out">'+n(val)+unit+'</output></span><input aria-label="'+name+'" type="range" min="'+min+'" max="'+max+'" step="'+step+'" id="'+id+'" value="'+val+'" oninput="st.'+id+'=+this.value;by(\''+id+'Out\').textContent=n(st.'+id+')+\''+unit+'\';'+fn+'();save()"><span class="split fine"><span>'+min+unit+'</span><span>'+max+unit+'</span></span></label>'}
+function pills(a,index,fn){return '<div class="pills">'+a.map((k,i)=>'<button aria-pressed="'+(i===index)+'" onclick="'+fn+'('+i+')">'+k+'</button>').join('')+'</div>'}
+function stop(){clearInterval(timer);timer=null;if(by('play'))by('play').textContent='▷ 재생'}
+
+let pending='';
+function base(){return {answers:Array(8).fill(-1),q:0,records:['','','',''],memo:''}}
+function setTab(i){stop();tab=i;nav();by('app').innerHTML='<div class="intro"><div><div class="tag">'+(i===4?'REPORT':'실습 0'+(i+1)+'　/　'+refs[i])+'</div><h1>'+titles[i]+'</h1><p>'+descriptions[i]+'</p></div>'+progress()+'</div><div id="work"></div><div id="task"></div>'+connect(i);draw();window.scrollTo(0,0)}
+function draw(){pending='';[first,second,third,fourth,report][tab]();save()}
+function ready(t,pass,s){pending=pass?s:'';mission(t,!!pass)}
+function record(){if(!pending||by('record').disabled)return;st.records[tab]=pending;save();say('실습 0'+(tab+1)+' 결과를 기록했습니다.');setTab(tab+1)}
+function layout(l,r){by('work').innerHTML='<div class="grid"><section class="panel" id="result" aria-live="polite">'+l+'</section><section class="panel">'+r+'</section></div>'}
+const h=s=>'<h2>'+s+'</h2>', sub=s=>'<div class="finecopy">'+s+'</div>', met=(...m)=>'<div class="metrics">'+m.map(x=>metric(...x)).join('')+'</div>',btn=(label,fn,active=true,primary=true)=>'<button '+(primary?'class="primary" ':'')+(active?'':'disabled ')+'onclick="'+fn+'">'+label+'</button>',act=(...b)=>'<div class="actions">'+b.join('')+'</div>',ok=v=>v?'good':'bad', set=(k,v)=>{st[k]=v;draw()};
+function checks(items,key,cb='change'){return '<div>'+items.map(([t,s],i)=>'<label class="switch"><input type="checkbox" '+(st[key][i]?'checked':'')+' onchange="'+cb+'(\''+key+'\','+i+',this.checked)"><span><b>'+t+'</b><small>'+s+'</small></span></label>').join('')+'</div>'}
+function change(key,i,v){st[key][i]=v;draw()}
+function gridBtns(items,sel,fn,done=[]){return '<div class="tiles">'+items.map((t,i)=>'<button aria-pressed="'+(i===sel)+'" onclick="'+fn+'('+i+')">'+(done[i]?'✓　':(i+1)+'. ')+t+'</button>').join('')+'</div>'}
+function stages(items,values,empty=false,words=['통과','보완']){return '<div class="stages">'+items.map((s,i)=>'<div class="stage '+(empty?'':values[i]?'pass':'fail')+'"><span>0'+(i+1)+'</span><b>'+s+'</b><strong class="'+(empty?'':ok(values[i]))+'">'+(empty?'대기':values[i]?words[0]:words[1])+'</strong></div>').join('')+'</div>'}
+function map(items){return '<div class="map">'+items.map(([t,v,f])=>'<div class="'+(f?'issue':'')+'"><small>'+t+'</small><b>'+v+'</b></div>').join('<i>→</i>')+'</div>'}
+function ledger(items,t='실행 기록'){return '<div class="ledger"><strong>'+t+'</strong>'+(items.length?items.map((s,i)=>'<div><small>'+String(i+1).padStart(2,'0')+'</small>'+esc(s)+'</div>').join(''):'아직 실행한 기록이 없습니다.')+'</div>'}
+function initial(){return Object.assign(base(),defaults())}
+
+
+const labels=['배포 검사','시크릿 순환','인증과 인가','격리와 복구','실습 보고서'];
+const refs=['29 · 30 · 32절','31절','33 · 35 · 36절','29 · 34 · 37절'];
+const titles=['운영 서버에 배포해도 될까?','새 시크릿이 작동하지 않으면 어떻게 할까?','로그인한 학생은 누구의 성적을 볼 수 있을까?','웹 서버 한 대가 멈추면 어디까지 영향을 받을까?','실습 결과와 보안 운영 제안서'];
+const descriptions=['처음 조건 그대로 검사를 실행하세요. 보류된 이유를 찾아 설정을 수정하고, 재검사에 통과한 버전을 배포하세요.','대학 학사 서비스의 접속 정보가 순환하는 과정을 재현합니다. 실제 값을 입력하지 않고 버전 번호와 상태만 사용합니다.','요청을 골라 판정을 실행하세요. 1~4번은 학사 서비스의 역할과 소유자 검사, 5~8번은 가상 저장소의 정책 평가입니다.','먼저 통합 서버와 분리 서버의 장애 범위를 비교합니다. 이어서 별도의 자료 삭제 사건을 모의하고 백업 시점별로 누락 건수를 확인하세요.','설정과 판정 근거를 검토하고, 대학이 우선 적용할 보호 조치와 그 효과를 확인할 방법을 적으세요.'];
+const guide=[
+ ['보안 자동화와 운영 변경',[['개발과 운영의 구분','개발 환경에서 시험한 구성과 변경 이력을 배포 절차에 연결하면 운영 서버 한 대에서만 발생한 수정 때문에 설정이 달라지는 일을 줄일 수 있습니다.'],['권한의 범위','관리자 개인이 운영 서버에 상시 접속하는 대신 승인된 배포 역할에 필요한 권한만 부여하는 모형입니다. 긴급 접근은 별도 절차와 감사 기록이 필요합니다.'],['실습의 범위','기록은 가상의 검사 결과입니다. 실제 소스나 컨테이너를 검사하지 않습니다. 모든 검사를 통과해도 아직 알려지지 않은 문제까지 배제할 수는 없습니다.']]],
+ ['순환과 만료 사이의 기간',[['순환 시점','발급 후 60일이 되면 새 버전으로 교체하는 교재의 예시입니다. 새 버전의 사용 가능 여부를 제한된 범위에서 먼저 확인합니다.'],['복귀 가능 기간','교체 시험에 문제가 생기면 아직 유효한 이전 버전을 다시 사용합니다. 유출이 의심되어 철회한 버전은 복귀용으로 쓰지 않습니다.'],['취소와 만료','최초 버전은 120일째가 설정상 만료 시점입니다. 더 이상 필요하지 않으면 그 전에 사용을 중지하고 권한을 회수할 수도 있습니다.']]],
+ ['로그인 성공과 자원 접근의 구분',[['학사 서비스','학생 S01의 성적 조회 범위는 S01 본인입니다. 운영자의 계정 관리 권한은 성적 수정 권한과 구분합니다. 인증에 실패하면 인가 검사를 진행하지 않습니다.'],['저장소 모형','다른 제약이 없는 일반 IAM 사용자를 가정합니다. 같은 계정에서는 해당 요청에 적용되는 신원 정책 또는 자원 정책의 허용을, 교차 계정에서는 양쪽 허용을 요구합니다.'],['판정의 한계','적용되는 명시적 거부가 우선합니다. 권한 경계, 조직 정책, 세션 정책, 역할 신뢰 정책, 일부 서비스의 특수 규칙은 생략한 교육용 모형입니다.']]],
+ ['서로 다른 세 가지 결정',[['서비스 분리','서비스를 분리하면 한 서버의 장애로 직접 중단되는 구성 요소를 줄일 수 있습니다. 웹을 통해서만 접속할 수 있는 학생에게는 웹 장애가 그대로 보입니다.'],['전용 하드웨어','다른 고객과의 하드웨어 공유 제한은 서비스 분리와 별개입니다. 이 실험은 전용 사용료만 바꿉니다. 6~10%는 교재의 가정이며 실제 견적이 아닙니다.'],['백업 복원','일부 자료를 잃을 수 있으므로 마지막 정상 백업의 시각과 원본 건수를 확인합니다. 여기서는 10시 직전 접수 기록과 대조한 후 남은 건을 별도 확인 대상으로 표시합니다.']]]
+];
+function defaults(){return {gate:[false,true,false,false,false,false],run:0,seenFail:false,deployed:false,hist:[],v:0,ex:0,auth:[true,true,false,false,false],seen:Array(8).fill(false),last:false,events:[],split:0,ded:0,premium:10,incident:0,tried:[false,false],backup:0}}
+const controls=[
+ ['코드 검사','코드에서 고정 접속 정보를 제거하고 별도 저장소 참조'],
+ ['구성 요소 검사','승인된 의존성과 이미지 사용'],
+ ['환경 분리','개발 계정과 운영 계정 분리'],
+ ['접근 제한','상시 SSH 접근 제거, 배포 역할만 허용'],
+ ['승인된 자동 배포','승인한 구성과 동일한 산출물을 자동 반영'],
+ ['기록 수집','요청 번호, 배포 역할과 결과를 중앙에 기록']
+];
+const flaws=['코드에 접속 정보가 남아 있습니다.','이미지 또는 의존성 확인이 필요합니다.','개발 계정이 운영 환경을 공유합니다.','운영 서버에 상시 직접 접속할 수 있습니다.','승인되지 않은 수동 변경입니다.','작업 주체와 결과를 추적할 기록이 없습니다.'];
+function gateChange(key,i,v){st.run=0;st.deployed=false;change(key,i,v)}
+function testBuild(){let lost=controls.filter((_,i)=>!st.gate[i]).map(x=>x[0]);st.run=lost.length?1:2;st.seenFail=st.seenFail||!!lost.length;st.hist.unshift('검사 '+(lost.length?'보류 · '+lost.join(', ')+' 미충족':'통과 · 변경 승인 가능'));st.hist=st.hist.slice(0,4);draw()}
+function promote(){if(st.run!==2||st.deployed)return;st.deployed=true;st.hist.unshift('배포 역할 · 학사 서비스 v2 반영 후 응답 확인');st.hist=st.hist.slice(0,4);draw()}
+function first(){
+ let k=st.run,done=st.deployed,count=st.gate.filter(Boolean).length,pass=done&&st.seenFail;
+ layout(h('학사 서비스 v2 · 운영 반영 절차')+map([['검사 항목',k?count+' / 6':'대기',k===1],['변경 승인',k===2?'통과':k?'보류':'대기',k===1],['운영 버전',done?'v2':'v1']])+stages(controls.map(x=>x[0]),st.gate,!k)+msg(!k?'검사 필요':k===1?'배포 보류':done?'운영 반영 완료':'검사 통과',!k?'현재 설정으로 검사하면 미충족 항목이 표시됩니다.':k===1?flaws.filter((_,i)=>!st.gate[i]).join(' '):done?'승인된 버전의 응답을 확인했습니다. 개인 계정의 수동 변경과 배포 역할의 처리 기록을 비교하세요.':'기존 버전은 계속 운영 중입니다. 배포 버튼으로 새 버전을 반영하세요.',!k?'':k===1?'warn':'win')+ledger(st.hist,'최근 검사 및 배포 기록'),h('보안 통제 설정')+checks(controls,'gate','gateChange')+act(btn('검사 실행','testBuild()',!done),btn('운영 배포','promote()',k===2&&!done))+act(btn('초기 조건 불러오기','st.gate=defaults().gate;st.run=0;st.deployed=false;draw()',true,false))+sub('검사를 통과한 뒤 설정 하나라도 바뀌면 다시 검사합니다. 이 모형의 운영 환경은 상시 직접 접속을 허용하지 않습니다.'));
+ ready(!st.seenFail&&done?'초기 조건을 불러와 보류 사례도 확인한 뒤 재배포하세요.':'검사 보류를 한 번 이상 확인하고, 여섯 통제를 모두 적용해 v2를 배포하세요.',pass,'미충족 조건으로 배포가 보류되었다. 코드·이미지 검사, 환경 분리, 상시 접근 제한, 자동 배포와 기록 수집을 모두 통과한 뒤 배포 역할로 학사 서비스 v2를 반영했다.')
+}
+const vSteps=[
+ [0,'발급','없음','v1 발급 및 보관','서비스가 접속 정보를 요청합니다. 관리 저장소가 새 버전을 발급하도록 하세요.'],
+ [0,'보관','없음','서비스에 v1 연결','저장소가 v1을 보관 중입니다. 이 서비스에만 읽기 권한을 부여합니다.'],
+ [0,'사용','v1','60일째로 이동','최초 버전이 정상 동작합니다. 하루가 지날 때마다 남은 유효 기간이 줄어듭니다.'],
+ [60,'순환','v1','v2 생성 및 시험 적용','순환 예정일입니다. v1을 유지하면서 일부 시험 인스턴스에만 새 버전을 연결합니다.'],
+ [60,'시험 실패','v1 + v2','시험 대상을 v1으로 복귀','시험 인스턴스의 연결이 실패했습니다. 정상 인스턴스는 계속 v1을 사용합니다.'],
+ [60,'복귀','v1','연결 설정 수정 후 재시험','시험 대상도 v1으로 복귀했습니다. v2가 참조하는 대상 설정을 바로잡으세요.'],
+ [60,'검증 성공','v1','v2로 전환','시험 요청이 전부 성공했습니다. 이제 전체 서비스가 v2를 사용하도록 바꿀 수 있습니다.'],
+ [60,'전환','v2','안정화 확인 후 v1 권한 취소','서비스가 v2를 사용하는지 확인한 뒤 복귀가 더 필요하지 않은 v1의 사용 권한을 회수합니다.'],
+ [61,'취소','v2','120일째 상태 확인','v1의 권한을 일찍 회수했습니다. 설정상 만료일까지 남은 기간이 있어도 v1으로 접속할 수 없습니다.'],
+ [120,'만료 시점','v2','다음 버전 시험 후 순환','v1의 최초 만료일입니다. 이미 취소된 v1은 사용할 수 없습니다. v2는 발급 60일이 지나 다음 순환이 필요합니다.'],
+ [120,'재순환','v3','','v3를 검증해 전환하고 v2의 서비스 사용 권한을 회수했습니다. 기록에 실제 접속 정보가 남았는지 확인하세요.']
+];
+function second(){
+ let i=st.v,[day,name,current,button,note]=vSteps[i],done=i===10;
+ let s1=!i?'미발급':i===1?'보관':i<7?'사용':i===7?'복귀 대기':i===8?'취소':'취소 · 만료일 도달',s2=i<4?'미발급':['시험 실패','대기','검증 통과','사용','사용','순환 예정','취소'][i-4];
+ layout(h('학사 서비스 · 관리 저장소')+met(['모의 날짜',day+'일째'],['서비스 참조',current],['현재 상태',name,i===4?'bad':'good'])+'<div class="tableWrap"><table><thead><tr><th>버전</th><th>발급일</th><th>만료 예정</th><th>상태</th></tr></thead><tbody>'+[s1,s2,done?'사용':'미발급'].map((s,j)=>'<tr><th>v'+(j+1)+'</th><td>'+(s==='미발급'?'—':60*j+'일')+'</td><td>'+(s==='미발급'?'—':(120+60*j)+'일')+'</td><td>'+s+'</td></tr>').join('')+'</tbody></table></div>'+ledger(vSteps.slice(1,i+1).map((x,j)=>x[0]+'일 · '+(j===1||j===3?'학사 앱':'순환 담당 서비스')+' · '+vSteps[j][3]+' → '+x[1]),'시크릿 사용 기록 · 값은 저장하지 않음'),h('순환 60일 · 만료 120일')+msg(name,note,i===4?'warn':done?'win':'')+act(done?'':btn(button,'set(\'v\','+(i+1)+')'),btn('발급 전으로','set(\'v\',0)',i>0,false))+sub('교재의 프로덕션 예시를 적용합니다. 발급일은 0일째이며 시험 실패, 복귀와 조기 취소는 강의용 상황입니다.'));
+ ready('시험 적용 실패 시 v1으로 복귀하세요. 재검증 후 v2로 전환하고 v1의 취소와 만료 시점, 다음 순환까지 확인하세요.',done,'60일째 v2의 시험 연결 실패로 v1에 복귀했다. 재검증 후 v2를 적용하고 61일째 v1 사용 권한을 취소했다. 120일째 v1 만료 시점을 확인하고 다음 버전인 v3로 순환했다.')
+}
+
+
+const requests=[
+ ['본인 성적','학생 S01','S01 성적','조회',[true,true,false,false,false]],
+ ['타인 성적','학생 S01','S02 성적','조회',[true,false,false,false,false]],
+ ['인증 실패','학생 S01','S01 성적','조회',[false,true,false,false,false]],
+ ['관리자 범위','시스템 관리자','S01 성적','수정',[true,false,false,false,false]],
+ ['동일 계정','교직원 A','자료 저장소 A','읽기',[true,true,false,false,false]],
+ ['교차 미충족','교직원 A','자료 저장소 B','읽기',[true,true,false,true,false]],
+ ['교차 허용','교직원 A','자료 저장소 B','읽기',[true,true,true,true,false]],
+ ['명시적 거부','교직원 A','자료 저장소 B','읽기',[true,true,true,true,true]]
+];
+const flags=[['인증 성공','모의 자격 확인 결과'],['신원 정책의 허용','이 사용자의 읽기 허용'],['자원 정책의 허용','저장소가 이 사용자의 읽기를 허용'],['교차 계정 요청','사용자는 계정 A, 저장소는 계정 B'],['명시적 거부','요청에 적용되는 거부 규칙 있음']];
+function preset(i){st.ex=i;st.auth=requests[i][4].slice();st.last=false;draw()}
+function editAuth(k,i,v){st.last=false;change(k,i,v)}
+function evaluate(){
+ let i=st.ex,[verified,id,res,cross,deny]=st.auth;
+ if(!verified)return ['인증 실패','신원을 확인하지 못해 권한 검사를 시작하지 않았습니다.'];
+ if(i<4)return [id?'허용':'기본 거부',['학생 S01의 조회 대상이 본인 기록입니다.','학생 S01에게 다른 학생 S02의 성적 조회를 허용하는 규칙이 없습니다.','인증에 성공한 학생 S01의 본인 조회입니다.','계정 관리 역할에 학생의 성적을 수정하는 권한은 없습니다.'][i]];
+ if(deny)return ['명시적 거부','허용이 있어도 요청에 적용되는 명시적 거부가 우선합니다.'];
+ if(cross)return id&&res?['허용','사용자의 계정과 저장소의 계정 양쪽이 이 요청을 허용했습니다.']:['기본 거부','교차 계정 요청입니다. '+(!id&&!res?'양쪽 정책 모두':!id?'신원 정책에':'자원 정책에')+' 허용이 없습니다.'];
+ return id||res?['허용','동일 계정에서 '+(id&&res?'두 정책이 모두':id?'신원 정책이':'자원 정책이')+' 요청을 허용하며 적용되는 거부가 없습니다.']:['기본 거부','어느 정책에서도 허용하지 않았습니다.']
+}
+function target(){return st.ex<4?requests[st.ex][2]:'자료 저장소 '+(st.auth[3]?'B':'A')}
+function matchCase(){return requests.findIndex((r,i)=>(i===st.ex||i>=4&&st.ex>=4)&&r[4].every((v,j)=>v===st.auth[j]))}
+function judge(){
+ const j=matchCase(),[,who,,op]=requests[st.ex],[result]=evaluate();st.last=true;
+ if(j>=0)st.seen[j]=true;
+ st.events.unshift(who+' · '+target()+' '+op+' → '+result+(st.ex>=4&&st.auth[0]?' (신원 허용 '+(+st.auth[1])+', 자원 허용 '+(+st.auth[2])+', 거부 '+(+st.auth[4])+')':''));st.events=st.events.slice(0,8);draw()
+}
+function third(){
+ let i=st.ex,[,who,,op]=requests[i],[verdict,why]=evaluate(),last=st.last,pass=verdict==='허용',count=st.seen.filter(Boolean).length,authOK=st.auth[0],scope=matchCase();
+ layout(h('접근 요청 · '+(scope<0?'자유 실험':requests[scope][0]))+met(['요청자',who],['자원',target()],['작업',op])+map([['인증',last?authOK?'성공':'실패':'대기',last&&!authOK],['권한 검사',last?authOK?'실행':'생략':'대기',last&&authOK&&!pass],['처리',last?pass?'허용':'차단':'대기',last&&!pass]])+msg(last?verdict:'판정 전',last?why:i<4?'역할과 자료의 소유자를 확인한 다음 판정하세요.':'조건을 조정해 결과가 어떻게 달라질지 예상한 다음 판정하세요.',!last?'':pass?'win':'warn')+act(btn('판정 실행','judge()'))+ledger(st.events,'최근 판정 8건 · 1은 적용, 0은 미적용'),h('필수 사례 '+count+' / 8')+gridBtns(requests.map(x=>x[0]),i,'preset',st.seen)+(i>=4?'<div>'+checks(flags,'auth','editAuth')+'</div>'+sub('선택한 사례의 조건을 자유롭게 바꿀 수 있습니다. 사례 버튼을 다시 누르면 원래 조건으로 돌아갑니다.'):msg('대학의 역할 규칙','학생은 자신의 성적만 조회할 수 있습니다. 시스템 관리자는 계정을 관리할 수 있지만 성적은 수정할 수 없습니다.'))+sub('판정은 이 페이지의 가상 규칙만 사용합니다. 실제 클라우드 정책에 대한 접근이나 변경은 없습니다.'));
+ ready('8개 사례를 골라 각각 판정하세요. 신원만 허용한 같은 요청이 계정 경계에서 어떻게 달라지는지 확인하세요.',count===8,'8개 판정 완료. 본인 성적 조회 허용, 타인 조회와 관리자 성적 수정은 기본 거부, 인증 실패 시 인가 생략. 저장소는 신원만 허용한 경우 동일 계정 허용·교차 계정 기본 거부, 교차 양측 허용 시 승인, 명시적 거부 적용 시 차단.')
+}
+function arrangement(i){if(st.split!==i){st.split=i;st.incident=0;draw()}}
+function rental(i){st.ded=i;draw()}
+function chooseBackup(i){st.backup=i;st.incident=2;draw()}
+function outage(){st.tried[st.split]=true;st.incident=1;draw()}
+function fourth(){
+ let t=st.incident,first=t===1,del=t===2,recovered=t>=3,done=t===4,only=st.split===1;
+ let lost=first?(only?1:4):0,affected=['웹 서버','데이터베이스','파일 서비스','인증 서비스'];
+ let times=['09시 00분','09시 30분','09시 55분'],rows=[870,950,995],row=rows[st.backup],gap=1000-row;
+ let cards=st.tried.map((x,i)=>[i?'분리 운영':'통합 운영',x?(i?'1개 중단':'4개 중단'):'시험 전']);
+ let result=h('웹 서버 장애 시험')+met(...cards,['현재 서비스',4-lost+' / 4',ok(!lost)])+stages(affected,affected.map((_,i)=>i>=lost),false,['가동','중단'])+act(btn('웹 서버 장애 발생','outage()',!first),btn('서버 정상화','set(\'incident\',0)',first,false))+sub(first?'가동 중인 구성 요소가 있어도 학생은 고장 난 웹 화면으로 신청할 수 없습니다.':'두 구조에서 장애를 한 번씩 발생시키세요. 구조를 바꾸면 장애 시험을 초기화하고 비교 결과는 남깁니다.');
+ result+=h('별도 사건 · 10시 신청 자료 삭제')+act(btn('자료 삭제 모의','set(\'incident\',2)',!first&&t!==2,false));
+ if(t>=2)result+=pills(times,st.backup,'chooseBackup')+met(['삭제 전','1,000건'],['선택 백업',row+'건'],['복원 자료',recovered?row+'건':'0건'])+act(btn('선택 백업 복원','set(\'incident\',3)',del),btn('원본과 대조','set(\'incident\',4)',t===3,false))+msg(done?'추가 확인 '+gap+'건':recovered?'복원 완료 · 대조 전':'자료가 삭제되었습니다.',done?'신청 기록 1,000건과 비교해 '+gap+'건이 부족합니다. 별도 접수 기록으로 확인하고 다시 반영할 때까지 완전 복구로 판단할 수 없습니다.':recovered?'삭제 전의 접수 기록과 복원된 자료를 대조하세요.':'복원할 백업을 선택하세요. 시점을 바꾸면 삭제 직후 상태로 돌아갑니다.',done||del?'warn':'');
+ layout(result,h('서비스 배치')+pills(['한 서버에 통합','서버별 분리'],st.split,'arrangement')+sub('웹·DB·파일·인증 서비스를 함께 운영하거나 네 서버에 분리합니다. 웹 서버 한 대의 장애만 모의합니다.')+h('민감 자료의 하드웨어')+pills(['공유','전용'],st.ded,'rental')+(st.ded?slide('premium','전용 추가 비용률',6,10,1,st.premium,'%','price'):'')+'<div id="bill"></div>'+sub('실습의 월 기본료는 100만 원, 예산은 108만 원입니다. 대학은 민감 자료의 전용 하드웨어 사용을 요구합니다. 비용률은 교재의 가정을 바꿔 보는 값이며 구매자가 선택하는 실제 요율이 아닙니다.')+act(btn('장애 시험 초기화','resetIncident()',true,false)));
+ price()
+}
+function resetIncident(){st.incident=0;st.tried=[false,false];st.backup=0;st.split=0;draw()}
+function price(){
+ let cost=1000000+(st.ded?10000*st.premium:0),budget=1080000-cost,m=st.ded&&budget>=0,pass=st.tried.every(Boolean)&&st.split&&m&&st.incident===4&&st.backup===2;
+ by('bill').innerHTML=msg('월 '+money(cost),(!st.ded?'공유 환경 · 전용 조건 미충족':budget<0?'예산 '+money(-budget)+' 초과':'전용 조건 충족 · 잔액 '+money(budget)),m?'win':'warn');
+ ready('통합·분리 장애를 모두 시험하세요. 분리 운영과 전용 조건을 유지하면서 예산을 지키고, 가장 최근 백업으로 복원해 원본과 대조하세요.',pass,'통합 시 4개, 분리 시 웹 1개가 중단됐다. 전용 추가 비용률 '+st.premium+'%, 월 '+money(cost)+'. 09시 55분 백업으로 995건을 복원했다. 미복원 5건은 접수 기록으로 추가 확인해야 한다.')
+}
+
+function cards(){return '<div class="recs">'+st.records.map((r,i)=>'<div class="rec"><div class="split"><b>0'+(i+1)+'　'+labels[i]+'</b><small>'+(r?'기록 완료':'미기록')+'</small></div><p>'+esc(r||'이 실습은 아직 기록하지 않았습니다.')+'</p><button class="noprint" onclick="setTab('+i+')">'+(r?'다시 실습':'실습하러 가기')+' →</button></div>').join('')+'</div>'}
+function report(){
+ by('work').innerHTML=cards()+'<div class="panel" style="margin-top:16px"><h2>대학 운영 담당자에게 제안하기</h2><p>허용과 거부 기록, 시크릿 순환과 복구 결과를 활용해 대학이 적용할 보안 통제와 확인 방법을 작성하세요. 기록은 각 활동에서 마지막으로 저장한 결과입니다.</p><textarea id="memo" aria-label="운영 제안서" class="note" maxlength="1500" placeholder="실습에서 확인한 결과를 근거로 우리 대학에 … 을 제안합니다." oninput="st.memo=this.value;save()"></textarea><div class="split"><small>완료한 실습과 작성한 제안이 함께 출력됩니다.</small><div class="line"><button onclick="printReport()">인쇄</button><button class="primary" onclick="download()">보고서 내려받기 ↓</button></div></div></div>';by('memo').value=st.memo
+}
+function download(){
+ let contents='클라우드 컴퓨팅 제4장 · 보안과 컴플라이언스 실습 보고서\r\n가상 단가와 합성 데이터 사용\r\n\r\n'+st.records.map((r,i)=>'0'+(i+1)+' '+labels[i]+'\r\n'+(r||'미기록')).join('\r\n\r\n')+'\r\n\r\n운영 제안\r\n'+(st.memo||'미작성');
+ let a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff',contents],{type:'text/plain;charset=utf-8'}));a.download='Cloud_04_Report.txt';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)
+}
+function prepare(){by('printout').innerHTML='<h1>보안과 컴플라이언스 실습 보고서</h1><p>보안과 컴플라이언스　/　가상 단가와 합성 데이터 사용</p>'+cards()+'<h2>운영 제안</h2><p>'+esc(st.memo||'미작성')+'</p>'}
+function printReport(){prepare();window.print()}
+window.addEventListener('beforeprint',prepare);
+by('reset').onclick=()=>{stop();by('confirm').showModal()};by('clear').onclick=()=>{by('confirm').close();st=initial();setTab(0)};
+window.addEventListener('pagehide',stop);setTab(0);
+</script></body></html>

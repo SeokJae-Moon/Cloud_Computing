@@ -1,0 +1,306 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>클라우드 컴퓨팅 01 · 클라우드 기초 실습실 · 운영안 비교와 개념 확인</title>
+<style>
+:root{--ink:#1d2440;--dim:#5d6783;--edge:#d5dcf0;--paper:white;--floor:#f2f4fd;--box:#f7f8fe;--a:#5048ad;--bg:#ebeaff;--mint:#d6f4ec;--green:#126356;--warn:#914215;--warm:#fff0dc;--side:244px;--base:16px;color-scheme:light}body.night{--ink:#f4f3ff;--dim:#b9bdd6;--edge:#474a65;--paper:#21233a;--floor:#171a2a;--box:#282b42;--a:#c0baff;--bg:#35335f;--mint:#163f42;--green:#8ce3ce;--warn:#ffbe90;--warm:#492f2b;color-scheme:dark}
+*{box-sizing:border-box}body,h1,h2,h3,p,figure,ul,ol,pre{margin:0}body{background:var(--floor);font:var(--base)/1.65 Pretendard,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans CJK KR",sans-serif;color:var(--ink);letter-spacing:-.027em;word-break:keep-all;overflow-wrap:anywhere}button,select,textarea,input{font:inherit;color:inherit;letter-spacing:inherit}button,select{cursor:pointer}button{border:1px solid var(--edge);background:var(--paper);border-radius:7px;padding:.49em .85em;font-weight:650;font-size:.9em;line-height:1.44;transition:background .16s}button:hover{border-color:var(--a);color:var(--a)}button.primary{background:#5048ad;color:white;border-color:#5048ad}button.primary:hover{background:#393386}button:disabled{opacity:.5;cursor:default}button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid #db9852;outline-offset:3px}[hidden]{display:none!important}
+aside{width:var(--side);position:fixed;inset:0 auto 0 0;background:linear-gradient(164deg,#e8e9ff,#e4f1fa 78%,#fff3de);border-right:1px solid var(--edge);display:flex;flex-direction:column;z-index:6;font-size:15px}.night aside{background:var(--paper)}.brand{display:flex;gap:12px;align-items:center;padding:25px 17px 20px;border-bottom:1px solid var(--edge);font-weight:800;font-size:1.2em}.brand small,.upper{font-weight:700;font-size:11px;color:var(--a);letter-spacing:.09em;display:block}.brand svg{color:var(--a)}nav{padding:20px 12px;overflow:auto;flex:1}nav>small{color:var(--dim);display:block;margin:4px 10px 12px}nav button{display:flex;align-items:center;gap:11px;text-align:left;background:none;width:100%;border:0;padding:12px 11px;margin:3px 0;font-size:.96em;font-weight:540}nav button b{font:600 13px monospace;color:var(--a)}nav button.sel{background:#cccffd;color:#36318e;font-weight:750}nav button:hover{background:var(--bg)}nav button i{margin-left:auto;font-style:normal;font-weight:bold}.sidebase{padding:17px;border-top:1px solid var(--edge)}.sidebase small{display:block;color:var(--dim);margin-bottom:6px}.sidebase button{width:100%}.rail{height:5px;background:var(--edge);border-radius:4px;overflow:hidden;margin-bottom:14px}.rail i{display:block;height:100%;background:var(--a);transition:width .3s}
+main{margin-left:var(--side)}header,footer,.row,.label,.flex,.spread{display:flex;align-items:center;gap:9px;flex-wrap:wrap}.spread,header,footer,.label{justify-content:space-between}header{padding:11px 3%;background:var(--paper);position:sticky;top:0;z-index:4;border-bottom:1px solid var(--edge);font-size:14px}header button{font-size:14px;padding:7px 10px}.textbtn{border:0;background:none;color:var(--a)}header span{color:var(--dim)}article{max-width:1310px;padding:26px clamp(16px,3vw,50px) 50px;margin:auto}.head{margin-bottom:19px}.head h1{font-size:clamp(1.68em,2.45vw,2.25em);line-height:1.4;margin:.2em 0;letter-spacing:-.055em}.head p{color:var(--dim)}.two{display:grid;grid-template-columns:minmax(270px,32fr) minmax(0,68fr);gap:17px;align-items:start}.pane,.taskbox,.record,.reportitem{background:var(--paper);border:1px solid var(--edge);box-shadow:0 4px 16px #30368006;border-radius:12px;min-width:0;padding:clamp(16px,1.5vw,25px)}h2{font-size:1.11em;letter-spacing:-.035em}h3{font-size:1em}.paneltitle{padding-bottom:12px;border-bottom:1px solid var(--edge);margin-bottom:12px}.lbl{display:block;font-size:.9em;font-weight:650}.field{margin:0 0 15px}.field:last-child{margin-bottom:2px}select,input[type=text],textarea{display:block;width:100%;border:1px solid var(--edge);background:var(--box);padding:.64em .72em;border-radius:6px;margin-top:7px;font-size:.91em;min-width:0}select{text-overflow:ellipsis}input[type=range]{display:block;accent-color:var(--a);width:100%;margin:9px 0 1px;cursor:pointer}.label output{font-weight:750;color:var(--a);font-size:.93em}.help,small{font-size:.81em;line-height:1.55;color:var(--dim)}.help{margin-top:6px}.check{display:flex;align-items:flex-start;gap:8px;margin:10px 0;font-size:.91em}.check input{margin:4px 0 0;accent-color:var(--a);width:17px;height:17px;flex-shrink:0}.line{height:1px;background:var(--edge);margin:15px 0}.taskbox{background:var(--bg);margin:0 0 18px;box-shadow:none;border-color:transparent;padding:.9em 1.18em;font-size:.95em}.taskbox b{color:var(--a);margin-right:.7em}.taskbox.good{background:var(--mint)}.taskbox.good b{color:var(--green)}.viz{padding:17px 14px;background:var(--box);border-radius:9px;position:relative;margin:12px 0 15px;overflow:hidden}.kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-block:1px solid var(--edge);padding:.78em 0;margin-bottom:15px}.kpis div{padding:0 9px;display:flex;flex-direction:column;text-align:center;justify-content:center}.kpis div+div{border-left:1px solid var(--edge)}.kpis strong{font-size:1.28em;font-variant-numeric:tabular-nums;color:var(--a);line-height:1.5}.state{display:inline-block;padding:4px 10px;border-radius:5px;color:var(--warn);background:var(--warm);font-size:.81em;font-weight:700}.state.ok{background:var(--mint);color:var(--green)}.feedback{font-size:.95em;line-height:1.72}.feedback b{color:var(--a)}.tray{margin-top:19px}details{font-size:.89em;color:var(--dim);margin-top:13px;border-top:1px solid var(--edge);padding-top:11px}summary{cursor:pointer;color:var(--a);font-weight:700}details p{margin-top:9px}.record{margin-top:17px}.record p{font-size:.93em;margin:.36em 0 .62em;color:var(--dim)}footer{margin-top:16px;font-size:.95em}textarea{resize:vertical;min-height:78px}textarea.code,pre{font:14px/1.6 Consolas,monospace;letter-spacing:0;white-space:pre-wrap;word-break:break-all}pre{background:#1a213a;color:#e8edff;padding:13px;border-radius:7px;max-height:300px;overflow:auto}#jumpmenu,#closemenu{display:none}
+.stackbox{display:flex;gap:12px;justify-content:center;align-items:stretch}.stackbox>section{flex:1;min-width:0}.stackbox h3{text-align:center;color:var(--dim);margin-bottom:9px;font-size:.91em}.chips{display:flex;gap:5px;margin-top:5px}.chip{flex:1;min-width:0;border-radius:5px;background:var(--paper);color:var(--a);border:1px solid var(--edge);padding:10px 3px;font-size:.86em;font-weight:690;line-height:1.4;display:grid;place-items:center;text-align:center}.chip.v2,.blue{background:#5551b6;color:#fff;border-color:transparent}.chip.v3{background:var(--mint);color:var(--green);border-color:transparent}.chip.v4{background:var(--warm);color:var(--warn);border-color:transparent}.stackbox .chip{min-height:44px}.flow{display:flex;align-items:stretch;justify-content:center;gap:6px;margin:8px 0}.flow i{align-self:center;color:var(--dim);font-style:normal}.flow .chip{padding:13px 5px}.sets{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}.sets button{padding:.5em .7em;font-size:.83em}.sets button.sel,button.chosen{background:var(--bg);color:var(--a);border-color:var(--a)}.bar{height:12px;border-radius:4px;overflow:hidden;display:flex;background:var(--edge);margin-top:5px}.bar span{height:100%;transition:width .2s;background:#645cc6}.bar span.other{background:#22a78c}.bar span.warmbar{background:#dd8349}.barline{font-size:.89em;margin:9px 0 12px}.barline:last-child{margin-bottom:0}.maptext{font-size:.9em;text-align:center;font-weight:650;color:var(--a)}.down{text-align:center;line-height:1.3;color:var(--a);margin-block:4px}.board{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:12px 0}.board section{border:1px solid var(--edge);background:var(--paper);border-radius:8px;padding:14px 10px;min-width:0}.board section.active{background:var(--bg);border-color:var(--a)}.board h3{margin-bottom:8px;font-size:.9em}.board .chip{padding-inline:5px}.matchbox{display:grid;gap:4px;grid-template-columns:repeat(10,1fr);margin:12px 0}.matchbox i{height:11px;border-radius:2px;background:#6156be}.matchbox i.new{background:#1da589}.matchbox i.idle{background:var(--edge)}.strip{display:flex;gap:4px;align-items:center;margin:14px 0}.strip b{width:28px;font-size:.82em}.strip i{display:block;height:20px;flex:1;background:#6059bd;border-radius:4px}.strip i.empty{background:var(--edge)}.strip i.call{background:#20977c}.strip i.wait{background:#db9557}.reportitem{margin:16px 0;break-inside:avoid}.reportitem p{white-space:pre-wrap;margin:8px 0;font-size:.94em}.reportitem h3{color:var(--a)}.reportitem small{display:block;margin:6px 0}.reportitem textarea{margin-top:12px}.inreport #space{display:none}#cover{display:none}.notice{background:var(--ink);color:var(--paper);position:fixed;bottom:20px;right:20px;border-radius:8px;padding:10px 18px;z-index:9}#flash:empty{display:none}.tint{color:var(--a);font-weight:bold}.legend{display:flex;gap:15px;flex-wrap:wrap;font-size:.81em;color:var(--dim)}.legend span:before{content:'';display:inline-block;background:#6156be;width:10px;height:10px;border-radius:2px;margin-right:5px}.legend span+span:before{background:#1da589}.pack{padding:11px 12px;background:var(--box);border-radius:7px;font-size:.86em;margin-top:10px}.pack button{float:right;margin-left:10px}.mhide{display:inline}
+@media(min-width:1001px){body.fold aside{display:none}body.fold main{margin-left:0}}
+@media(max-width:1000px){aside{display:none}main{margin-left:0}.opened aside{display:flex}.opened #cover{position:fixed;display:block;inset:0;background:#10112d77;z-index:5}#closemenu{display:block}article{padding:18px 16px 35px}.two{grid-template-columns:minmax(240px,34fr) minmax(0,66fr)}}
+@media(max-width:760px){.two{grid-template-columns:100%}header{padding:9px 10px}.mhide{display:none}header .row{gap:4px}header button{font-size:13px;padding:7px 8px}.head h1{font-size:1.6em}.head p{font-size:.94em}article{padding:16px 12px 35px}.taskbox{font-size:.9em}.pane{padding:15px}.kpis strong{font-size:1.08em}.kpis div{padding:0 4px}.viz{padding:11px 9px}.flow{gap:3px}.flow .chip{font-size:.77em;word-break:normal}.stackbox{gap:6px}.stackbox .chip{font-size:.76em;word-break:normal}.record{padding:15px}.chips{gap:3px}.stackbox h3{font-size:.82em}.kpis small{font-size:.74em}.field{margin-bottom:13px}}
+@page{size:A4;margin:15mm}
+@media print{body,body.night{font-size:12px;--paper:white;--ink:#191d35;--a:#333472;--dim:#36364c;--floor:white;--edge:#b5bec9;--box:#f7f8ff;--mint:#eefafa;color-scheme:light}main{margin:0}aside,header,footer,#space,button,#flash,#cover,.noPrint{display:none!important}#report[hidden],#report{display:block!important}article{padding:0}#report .reportitem{padding:12px;box-shadow:none}#report .reportitem p{margin:.5em 0}#report input{border:none;margin:0;padding:0}*{print-color-adjust:exact}}
+.serverchips{flex-wrap:wrap}.serverchips .chip{min-width:26px}.board{grid-template-columns:repeat(2,minmax(0,1fr))}.board .field{min-width:0}.paneltitle small{font-size:.75em}.pack{display:flow-root}
+@media(max-width:440px){.board .chip{font-size:.74em;word-break:normal}.board section{padding:9px 6px}.board h3{font-size:.86em}.board .chips{flex-wrap:wrap}.board .chips .chip{min-width:36px}}
+
+.plot{width:100%;display:block;max-height:260px}.plot text{fill:var(--dim);font:600 13px var(--sans,sans-serif)}.split5{display:grid;grid-template-columns:1fr 1fr;gap:8px}.split5>div{background:var(--paper);border:1px solid var(--edge);border-radius:8px;padding:.85em}.split5 .chip{margin-top:.45em}.sp5{height:12px}.timeline5{position:relative;padding:0 0 0 9px}.timeline5 li{list-style:none;border-left:2px solid var(--edge);position:relative;padding:0 0 14px 17px;font-size:.88em}.timeline5 li:last-child{padding-bottom:1px}.timeline5 li:before{content:"";position:absolute;width:10px;height:10px;background:var(--a);border:3px solid var(--box);border-radius:50%;top:4px;left:-9px}.timeline5 b{display:inline-block;min-width:70px;color:var(--a);font-variant-numeric:tabular-nums}.tab5{width:100%;text-align:left;border-collapse:collapse;font-size:.89em}.tab5 th,.tab5 td{border-bottom:1px solid var(--edge);padding:.54em}.tab5 th{color:var(--a)}.tab5 tr:last-child td{border-bottom:0}.tab5 td:last-child{font-weight:650}.flag{color:var(--warn)}.pass{color:var(--green)}.viz h3{font-size:.9em;color:var(--dim)}.split5 b{font-size:.9em}.legend .hot:before{background:#d47b32}.sets button{font-weight:620}.sweep{display:flex;gap:3px;height:20px;border-radius:5px;overflow:hidden;margin-block:12px;background:var(--edge)}.sweep i{transition:width .2s}.answer5{display:grid;grid-template-columns:1fr;gap:6px;margin:8px 0}.answer5 button{text-align:left;padding:.63em .75em;font-size:.89em}.answer5 button[aria-pressed=true]{background:var(--bg);border-color:var(--a);color:var(--a)}.answer5 button[aria-pressed=true]::before{content:'✓ ';font-weight:700}.paneltitle small{color:var(--dim)}.viz .row{gap:8px;font-variant-numeric:tabular-nums}.chip{font-variant-numeric:tabular-nums}.tab5 th{line-height:1.45}.reportitem .pack button{margin:0 0 5px 5px}.sumbox{font-size:.9em;color:var(--a);font-weight:700}.flow .chip{overflow-wrap:anywhere;word-break:normal}.statsmall .kpis strong{font-size:1.07em}.compareView{font-variant-numeric:tabular-nums}
+@media(max-width:540px){.split5>div{padding:.55em}.tab5 td,.tab5 th{padding:.45em .22em;word-break:normal}.kpis div{padding:0 4px}.viz{padding:12px 9px}.plot text{font-size:18px}.viz .kpis strong{font-size:1em}.tab5{font-size:.81em}.timeline5 b{min-width:55px}.feedback{font-size:.91em}.flow{gap:3px}}
+@media print{.reportitem{break-inside:auto}.reportitem .pack{break-inside:avoid}.reportitem h3{break-after:avoid}}
+.line01,.legend01{display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:.89em;padding:.52em .2em;border-bottom:1px solid var(--edge)}.line01 b{white-space:nowrap}.legend01{border:0;justify-content:flex-start;color:var(--a);font-weight:700}.legend01 b{color:var(--warn)}.legend01 i{color:var(--dim);font-weight:500;font-style:normal;margin-left:auto}.memo01{font-size:.97em;line-height:1.84;background:var(--box);border-left:3px solid var(--a);margin:.6em 0;padding:1em}.plot [data-hr]{cursor:pointer}.plot [data-hr]:hover rect{fill:#8274cf}.plot text{font-size:15px}.sidebase .rail{min-height:6px}.tab5 td,.kpis strong{font-variant-numeric:tabular-nums}.taskbox b{white-space:nowrap}.feedback{line-height:1.72}.taskbox{line-height:1.6}#form select{width:100%;max-width:100%}.paneltitle small{font-size:.76em}#view .kpis{margin-block:10px 17px}.tab5 td:first-child{font-weight:550}.chip{word-break:normal}.reportitem .pack p{white-space:pre-wrap}.reportitem>p{white-space:pre-wrap}#view pre{margin:9px 0}.legend01{flex-wrap:wrap}
+@media(max-width:540px){.legend01{font-size:.74em;gap:5px}.plot text{font-size:17px}.kpis strong{font-size:1em!important;word-break:normal}.chip{overflow-wrap:anywhere;font-size:.8em}.taskbox{display:block}.taskbox b{display:block}.paneltitle small{font-size:.83em}.tab5 td,.tab5 th{overflow-wrap:anywhere}.reportitem .pack button{float:none}}
+
+#rapid:empty{display:none}#rapid{margin-bottom:18px}.reveal1{border:1px solid var(--edge);border-radius:14px;background:var(--paper);margin:1.15rem 0;padding:1rem 1.25rem}.reveal1 h2{margin:0 0 .65em}.reveal1 p{line-height:1.72;margin:.6rem 0}.reveal1 .pickrow{display:flex;gap:9px;flex-wrap:wrap}.reveal1 .pickrow button{height:auto;text-align:left;white-space:normal;padding:.68em .88em;line-height:1.5;flex:1 1 180px}.reveal1 small{color:var(--dim)}#feedback01:not(:empty){border-left:3px solid #5c55bd;padding:.6rem .9rem;background:var(--bg);border-radius:0 8px 8px 0}.simtable{font-size:.94em;margin-top:.7rem;overflow:auto}.simtable table{border-collapse:collapse;width:100%;min-width:450px}.simtable td,.simtable th{padding:.4em .65em;text-align:right;border-bottom:1px solid var(--edge)}.simtable td:first-child,.simtable th:first-child{text-align:left}.simtable tr.chosen{background:var(--bg)}.simtable button{font-size:.92em}.reveal1 details>summary{cursor:pointer;color:inherit;font-weight:700}.reveal1 .spread{gap:8px;flex-wrap:wrap}
+</style></head><body>
+<div id="cover"></div><aside><div class="brand"><svg width="35" height="38" viewBox="0 0 34 38" aria-hidden="true"><path d="M2 11 17 3l15 8-15 8z" fill="currentColor"/><path d="m2 18 15 8 15-8M2 25l15 8 15-8" fill="none" stroke="currentColor" opacity=".62" stroke-width="3"/></svg><div>클라우드 실습실<small>FOUNDATIONS　/　01</small></div><button id="closemenu" aria-label="닫기">×</button></div><nav></nav><div class="sidebase"><small id="done"></small><div class="rail"><i id="ach"></i></div><button data-act="report">실습 기록 보기　↗</button></div></aside>
+<main><header><div class="row"><button class="textbtn" id="nav" aria-label="목차 열고 닫기">☰　목차</button><span class="mhide">제1장　클라우드 기초　·　모의 실습</span></div><div class="row"><button id="mode" aria-label="밝기 변경">어둡게</button><button id="restart">현재 실습 초기화</button><button data-act="report" class="primary">실습 기록</button></div></header>
+<article id="space"><div class="head"><div class="upper" id="topic"></div><h1 id="title"></h1><p id="lead"></p></div>
+<div class="taskbox" id="mission"></div><div id="rapid"></div><div class="two">
+<div class="pane"><div class="spread paneltitle"><h2>실험 조건</h2><small>값을 바꿔 보세요</small></div><div id="form"></div></div>
+<div class="pane"><div class="spread"><h2 id="vtitle">실행 결과</h2><span id="status" class="state"></span></div><div id="view" aria-live="polite"></div>
+<details id="rule"><summary>계산 기준과 실습 범위</summary><p></p></details>
+<div class="tray row"><button id="compare">비교 기준 저장</button><button id="clearcompare" hidden>비교 지우기</button><button class="primary" id="save">현재 결과 기록</button></div><div id="compareView" aria-live="polite"></div></div></div>
+<section class="reveal1" id="quiz01"></section><div class="record"><h2>관찰 노트</h2><p id="question"></p><textarea id="note" aria-label="관찰 내용" maxlength="2500" placeholder="조건을 바꾸기 전과 후의 차이, 그 이유를 적어 보세요."></textarea><small id="memory"></small></div>
+<footer><button id="prev">← 이전 실습</button><small id="pageno"></small><button id="next">다음 실습 →</button></footer>
+</article><article id="report" hidden></article></main><div id="flash" class="notice" role="status"></div>
+<script>
+'use strict';
+const $=id=>document.getElementById(id),txt=(id,v)=>$(id).textContent=v,e=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])),nf=x=>Number(x).toLocaleString('ko-KR',{maximumFractionDigits:4}),pad=x=>String(x).padStart(2,'0');
+const L=[null,
+['수강신청과 탄력성','01 · 06','오전 10시, 서버를 몇 대 준비해야 할까?','수강신청 전후 여섯 시간의 요청을 재현합니다. 고정 배치 결과를 비교 기준으로 저장한 뒤 자동 확장과 비교하세요.','미처리 0건과 총비용 28,000원 이하를 동시에 달성하세요. 마지막 시간에는 2대 이하로 줄어야 합니다.','같은 처리율에서 서버를 줄인 시점과 절감액을 설명하세요. 준비가 한 시간 늦어지면 어떻게 되나요?','시간대별 요청과 처리 용량',{policy:0,size:0,min:2,max:8,delay:0,hour:10}],
+['다섯 가지 특성','01','이 서비스가 클라우드임을 어떻게 확인할까?','정보전산원에서 관찰한 다섯 장면에 가장 알맞은 클라우드 특성을 연결하세요. 보기 순서는 장면과 다릅니다.','다섯 사례를 서로 다른 NIST 핵심 특성에 정확하게 연결하세요.','여러 학과가 자원을 나누어 쓰는 것과 수요에 따라 대수를 바꾸는 것은 어떤 차이가 있나요?','서비스 관찰 기록',{a:0,b:0,c:0,d:0,e:0}],
+['프로비저닝과 배포','02','서버를 만들면 바로 수업을 시작할 수 있을까?','가상 머신은 2분 만에 준비되지만 네트워크와 접근 권한, 배포와 검증에도 시간이 필요합니다.','권한 설정과 검증을 유지하면서 서비스 준비 20분 이내, 변경 실패율 10% 이하, 복구 15분 이내를 달성하세요.','준비 시간에서 가장 많이 줄어든 구간은 어디인가요? 네 가지 배포 지표 중 어떤 지표를 더 추적할까요?','실제 사용 가능 시점',{provision:0,role:0,test:0,restore:0,batch:0}],
+['멀티·하이브리드','03','서로 다른 두 클라우드에 옮길 수 있을까?','학적 원본은 교내에 둡니다. 외부 신청 서비스와 분석 서비스를 서로 다른 사업자에게 배치해 보세요.','하이브리드와 멀티 클라우드를 동시에 구성하고, 이식성·가시성·효율성·거버넌스 검사를 모두 통과하세요.','사업자를 두 곳으로 늘리는 것만으로 이동 가능성이 보장되지 않는 이유를 쓰세요.','배치 경로와 전환 점검',{db:0,app:1,analytics:1,port:0,watch:0,gov:0,share:0}],
+['서비스 모델과 책임','01 · 04','운영 책임은 어느 쪽에 남을까?','자체 수강신청 코드는 유지하고 서버 운영체제와 데이터베이스 패치는 제공자에게 맡겨야 합니다.','요구에 맞는 IaaS·PaaS·SaaS 중 하나와 DB 방식을 선택하고, 사용자 권한 책임자를 지정한 뒤 복구 시험을 계획하세요.','관리형 서비스를 쓰더라도 대학이 직접 확인해야 할 일과 공급자 종속 위험을 설명하세요.','대학·제공자 책임 분담',{model:0,db:0,owner:0,drill:0}],
+['시민을 위한 클라우드','05','디지털 보건 예약에서 누가 제외될까?','지역 보건소와 학생 개발팀이 예약 창구를 설계합니다. 이용 환경이 다른 주민 1,000명을 대상으로 접근 경로를 비교하세요.','월 60만 원 안에서 950명 이상에게 경로를 제공하고, 최소 수집과 지역 주민 검토를 모두 반영하세요.','접속자 수만 측정하면 어떤 사람들의 불편을 놓칠까요? 보건소와 함께 확인할 지표 한 가지를 쓰세요.','그룹별 예약 접근성',{lite:0,voice:0,offline:0,review:0,privacy:0,promo:0}],
+['중단·유실·불일치','06','신청은 됐는데 명단이 다른 이유는?','세 장애를 차례로 선택하고 문제의 성격을 진단하세요. 네트워크 분할에서는 최신 값과 응답 가능성 사이의 선택도 관찰합니다.','세 사건 모두 진단을 확인하고, 네트워크 분할 중에는 정원 초과를 막기 위해 확인되지 않은 쓰기 승인을 보류하세요.','접속 불가, 확정 데이터 유실, 오래된 값 조회가 서로 다른 이유를 설명하세요.','주 시스템과 복제본의 상태',{scene:0,decision:0,mask:0,policy:0,outage:10}],
+['팟캐스트와 서버리스','06 · 07','파일 한 개가 올라오면 누가 일할까?','팟캐스트 원본 업로드, 변환 함수 실행, 결과 저장과 로그를 순서대로 따라가세요.','정상 파일 8개를 각각 한 번만 변환하고, 중복 이벤트 2건과 오류 파일 1건을 구분해 기록하세요.','중복 수신과 중복 변환은 어떤 차이가 있나요? 서비스 운영팀과 공유할 관찰을 한 문장으로 정리하세요.','이벤트 처리 이력',{trigger:0,unique:0,log:0,step:0}],
+['사용량과 월간 예산','01 · 07','실습 서버를 밤에도 켜 두어야 할까?','강의용 프로젝트의 컴퓨팅·저장·송신·DB 비용을 계산합니다. 금액은 실제 청구와 무관한 가상 단가입니다.','수업에 필요한 하루 6시간·서버 4대·저장 200GB·전송 100GB 이상을 유지하고, 월 45만 원 이내로 낮추세요. 예산 80% 알림도 설정하세요.','월 청구액이 줄어들어도 데이터가 사라지면 안 됩니다. 무엇을 줄이고 무엇을 유지했나요?','월간 모의 청구서',{num:6,hours:24,storage:500,egress:400,alarm:0,days:0}],
+['경영진에게 제안하기','08','수강신청 전환을 간결하게 설명할 수 있을까?','수강신청 운영 결과를 예산과 서비스 수준으로 해석해 대학에 제안하세요. 01번 실습의 현재 조건을 가져올 수 있습니다.','총비용 28,000원 이하, 미처리 0건인 안을 선택하세요. 학생 관점의 목표, 검증 지표와 전환 전 점검 계획을 보고서에 포함하세요.','아래 제안서를 참고해 비전공자도 이해할 수 있는 표현으로 자신의 결론을 간결하게 작성하세요.','의사 결정용 비교표',{plan:0,goal:0,measure:0,pilot:0,policy:0,size:0,min:2,max:8,delay:0,hour:10}]];
+const traits=['특성 선택','자원 풀링','측정 가능한 서비스','다양한 네트워크 접근','빠른 유연성','주문형 셀프 서비스'],incidents=['A · 1년 중 서비스 중단','B · 확정한 신청 3건 유실','C · 복제본에서 이전 명단 조회'],models=['IaaS · 가상 머신','PaaS · 앱 실행 플랫폼','SaaS · 완성된 신청 솔루션'],sites=['교내 전산원','클라우드 A','클라우드 B'],policies=['고정 배치','자동 확장·축소'],flowDesc=['운영자가 승인 대기 없이 직접 서버 생성','학생이 PC와 스마트폰으로 같은 서비스 이용','여러 학과가 공용 자원에서 필요한 몫을 할당','신청 시작 때 늘렸다가 마감 후 다시 축소','시간별 사용량과 비용을 팀별로 확인'];
+
+const answers={};const S=L.map(v=>v?{...v[7]}:null),notes={},data={},ref={},key="cloud01-interactive-2026-v1";let who='',persistent=true;
+try{let t=JSON.parse(localStorage.getItem(key)||'{}');Object.assign(answers,t.answers);Object.assign(notes,t.notes);Object.assign(data,t.data);who=String(t.who||'')}catch{persistent=false}
+function store(write=true){try{if(write)localStorage.setItem(key,JSON.stringify({notes,data,who,answers}))}catch{persistent=false}txt('memory',persistent?'노트는 이 브라우저에 저장됩니다. 수치와 조건은 ‘현재 결과 기록’을 눌러 남기세요.':'임시 세션입니다. 닫기 전에 실습 기록에서 내려받기를 이용하세요.')}
+window.addEventListener('storage',ev=>{
+ if(ev.key!==key)return;
+ try{const v=JSON.parse(ev.newValue||'{}');for(let a of [data,notes,answers])for(let i in a)delete a[i];Object.assign(answers,v.answers);Object.assign(notes,v.notes);Object.assign(data,v.data);who=String(v.who||'');if(document.activeElement!==$('note'))$('note').value=notes[n]||'';menu();if(!$('report').hidden&&document.activeElement!==$('who'))report()}catch{}
+});
+let n=1,x,present,success,currentText,err=false,timer;
+function message(v){txt("flash",v);clearTimeout(timer);timer=setTimeout(()=>txt("flash",""),2400)}
+const sel=(id,title,opts)=>'<div class="field"><label class="lbl" for="'+id+'">'+title+'</label><select data-key="'+id+'" id="'+id+'">'+opts.map((a,i)=>'<option value="'+i+'" '+(x[id]===i?'selected':'')+'>'+a+'</option>').join('')+'</select></div>';
+const range=(id,title,min,max,step=1,u='')=>'<div class="field"><div class="label"><label class="lbl" for="'+id+'">'+title+'</label><output id="o'+id+'" for="'+id+'">'+nf(x[id])+u+'</output></div><input type="range" id="'+id+'" data-key="'+id+'" data-unit="'+u+'" min="'+min+'" max="'+max+'" step="'+step+'" value="'+x[id]+'"></div>';
+const ck=(id,title)=>'<label class="check"><input type="checkbox" data-key="'+id+'" id="'+id+'" '+(x[id]?'checked':'')+'>'+title+'</label>';
+const btns=(arr)=>'<div class="sets">'+arr.map(([id,t])=>'<button data-cmd="'+id+'">'+t+'</button>').join('')+'</div>',help=s=>'<div class="help">'+s+'</div>',hr='<div class="line"></div>';
+const chip=(s,k=1)=>'<span class="chip v'+k+'">'+s+'</span>',chips=(a,k)=>'<div class="chips">'+a.map(z=>chip(z,k)).join('')+'</div>',flow=a=>'<div class="flow">'+a.map((v,i)=>chip(v,i===0?2:i===a.length-1?3:1)).join('<i>→</i>')+'</div>',down='<div class="down">↓</div>';
+const viz=a=>'<div class="viz">'+a+'</div>',kpi=arr=>'<div class="kpis">'+arr.map(([l,v])=>'<div><small>'+l+'</small><strong>'+v+'</strong></div>').join('')+'</div>';
+const bar=(name,v,max,suf='',cl='')=>'<div class="barline"><div class="spread"><span>'+name+'</span><b>'+nf(v)+suf+'</b></div><div class="bar"><span class="'+cl+'" style="width:'+Math.min(100,100*v/(max||1))+'%"></span></div></div>';
+const hint=t=>'<div class="feedback">'+t+'</div>',mono=t=>'<pre>'+e(t)+'</pre>';
+const pass=(q,t='충족',f='검토')=>'<b class="'+(q?'pass':'flag')+'">'+(q?t:f)+'</b>',gap='<div class="sp5"></div>';
+const tab=(h,rr)=>'<table class="tab5"><thead><tr>'+h.map(a=>'<th>'+a+'</th>').join('')+'</tr></thead><tbody>'+rr.map(r=>'<tr>'+r.map(q=>'<td>'+q+'</td>').join('')+'</tr>').join('')+'</tbody></table>';
+const tList=arr=>arr.map(([a,b])=>'<div class="line01"><span>'+a+'</span>'+pass(b)+'</div>').join('');
+function renderForm(){
+ let r='',f=sel,c=ck;
+ if(n==1)r=f('policy','운영 방식',policies)+f('size','대당 시간 처리량',['기본형 · 500건 / 500원','고성능 · 1,000건 / 1,100원'])+range('max',x.policy?'최대 서버 수':'고정 서버 수',1,30,1,'대')+(x.policy?range('min','최소 서버 수',1,10,1,'대')+f('delay','확장 준비',['미리 준비 · 지연 없음','한 시간 늦게 반영']):'')+hr+range('hour','자세히 볼 구간 시작 시각',8,13,1,'시')+btns([['quiet','평상시'],['peak','신청 시작'],['fixed','고정 20대']])+help('각 시간은 1시간 구간입니다. 비용과 처리율은 여섯 구간 전체의 합계입니다.');
+ if(n==2)r=flowDesc.map((q,i)=>f('abcde'[i],(i+1)+'. '+q,traits)).join('');
+ if(n==3)r=f('provision','인프라 준비',['수동 네트워크 설정','검증한 프로비저닝 템플릿'])+f('role','접근 권한',['사용자별 수동 승인','역할별 사전 승인 정책','권한 확인 생략'])+f('test','배포와 검증',['수동 배포와 테스트','자동 배포와 회귀 테스트','검증 생략'])+f('restore','장애 복구',['수동 재구축','검증된 버전으로 자동 복귀'])+f('batch','변경 묶음',['대형 변경 일괄 배포','작은 변경을 자주 배포'])+help('시험 데이터의 변경 실패 건수와 관측 기간은 오른쪽 계산 기준에서 확인합니다.');
+ if(n==4)r=f('db','학적 원본 위치',sites)+f('app','신청 서비스',sites)+f('analytics','익명 통계 분석',sites)+hr+c('port','개방형 형식으로 내보내기 시험')+c('watch','사업자별 지표와 비용을 한 화면에 연결')+c('share','공통 배포 절차로 중복 작업 감소')+c('gov','역할별 권한과 허용 위치 정책 적용')+help('원본과 통계 데이터는 분리되어 있습니다. 각 항목을 바꾸며 네 가지 기준을 확인하세요.');
+ if(n==5)r=f('model','신청 애플리케이션',models)+(x.model===2?help('완성형 앱에 DB 운영이 포함됩니다.'):f('db','데이터베이스 운영',['대학이 직접 설치','관리형 DB 사용']))+f('owner','학생과 교직원의 계정·권한 결정',['제공자에게 모두 위임','대학이 대상자와 역할 지정'])+c('drill','백업 복구와 내보내기 시험')+help('실습의 PaaS는 자체 코드를 실행하고, SaaS는 별도 서버 코드 배포를 지원하지 않습니다.');
+ if(n==6)r=c('lite','저용량 모바일 웹 · 8만 원')+c('voice','화면 낭독기와 키보드 지원 · 7만 원')+c('offline','보건소 전화·창구 연계 · 15만 원')+c('promo','고해상도 안내 영상 · 18만 원')+hr+c('privacy','필요한 예약 정보만 수집')+c('review','주민 및 보건소 직원과 사용성 검토')+help('기본 운영비 25만 원. 이용자 그룹은 중복 없이 분류한 가상의 자료입니다. 실제 개인정보를 입력하지 마세요.');
+ if(n==7)r=f('scene','조사할 사건',incidents)+(x.scene===0?range('outage','연간 중단 시간',1,180,1,'분'):'')+f('decision','주된 문제를 진단하세요',['항목 선택','일관성','가용성','내구성'])+btns([['judge','진단 확인']])+hr+f('policy','분할 중 두 지점에 마지막 1석 신청',['두 지점에서 각자 즉시 승인','정원 확인이 불가능하면 승인 보류'])+help('세 사건의 ‘진단 확인’을 각각 누르세요. 아래의 분할 실험은 세 진단과 독립적입니다.');
+ if(n==8)r=f('trigger','실행 조건',['수동 변환 대기','저장소에 파일이 생성될 때'])+c('unique','파일 ID로 처리 완료 여부 확인')+c('log','성공·중복·오류 이벤트 모두 기록')+hr+range('step','도착한 이벤트',0,11,1,'건')+btns([['prev','이전'],['advance','다음 이벤트'],['run','끝까지 실행'],['rewind','처음']])+help('순서 A, B, C, B, D, 오류, E, F, G, H, A. 설정을 바꾸면 같은 입력의 처리 과정을 다시 계산합니다.');
+ if(n==9)r=range('num','실습용 서버',1,12,1,'대')+range('hours','하루 실행 시간',1,24,1,'시간')+range('storage','월평균 저장 용량',0,1000,50,'GB')+range('egress','월간 외부 전송량',0,1200,50,'GB')+f('alarm','예산 알림 기준',['미설정','80%','100%'])+btns([['long','상시 가동'],['class','수업일 운영']])+help('매월 수업일 20일을 가정합니다. 상시 가동은 주말을 포함하여 30일이며 수업일 운영은 20일입니다.')+f('days','월간 가동 일수',['30일','20일']);
+ if(n==10)r=f('plan','보고할 운영안',['고정 8대','고정 20대','수요별 자동 조절','01번에서 가져온 조건'])+btns([['bring','01번 현재 조건 가져오기']])+hr+f('goal','제안의 목표',['클라우드 도입 자체','학생의 신청 실패 방지','서버 수 최대화'])+f('measure','성과 지표',['배포한 서버 수','시스템 이름과 제품 수','미처리 건수와 6시간 비용'])+f('pilot','전환 전 검증 계획',['바로 전체 전환','피크 부하·복구 시험 후 단계 전환'])+help('표의 세 운영안은 01번과 같은 6시간 수요를 이용합니다. 가져오기는 버튼을 누른 시점의 조건을 보존합니다.');
+ $('form').innerHTML=r
+}
+const demand=[1000,2000,10000,7000,3000,1000];
+function sim(z){
+ let unit=z.size?1000:500,price=z.size?1100:500;
+ let servers=demand.map((v,i)=>z.policy?Math.min(z.max,Math.max(z.min,Math.ceil((z.delay&&i?demand[i-1]:v)/unit))):z.max);
+ let cap=servers.map(a=>a*unit),miss=demand.reduce((s,q,i)=>s+Math.max(0,q-cap[i]),0),cost=servers.reduce((s,q)=>s+q*price,0),rate=100*(24000-miss)/24000;
+ return {unit,price,servers,cap,miss,cost,rate,conf:policies[z.policy]+' '+(z.policy?z.min+'~'+z.max+'대 · '+(z.delay?'한 시간 지연':'미리 준비'):z.max+'대')+' · 대당 '+nf(unit)+'건/h'}
+}
+function hourly(v,h){
+ const m=Math.max(10000,...v.cap),b=208,Y=t=>b-157*t/m,xx=i=>91+i*82,pts=demand.map((z,i)=>xx(i)+','+Y(z)).join(' ');
+ return '<div class="legend01"><span>▮ 처리 용량</span><b>● 요청량</b><i>숫자는 서버 수</i></div><svg role="img" aria-label="시간대별 처리 용량과 요청량" viewBox="0 0 550 246" class="plot">'+
+ [0,.5,1].map(i=>'<path d="M61 '+Y(m*i)+'H537" stroke="var(--edge)"/><text text-anchor="end" style="font-size:14px" x="56" y="'+(Y(m*i)+4)+'">'+nf(m*i)+'</text>').join('')+
+ v.cap.map((z,i)=>'<g data-hr="'+(8+i)+'"><rect x="'+(xx(i)-27)+'" y="'+Y(z)+'" width="54" height="'+(b-Y(z))+'" fill="'+(h==8+i?'#5953ba':'#b7b7ec')+'" rx="4"/><text x="'+xx(i)+'" y="'+(Y(z)-12)+'" text-anchor="middle">'+v.servers[i]+'대</text><text x="'+xx(i)+'" y="233" text-anchor="middle">'+(8+i)+'시</text></g>').join('')+
+ '<polyline stroke="#cc6937" stroke-width="3" fill="none" points="'+pts+'"/>'+demand.map((z,i)=>'<circle cx="'+xx(i)+'" cy="'+Y(z)+'" r="5" fill="#cc6937" stroke="white" stroke-width="1.5"/>').join('')+'</svg>'
+}
+function compute(){
+ err=false;let ok=false,good=false,tag='',result='',facts='',reason='',rule='';
+ if(n===1){
+  const t=sim(x),i=x.hour-8,hit=t.cap[i]>=demand[i];ok=x.policy&&x.min<=x.max&&!t.miss&&t.cost<=28000&&t.servers.at(-1)<=2;
+  tag=ok?'목표 충족':t.miss?'처리 용량 부족':'비용·축소 확인';
+  result=kpi([['6시간 비용',nf(t.cost)+'원'],['처리율',nf(t.rate)+'%'],['미처리',nf(t.miss)+'건']])+viz(hourly(t,x.hour)+flow([x.hour+'시 · '+nf(demand[i])+'건',t.servers[i]+'대 × '+nf(t.unit)+'건',hit?'전부 처리':nf(demand[i]-t.cap[i])+'건 미처리']))+bar('고정 기본형 20대 대비 비용',t.cost,Math.max(t.cost,60000),'원')+bar('비교용 · 고정 기본형 20대',60000,Math.max(t.cost,60000),'원','other');
+  if(x.policy&&x.min>x.max){err=true;tag='범위 오류';result=viz('최소 서버 수를 최대 서버 수 이하로 설정하세요.')}
+  reason=err?'최소와 최대 대수가 뒤바뀌었습니다.':ok?'6시간 모두 처리하고 마지막 구간에서 서버도 회수했습니다. 기본형 20대를 계속 쓰는 안보다 '+nf(60000-t.cost)+'원을 아낍니다.':x.policy&&x.delay?'확장이 한 구간 늦으면 앞 시간 수요로 서버가 정해집니다. 10시의 급증을 예측해 미리 준비하세요.':t.miss?'10시 요청은 10,000건입니다. 대당 처리량과 최대 대수를 곱해 보세요. 대수 조절은 수평 확장이고 대당 성능 변경은 수직 확장입니다.':'처리량은 충분합니다. 수요가 내려갈 때 자동 축소하고 최소 대수를 확인해 보세요.';
+  facts=t.conf+' → '+nf(t.cost)+'원, 미처리 '+nf(t.miss)+'건, 처리율 '+nf(t.rate)+'%, 서버 '+t.servers.join('·')+'대';
+  rule='08~14시 각 한 시간 동안 1천·2천·1만·7천·3천·1천 건, 총 24,000건입니다. 필요 대수 = 요청 ÷ 대당 처리량을 올림한 후 상·하한 적용. 지연 선택 시 첫 시간은 당일 첫 수요를 쓰고 이후 직전 시간 수요를 씁니다. 미처리 요청은 다음 시간으로 넘기지 않습니다. 요금은 서버 시간만 반영합니다.'
+ }
+ if(n===2){
+  let target=[5,3,1,4,2],v=[x.a,x.b,x.c,x.d,x.e],count=v.filter((z,i)=>z===target[i]).length;
+  ok=count===5;tag=count+' / 5 일치';result=viz(flow(['교내 팀','공용 인프라','사용량 명세'])+tab(['관찰','선택한 특성','상태'],v.map((a,i)=>[['직접 생성','여러 기기','공용 자원','증감','비용 확인'][i],a?traits[a]:'선택 대기',pass(a===target[i],'일치',a?'재검토':'—')])) )+bar('정확하게 연결한 장면',count,5,'개','other');
+  reason=ok?'필요할 때 직접 만들고, 다양한 기기로 접근하고, 자원을 함께 쓰며, 수요에 맞춰 늘리고 줄입니다. 측정해야 어느 팀이 얼마나 썼는지 알 수 있습니다.':['누가 별도 승인 없이 요청할 수 있을까요?','접속 경로와 기기의 다양성을 보세요.','하나의 자원 집합을 여러 팀이 나누어 씁니다.','수요에 맞춰 신속히 늘리고 다시 줄이는 성질입니다.','사용한 자원을 계량하면 비용을 배분할 수 있습니다.'][v.findIndex((z,i)=>z!==target[i])];facts=v.map((a,i)=>i+1+'. '+traits[a]).join(' · ')+' → '+count+'/5';
+  rule='NIST의 다섯 가지 핵심 특성을 한 장면에 하나씩 대응했습니다. 실제 환경에서는 여러 특성이 동시에 나타날 수 있습니다.'
+ }
+ if(n===3){
+  let arr=[[34,4][x.provision],[23,3,0][x.role],[31,9,0][x.test]],total=2+arr.reduce((s,v)=>s+v,0),fail=[3,1,5][x.test]+(x.batch?0:2),recovery=x.restore?12:65,weekly=x.batch?5:1;
+  ok=total<=20&&fail<=2&&recovery<=15&&x.role===1&&x.test===1;tag=ok?'배포 가능':'준비 절차 검토';
+  result=kpi([['VM 생성','2분'],['실제 준비',total+'분'],['복구',recovery+'분']])+viz(flow(['VM 2분','네트워크 '+arr[0]+'분','권한 '+arr[1]+'분','검증 '+arr[2]+'분'])+tab(['배포 성과 지표','실험 결과'],[['배포 빈도','주 '+weekly+'회'],['변경 리드 타임',total+'분'],['변경 실패율',fail+'/20 = '+fail*5+'%'],['실패 복구 시간',recovery+'분']]))+tList([['권한을 확인하고 테스트 실시',x.role!==2&&x.test!==2],['20분 안에 배포',total<=20]]);
+  reason=ok?'VM이 만들어진 후에도 '+(total-2)+'분이 더 걸립니다. 작은 변경과 자동 검증으로 실패율과 리드 타임을 함께 줄였습니다.':x.role===2||x.test===2?'검증이나 권한 확인을 빼서 줄인 시간에는 정상적으로 사용할 수 있는 상태가 보장되지 않습니다.':'준비 시간과 장애 복구 시간을 구분하세요. 작은 변경을 자주 배포하고 검증 과정은 자동화해 보세요.';
+  facts=['네트워크 '+arr[0]+'분','권한 '+arr[1]+'분','배포·검증 '+arr[2]+'분','주 '+weekly+'회 배포'].join(' · ')+' → 리드 타임 '+total+'분, 실패율 '+fail*5+'%, 복구 '+recovery+'분';
+  rule='완료된 코드가 제출된 시점부터 가상 머신, 네트워크, 권한, 배포·검증을 순서대로 진행합니다. 최근 20회 중 수동·자동·검증 생략의 실패 건수는 3·1·5건이며 대형 변경은 2건을 더합니다. 배포 빈도와 복구 시간은 가상 관측값입니다.'
+ }
+ if(n===4){
+  const v=[x.db,x.app,x.analytics],p=new Set(v.filter(z=>z>0)).size,hy=v.includes(0)&&p>0,mu=p>1,z=[x.port,x.watch,x.share,x.gov],count=z.reduce((a,b)=>a+b,0);
+  ok=x.db===0&&x.app&&x.analytics&&mu&&count===4;tag=(hy?'하이브리드':'')+(mu?(hy?' + ':'')+'멀티':'')||(!p?'교내 단독':'단일 클라우드');
+  result=viz(tab(['위치','배치한 기능'],sites.map((s,i)=>[s,['학적 원본','신청 서비스','익명 통계'].filter((_,j)=>v[j]===i).join(' / ')||'미사용'])))+kpi([['외부 사업자',p+'곳'],['교내에 원본 보존',x.db?'아니요':'예'],['전환 점검',count+'/4']])+tList([['이식성 · 파일 이동',x.port],['가시성 · 지표 연결',x.watch],['효율성 · 배포 절차',x.share],['거버넌스 · 정책',x.gov]]);
+  reason=ok?'원본은 교내에 남고 외부 사업자 2곳을 함께 사용합니다. 데이터 이동 검증과 통합 관측이 있어야 운영 중 어느 지점에 문제가 있는지도 파악할 수 있습니다.':!mu||x.db?'교내 시설과 외부 서비스를 연결하면 하이브리드, 외부 사업자를 둘 이상 사용하면 멀티입니다. 두 분류는 겹칠 수 있습니다.':'배치는 갖췄습니다. 서로 다른 사업자로 옮길 데이터 형식, 운영 지표, 배포와 정책을 확인하세요.';
+  facts='학적·신청·분석 순 '+v.map(a=>sites[a]).join(' / ')+' → '+tag+', 전환 점검 '+count+'/4 ('+z.join(',')+')';
+  rule='이 모형에서는 교내 전산원을 사설 환경으로 두고, 사용하는 환경 간에 연결이 있다고 가정합니다. 체크는 사전 준비 점검이며 실제 데이터 이동 성공을 보증하지 않습니다.'
+ }
+
+ if(n===5){
+  const mm=x.model,managed=mm===2||x.db,db=managed?'제공자':'대학',app=mm===2?'제공자':'대학',os=mm?'제공자':'대학';
+  ok=mm===1&&managed&&x.owner&&x.drill;tag=models[mm].split(' ')[0];
+  result=viz(tab(['관리 항목','담당 주체'],[['물리 장비와 가상화','제공자'],['웹 서버 운영체제 패치',os],['신청 코드 개발·배포',app],['DB 엔진 패치',db],['사용자 역할 할당',x.owner?'대학':'제공자에게 위임 요청'],['업무 데이터 복구 확인',x.drill?'대학이 시험':'미계획']]))+tList([['대학의 앱 코드 사용',mm!==2],['서버·DB 패치 위탁',mm&&managed],['학생·교직원 구분과 복구 점검',x.owner&&x.drill]]);
+  reason=ok?'플랫폼과 관리형 DB가 패치 부담을 줄입니다. 대학은 코드와 권한을 관리하고, 백업이 실제로 복구되는지 시험합니다.':mm===0?'가상 머신을 선택하면 웹 서버 운영체제의 패치 책임이 대학에 남습니다.':mm===2?'이 사례의 SaaS는 완성된 앱을 제공하므로 대학의 서버 코드를 직접 올릴 수 없습니다.':'DB 운영을 별도로 선택하세요. 누가 수강신청 대상인지 결정하고 복구를 검증하는 일은 대학에 남습니다.';
+  facts=models[mm]+' · DB 패치 '+db+' · 대학의 권한 지정 '+(x.owner?'예':'아니요')+' · 복구 시험 '+(x.drill?'예':'아니요')+' → 운영체제 '+os+', 앱 '+app;
+  rule='교안 18~19쪽의 서비스 모델과 33~37쪽의 관리형 서비스를 조합했습니다. 실제 책임 범위는 상품과 계약에 따라 다릅니다. 제공자의 특정 기능에 의존할수록 데이터 이전과 대체 가능성을 시험해야 합니다.'
+ }
+ if(n===6){
+  let cost=25+8*x.lite+7*x.voice+15*x.offline+18*x.promo,people=600+150*x.lite+100*x.voice+150*x.offline;
+  ok=people>=950&&cost<=60&&x.privacy&&x.review;tag=cost>60?'예산 초과':ok?'시범 운영 준비':'이용자 확인';
+  result=kpi([['접근 가능한 주민',people+'명'],['접근 경로 없음',1000-people+'명'],['모의 월비용',cost+'만 원']])+viz(bar('일반 웹',600,600,'명')+bar('저속 통신 환경',x.lite*150,150,'명','other')+bar('보조 기술 이용',x.voice*100,100,'명','other')+bar('전화·창구 필요',x.offline*150,150,'명','other'))+tList([['정보 최소 수집과 주민 참여',x.privacy&&x.review],['월 60만 원 이내',cost<=60]]);
+  reason=ok?'각 그룹에 예약 경로가 생겼습니다. 다음에는 실제 예약 완료율과 대기 시간을 주민과 함께 검증하세요.':cost>60?'안내 영상은 이 모델에서 새로운 예약 경로를 제공하지 않습니다. 비용과 도달 인원을 따로 확인하세요.':'웹으로 들어오지 못한 사람은 기존 접속 로그에 등장하지 않습니다. 다양한 이용 경로를 마련하고 당사자의 피드백을 받으세요.';
+  facts='적용 항목 '+(['저용량','접근성','전화·창구','영상','최소 수집','주민 검토'].filter((_,i)=>[x.lite,x.voice,x.offline,x.promo,x.privacy,x.review][i]).join('·')||'기본형')+' → '+people+'명 접근 가능, '+cost+'만 원';
+  rule='이 사례에서 600명은 일반 웹, 150명은 저용량, 100명은 보조 기술, 150명은 전화나 창구가 있어야 접근합니다. 이는 서비스 경로의 도달 범위이며 실제 예약 성공률은 별도로 측정해야 합니다.'
+ }
+ if(n===7){
+  const s=x.scene,expect=[2,3,1][s],rate=100*(1-x.outage/525600),seen=(x.mask&1)+((x.mask>>1)&1)+((x.mask>>2)&1),choice=['미선택','일관성','가용성','내구성'][x.decision];
+  ok=x.mask===7&&x.policy;tag='사건 '+seen+' / 3 확인';
+  result=chips(['A','B','C'].map((t,i)=>t+((x.mask&(1<<i))?' · 확인':' · 대기')))+viz([flow(['학생','응답 중단','기록은 보존'])+kpi([['연간 중단',x.outage+'분'],['가용성',rate.toFixed(5)+'%'],['99.99% 목표',rate>=99.99?'충족':'미달']]),flow(['100건 확정','복구 후 97건','3건 영구 유실'])+help('웹 접속은 되지만 다른 사본이나 백업에서도 3건을 복구할 수 없습니다.'),flow(['주 DB 100건','복제 8초 지연','읽기 DB 97건'])+help('서비스 응답은 정상입니다. 8초가 지나면 읽기 DB도 100건으로 바뀝니다.')][s])+gap+'<h3>네트워크 분할 중 마지막 한 자리</h3>'+viz(chips(x.policy?['지점 A · 승인 보류','지점 B · 승인 보류']:['지점 A · 1건 승인','지점 B · 1건 승인'],x.policy?3:4)+help(x.policy?'상호 확인이 가능해진 뒤 순서대로 처리합니다. 즉시 신청할 수 없지만 초과 확정은 막습니다.':'둘 다 같은 마지막 자리를 확정하면 남은 한 자리보다 1건 더 승인합니다.'));
+  reason=ok?'응답 불가, 복구 불가능한 유실, 복제본의 이전 값 조회는 서로 다른 문제입니다. 분할 중에는 즉각적인 승인보다 정원 일치를 우선했습니다.':x.mask===7?'세 진단을 완료했습니다. 분할 중 확인되지 않은 신청을 처리하는 방식을 바꿔 보세요.':(x.mask&(1<<s))?'이 사건을 확인했습니다. 위의 조사할 사건에서 다음 사건을 선택하세요.':x.decision&&x.decision!==expect?'다시 살펴보세요. 접속이 안 되는지, 확정 데이터가 사라졌는지, 잠시 예전 값이 보이는지를 구분하세요.':'사건을 읽고 주된 문제를 고른 뒤 진단 확인을 누르세요.';
+  facts=incidents[s]+' · '+choice+' · 중단 '+x.outage+'분(가용성 '+rate.toFixed(5)+'%) · 확인한 사건 '+(['A','B','C'].filter((_,i)=>x.mask&(1<<i)).join(',')||'없음')+' · 분할 시 '+(x.policy?'승인 보류':'개별 승인')+' → '+seen+'/3 확인';
+  rule='365일은 525,600분입니다. 가용성은 (전체 시간 − 중단) ÷ 전체 시간 × 100이고 99.99%의 연간 중단 허용량은 52.56분입니다. 분할 실험은 두 지점이 서로 확인할 수 없는 상황으로 제한한 CAP 예제입니다.'
+ }
+ if(n===8){
+  let ids=['A','B','C','B','D','오류','E','F','G','H','A'].slice(0,x.step),uniq=new Set(),count=0,skip=0,bad=0,logs=[];
+  if(x.trigger)for(let id of ids){let t;if(id==='오류'){bad++;t='형식 오류 · 분리'}else if(uniq.has(id)&&x.unique){skip++;t='중복 무시'}else{t=uniq.has(id)?'다시 변환':'변환 후 저장';count++;uniq.add(id)}logs.push(id+'　'+t)}
+  let sec=count*3+(skip+bad)*0.1;
+  ok=x.step===11&&x.log&&count===8&&skip===2&&bad===1;tag=ok?'변환 완료':x.trigger?'이벤트 처리':'트리거 대기';
+  result=viz(flow(['원본 '+x.step+'건','함수 '+logs.length+'회','결과 '+uniq.size+'종'])+down+chips(['변환 '+count+'회','중복 제외 '+skip+'건','오류 '+bad+'건'],3))+kpi([['함수 실행 합계',nf(sec)+'초'],['기록한 이벤트',x.log?logs.length+'건':'0건'],['가상 연산비',nf(sec*10)+'원']])+gap+'<h3>최근 로그 5건</h3>'+mono(x.log?(logs.slice(-5).join('\n')||'함수 실행을 기다립니다.'):'이벤트 기록이 꺼져 있습니다.');
+  reason=ok?'파일 8개에 대해 11회 호출됐습니다. 중복 2건과 오류 1건도 호출·검증 시간은 사용하지만 변환 결과는 만들지 않습니다.':!x.trigger?'서버리스도 실행 조건을 지정해야 코드가 작동합니다. 파일 생성 이벤트를 연결하세요.':x.step<11?'다음 이벤트를 눌러 B가 두 번 들어올 때 결과를 관찰하세요. 설정 변경은 같은 입력을 다시 실행합니다.':'완료한 파일 ID를 보관해 중복 변환을 방지하고 오류도 로그에 남기세요.';
+  facts='파일 이벤트 '+ids.length+'건 · '+(x.trigger?'자동 변환':'수동 대기')+' · 중복 검사 '+(x.unique?'켬':'끔')+' → 변환 '+count+'회, 제외 '+skip+'건, 오류 '+bad+'건, 로그 '+(x.log?logs.length:0)+'건, 가상 연산비 '+nf(sec*10)+'원';
+  rule='제공자가 서버 운영을 관리하고 개발자가 이벤트와 코드를 설정합니다. 파일 ID별로 최근 결과를 하나만 보관합니다. 정상 변환 3초, 중복 제외 또는 오류 0.1초, 초당 10원의 합성 단가를 사용하며 저장료·호출료 등은 제외합니다.'
+ }
+ if(n == 9){
+  let days=x.days?20:30,comp=x.num*x.hours*days*500,st=x.storage*100,net=x.egress*120,db=80000,cost=comp+st+net+db,u=cost/4500,threshold=[0,80,100][x.alarm],req=x.hours>=6&&x.num>=4&&x.storage>=200&&x.egress>=100;
+  ok=req&&cost<=450000&&x.alarm===1;tag=cost>450000?'예산 초과':!req?'수업 요건 미달':!threshold?'알림 미설정':u>=threshold?'알림 발생':'알림 대기';
+  result=kpi([['월 예상액',nf(cost)+'원'],['사용률',nf(u)+'%'],['알림',!threshold?'없음':u>=threshold?'발생':'대기']])+viz(tab(['항목','사용량','소계'],[['컴퓨팅',nf(x.num*days*x.hours)+' 서버·시간',nf(comp)+'원'],['저장',nf(x.storage)+'GB',nf(st)+'원'],['전송',nf(x.egress)+'GB',nf(net)+'원'],['관리형 DB','월 고정',nf(db)+'원']])+bar('예산 450,000원',u,100,'%','other'))+tList([['최소 실습 자원 확보',req],['예산 80% 알림 설정',x.alarm===1]]);
+  reason=ok?'필요한 자원을 유지했습니다. 알림 기준은 360,000원이며 초과해도 서버가 자동 중지되지는 않습니다.':!req?'수업을 진행할 서버와 운영 시간, 저장과 전송량을 모두 확보하세요.':cost>450000?'밤과 주말에도 실행되는지 확인하세요. 저장 데이터는 보존하되 서버 가동 시간을 수업에 맞출 수 있습니다.':'80%에서 통지받도록 알림을 설정하세요. 예산 도달 전에 대응할 시간을 확보할 수 있습니다.';
+  facts=x.num+'대 × '+x.hours+'시간 × '+days+'일, 저장 '+x.storage+'GB, 송신 '+x.egress+'GB, 알림 '+(threshold?threshold+'%':'미설정')+' → '+nf(cost)+'원 ('+nf(u)+'%), '+tag;
+  rule='대당 시간당 500원, 저장 GB당 월 100원, 전송 GB당 120원과 관리형 DB 월 80,000원입니다. 알림은 한도에서 실행을 차단하지 않습니다. 금액은 한 달 예상 사용량에 적용한 가상 예제입니다.'
+ }
+ if(n===10){
+  const plans=[sim(L[1][7]),sim({...L[1][7],max:20}),sim({...L[1][7],policy:1,max:20}),sim(x)],t=plans[x.plan],diff=60000-t.cost;
+  ok=t.cost<=28000&&!t.miss&&x.goal===1&&x.measure===2&&x.pilot===1;tag=ok?'검토 준비 완료':'제안 수정';
+  const delta=diff===0?'서버 20대 고정안과 비용이 같습니다. ':'서버 20대 고정안보다 '+nf(Math.abs(diff))+'원이 '+(diff>0?'적게':'더')+' 듭니다. ';
+  const memo=(x.goal===1?'학생의 신청 실패를 줄이기 위해 ':x.goal===0?'클라우드를 도입하기 위해 ':'서버 수를 최대한 늘리기 위해 ')+['서버 8대를 고정 배치하는 안','서버 20대를 고정 배치하는 안','수요에 따라 서버 대수를 조절하는 안','실습 01에서 가져온 운영안'][x.plan]+'을 제안합니다. '+(x.measure===2?'6시간 모의 실험에서 미처리 요청은 '+nf(t.miss)+'건, 운영비는 '+nf(t.cost)+'원이었습니다. '+delta:x.measure===1?'도입한 제품 수로 평가하겠습니다. ':'서버 수로 평가하겠습니다. ')+(x.pilot?'최대 부하와 복구를 시험한 뒤 단계적으로 전환하겠습니다.':'전체 업무를 즉시 전환하겠습니다.');
+  result=viz(tab(['운영안','미처리','6시간 비용'],plans.map((z,i)=>[(x.plan===i?'● ':'')+['고정 8대','고정 20대','자동 조절','가져온 조건'][i],nf(z.miss)+'건',nf(z.cost)+'원'])))+help('가져온 조건　'+plans[3].conf)+gap+'<h3>경영진 보고 초안</h3><div class="memo01">'+e(memo)+'</div>'+tList([['예산과 처리 목표 충족',t.cost<=28000&&!t.miss],['학생 관점과 성과 지표 명시',x.goal===1&&x.measure===2],['전환 위험 검증',x.pilot]]);
+  facts=t.conf+' → '+nf(t.cost)+'원, 미처리 '+nf(t.miss)+'건. '+memo;
+  reason=ok?'예산, 학생의 경험, 검증 방안을 연결했습니다. 실측치가 아닌 모의 결과임을 밝히고 자신의 말로 보고서를 마무리하세요.':'유행어나 서버 대수보다 학생이 받는 결과를 밝히세요. 운영안과 지표, 전환 방법을 함께 바꾸어 비교합니다.';
+  rule='6시간 총 요청 24,000건입니다. 자동 조절은 기본형 2~20대를 지연 없이 준비합니다. 가져온 조건은 기본적으로 고정 8대이고 버튼을 눌러 01번 실습의 설정으로 교체할 수 있습니다. 서비스 운영비와 실제 처리 결과는 부하 시험으로 검증해야 합니다.'
+ }
+ good=!!ok;
+
+ txt('status',tag);$('status').className='state'+(good?' ok':'');$('view').innerHTML=result+hint(reason);
+ $('rule').querySelector('p').textContent=rule;success=!!ok;present=facts;currentText=reason;
+ $('mission').className='taskbox'+(ok?' good':'');$('mission').innerHTML='<b>'+(ok?'✓ 목표 달성':'오늘의 과제')+'</b>'+L[n][4];
+ $('save').disabled=err;$('compare').disabled=err;
+ $('compareView').innerHTML=ref[n]?'<div class="pack"><b>저장한 기준</b><br>'+e(ref[n])+'<br><b>현재</b><br>'+e(facts)+'</div>':'';
+ $('clearcompare').hidden=!ref[n]
+}
+
+function menu(){
+ const cnt=Object.values(data).filter(q=>q.some(v=>v.ok)).length;
+ document.querySelector('nav').innerHTML='<small>실습 목록　 /　 01 – 08절</small>'+L.slice(1).map(([name],i)=>'<button data-to="'+(i+1)+'" class="'+(i+1===n?'sel':'')+'"><b>'+pad(i+1)+'</b>'+name+'<i>'+((data[i+1]||[]).some(v=>v.ok)?'✓':data[i+1]?.length?'•':'')+'</i></button>').join('');
+ txt('done','목표 달성 기록　'+cnt+' / 10');$('ach').style.width=100*cnt/10+'%';
+}
+function go(i){
+ n=Math.min(10,Math.max(1,Number(i)||1));x=S[n];
+ document.body.classList.remove('opened','inreport');$('report').hidden=true;$('restart').disabled=false;
+ try{history.replaceState(null,'','#lab'+n)}catch{}
+ txt('topic','실습 '+pad(n)+'　 /　 교안 '+L[n][1]+'절');txt('title',L[n][2]);txt('lead',L[n][3]);txt('question',L[n][5]);txt('vtitle',L[n][6]);$('note').value=notes[n]||'';$('rule').open=false;
+ txt('pageno',pad(n)+'　/　10');$('prev').disabled=n===1;txt('next',n===10?'기록 확인 →':'다음 실습 →');
+ menu();renderForm();compute();rapid01();quiz01();store(false);window.scrollTo(0,0)
+}
+function save(){
+ if(err)return;
+ let a=data[n]??=[];const s={state:{...x},fact:present,ok:success,info:currentText,before:ref[n]||''};
+ if(a.length&&a.at(-1).fact===present&&a.at(-1).before===s.before){message('같은 조건의 기록이 이미 있습니다.');return}
+ a.push(s);menu();store();message(success?'목표 달성 결과를 기록했습니다.':'현재 관찰 결과를 기록했습니다. 조건을 더 바꿔 보세요.')
+}
+function report(){
+ document.body.classList.remove('opened');document.body.classList.add('inreport');$('report').hidden=false;$('restart').disabled=true;
+ $('report').innerHTML='<div class="head"><div class="upper">클라우드 컴퓨팅　/　제1장</div><h1>클라우드 기초 실습 기록</h1><p>목표를 달성한 조건과 변경 전후의 차이, 각 활동의 개념 답안을 확인하세요.</p></div><div class="row noPrint"><button data-to="'+n+'">← 실습으로 돌아가기</button><button id="export">기록 내려받기</button><button class="primary" id="printReport">기록 인쇄</button><button id="clearall">전체 기록 삭제</button></div><label class="lbl tray">이름 · 학번 (선택)<input id="who" type="text" maxlength="80" value="'+e(who)+'" placeholder="공용 PC에서는 제출 후 전체 기록을 삭제하세요"></label>'+L.slice(1).map((l,j)=>{
+ let i=j+1,arr=data[i]||[];return '<section class="reportitem"><div class="spread"><h3>'+pad(i)+'　'+l[0]+'</h3><button data-to="'+i+'">실습 열기</button></div><small>과제　'+l[4]+'</small>'+(arr.length?arr.map((v,z)=>'<div class="pack"><button data-delete="'+i+'-'+z+'">삭제</button><b>'+pad(z+1)+'　'+(v.ok?'목표 달성':'관찰 중')+'</b>'+(v.state?'<button data-load="'+i+'-'+z+'">다시 실행</button>':'')+(v.before?'<p>비교 기준　'+e(v.before)+'</p>':'')+'<p>'+e(v.fact)+'</p><small>'+e(v.info)+'</small></div>').join(''):'<p>아직 기록한 결과가 없습니다.</p>')+'<p><b>해석 질문</b>　'+l[5]+'</p><p>'+e(notes[i]||'관찰 노트 미작성')+'</p><p><b>개념 확인</b>　'+e(quizline(i))+'</p></section>'}).join('')+'<button data-to="'+n+'" class="primary">실습으로 돌아가기</button>';
+ $('clearall').onclick=()=>{if(!confirm('이 브라우저에 저장된 1장 실습 결과, 이름, 개념 답안과 모든 노트를 삭제할까요? 삭제 후에는 복구할 수 없습니다.'))return;
+ for(const a of [notes,data,ref,answers])for(const k of Object.keys(a))delete a[k];who='';$('note').value='';store();menu();report();message('저장된 실습 기록과 노트를 모두 삭제했습니다.')};
+ $('who').oninput=()=>{who=$('who').value;store()};$('printReport').onclick=()=>window.print();
+ $('export').onclick=()=>{
+ const txtfile=['제1장 클라우드 기초 실습 기록',who,...L.slice(1).map((l,j)=>['',pad(j+1)+' '+l[0],l[4],...(data[j+1]||[]).map((v,z)=>[pad(z+1)+' '+(v.ok?'목표 달성':'관찰 중'),v.before?'비교 기준 '+v.before:'',v.fact,v.info].filter(Boolean).join('\n')),l[5],notes[j+1]||'노트 미작성','개념 확인 '+quizline(j+1)].join('\n'))].join('\n');
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\uFEFF'+txtfile],{type:'text/plain;charset=utf-8'}));a.download='Cloud_01_Results.txt';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),30000)
+ };window.scrollTo(0,0)
+}
+function cmd(k){
+ if(n===1){
+  if(k==='fixed')Object.assign(x,{policy:0,size:0,max:20,min:2,delay:0});
+  if(k==='quiet')x.hour=8;if(k==='peak')x.hour=10;
+ }
+ if(n===7&&k==='judge'){
+  if(x.decision!==[2,3,1][x.scene]){message('진단을 다시 확인하세요.');return}
+  x.mask|=1<<x.scene;message('사건 '+['A','B','C'][x.scene]+' 진단을 확인했습니다.')
+ }
+ if(n===8)x.step=k==='run'?11:k==='rewind'?0:Math.max(0,Math.min(11,x.step+(k==='prev'?-1:1)));
+ if(n == 9)Object.assign(x,k==='long'?{hours:24,days:0}:{hours:6,days:1});
+ if(n===10&&k==='bring'){
+  if(S[1].policy&&S[1].min>S[1].max)return message('01번 최소·최대 대수를 먼저 확인하세요.');
+  Object.assign(x,S[1],{plan:3});message('01번 실습 조건을 가져왔습니다.')
+ }
+ renderForm();compute()
+}
+$('view').addEventListener('click',ev=>{let f=ev.target.closest('[data-hr]');if(f&&n===1){x.hour=Number(f.dataset.hr);renderForm();compute()}});
+
+$('form').addEventListener('input',ev=>{
+ const f=ev.target,k=f.dataset.key;if(!k)return;
+ x[k]=f.type==='checkbox'?Number(f.checked):Number(f.value);
+ if(f.type==='range')txt('o'+k,nf(x[k])+f.dataset.unit);
+ if(n===7&&k==='decision')x.mask&=~(1<<x.scene);if(k==='scene'){x.decision=(x.mask&(1<<x.scene))?[2,3,1][x.scene]:0;renderForm()}if(k==='model'||k==='policy'&&n===1){renderForm()}
+ 
+ 
+ compute();
+});
+document.addEventListener('click',ev=>{
+ const b=ev.target.closest('button');if(!b)return;
+ const d=b.dataset;
+ if(d.to)go(d.to);else if(d.cmd)cmd(d.cmd);else if(d.act==='report')report();
+ if(d.load){let [a,b]=d.load.split('-').map(Number);S[a]={...data[a][b].state};delete ref[a];go(a);message('저장했던 실험 조건을 불러왔습니다.')}
+ if(d.delete&&confirm('선택한 관찰 기록 한 건을 삭제할까요?')){let [i,j]=d.delete.split('-');data[i].splice(+j,1);let y=scrollY;menu();store();report();window.scrollTo(0,y)}
+});
+$('nav').onclick=()=>document.body.classList.toggle(matchMedia('(max-width:1000px)').matches?'opened':'fold');
+$('cover').onclick=$('closemenu').onclick=()=>document.body.classList.remove('opened');
+$('mode').onclick=()=>{document.body.classList.toggle('night');txt('mode',document.body.classList.contains('night')?'밝게':'어둡게')};
+$('prev').onclick=()=>go(n-1);$('next').onclick=()=>n===10?report():go(n+1);
+$('note').oninput=ev=>{notes[n]=ev.target.value;store()};
+$('compare').onclick=()=>{ref[n]=present;compute();message('비교할 조건을 저장했습니다.')};
+$('clearcompare').onclick=()=>{delete ref[n];compute()};
+$('save').onclick=save;
+$('restart').onclick=()=>{S[n]={...L[n][7]};delete ref[n];go(n);message('조건을 초기화했습니다. 기록과 노트는 유지됩니다.')};
+document.addEventListener('keydown',ev=>{if(ev.key==='Escape')document.body.classList.remove('opened');if(ev.target.matches('input,select,textarea')||ev.ctrlKey||ev.altKey||ev.metaKey||!$('report').hidden)return;if(ev.key==='ArrowRight'&&n<10)go(n+1);if(ev.key==='ArrowLeft'&&n>1)go(n-1)});
+const fromHash=()=>go((/^#lab(10|[1-9])$/.exec(location.hash)||[])[1]||1);
+window.addEventListener('hashchange',fromHash);
+
+const checks01=[null,
+['8대 고정과 자동 확장으로 총 서버 사용 시간이 같은데 미처리 건수는 왜 다를까요?',['저장 비용이 달라서','신청이 몰린 시간에 확보한 용량이 달라서','네트워크가 자동으로 모든 요청을 보관해서'],1,'요청이 몰리는 시간에 맞춰 용량을 확보해야 합니다. 이 모형에서는 넘친 요청을 다음 시간에 이월하지 않습니다.'],
+['여러 학과가 같은 물리 자원에서 각자 필요한 가상 서버를 할당받습니다. 무엇을 보여 주나요?',['자원 풀링','대역폭 증가','사용량 측정'],0,'자원을 모아 여러 사용자에게 동적으로 할당합니다. 시간에 맞추어 용량을 바꾸는 속성은 탄력성입니다.'],
+['가상 머신 준비가 끝난 시각에 아직 배포를 마치지 못할 수 있는 이유는 무엇인가요?',['모든 검증을 생략했기 때문','원격 서버를 쓸 수 없기 때문','접근 승인과 앱 설치, 실행 검증이 남을 수 있기 때문'],2,'인프라 준비와 사용자가 실제로 쓸 수 있는 상태를 구분해야 합니다.'],
+['교내 시스템과 클라우드 A를 연동하고, 클라우드 B에서 익명 통계도 분석합니다. 어떤 구성인가요?',['단일 클라우드','하이브리드와 멀티 클라우드 특성을 함께 가짐','온프레미스만 사용'],1,'교내 시스템 연동과 여러 공급자 사용은 각각 서로 다른 분류 기준입니다.'],
+['대학이 직접 개발한 수강신청 코드를 그대로 실행하면서 운영체제 관리를 맡기려 합니다. 우선 검토할 모델은?',['PaaS','SaaS','IaaS'],0,'플랫폼이 실행 환경을 제공하는 PaaS를 먼저 검토합니다. 앱과 계정 권한은 계속 대학이 관리해야 합니다.'],
+['일반 웹 접속이 어려운 사람의 예약 기회를 직접 늘리는 방법은?',['고화질 영상만 배포','웹 서버 수만 증가','저용량 화면과 전화·창구, 접근성 지원'],2,'접근 가능 인원과 실제로 예약에 성공한 인원은 서로 다른 지표입니다.'],
+['확정된 내역이 복제본에서는 잠시 안 보이다가 8초 뒤 나타났습니다. 우선 확인할 항목은?',['데이터 내구성','복제 지연과 읽기 일관성','서비스 접속 중단'],1,'데이터가 사라진 경우와 최신 값이 아직 반영되지 않은 경우를 구별합니다.'],
+['이미 변환한 파일의 이벤트가 다시 도착했다면 어떻게 할까요?',['파일 식별자로 완료 여부 확인','모든 파일 삭제','무조건 한 번 더 변환'],0,'중복 이벤트 수신과 중복 처리의 효과는 다릅니다. 완료 이력을 확인하고 건너뛴 사건도 기록합니다.'],
+['월 예산 45만 원 중 80%에 알림을 설정했습니다. 예상되는 동작은?',['45만 원에서 모두 삭제','36만 원에서 자동 중지','36만 원에서 알림을 보내고 운영자가 조치'],2,'이 실습의 알림은 통지 기능입니다. 중지나 축소 작업은 별도 정책으로 정합니다.'],
+['경영진이 운영안 두 가지를 비교할 때 필요한 근거는?',['제품명과 설치 수','미처리 건수와 비용, 전환 전 검증 계획','서버 대수만 제시'],1,'학생이 경험할 변화와 예산, 실패 위험을 함께 검토해야 합니다.']];
+const presets01=[['8대 고정',0,8,0],['20대 고정',0,20,0],['미리 확장',1,20,0],['1시간 지연',1,20,1]];
+function preset01(i){let t=presets01[i];return {...L[1][7],policy:t[1],max:t[2],delay:t[3]}}
+function rapid01(){
+ if(n!==1){$('rapid').innerHTML='';return}
+ $('rapid').innerHTML='<section class="reveal1"><details><summary>운영안 4개 비교　·　고정 배치와 확장 시점</summary><p>같은 6시간 동안 요청 24,000건이 들어옵니다. 운영안을 눌러 아래 그래프와 처리율을 확인하세요.</p><div class="simtable"><table><thead><tr><th>조건 적용</th><th>오전 10시</th><th>미처리</th><th>처리율</th><th>비용</th></tr></thead><tbody>'+presets01.map((a,i)=>{let t=sim(preset01(i));return '<tr><td><button data-preset="'+i+'">'+a[0]+'</button></td><td>'+t.servers[2]+'대</td><td>'+nf(t.miss)+'건</td><td>'+t.rate.toFixed(1)+'%</td><td>'+nf(t.cost)+'원</td></tr>'}).join('')+'</tbody></table></div></details></section>';
+ $('rapid').querySelectorAll('button').forEach(b=>b.onclick=()=>{if(!err&&!ref[1])ref[1]=present;Object.assign(x,preset01(+b.dataset.preset));renderForm();compute();message('선택한 운영안을 적용했습니다.')})
+}
+function quiz01(){
+ let [q,opts,ok,info]=checks01[n],v=answers[n],cnt=checks01.slice(1).filter((a,i)=>a[2]===answers[i+1]).length;
+ $('quiz01').innerHTML='<div class="spread"><h2>개념 확인　'+pad(n)+'</h2><small>정답 '+cnt+' / 10</small></div><p>'+q+'</p><div class="pickrow">'+opts.map((t,i)=>'<button data-pick="'+i+'" aria-pressed="'+(i===v)+'" class="'+(v===i?'primary':'')+'">'+'①②③'[i]+'　'+t+'</button>').join('')+'</div><p aria-live="polite" id="feedback01">'+(v===undefined?'':(v===ok?'정답입니다. ':'조건을 다시 확인하세요. ')+info)+'</p>';
+ $('quiz01').querySelectorAll('button').forEach(b=>b.onclick=()=>{answers[n]=+b.dataset.pick;store();quiz01();$('quiz01').querySelector('[aria-pressed="true"]').focus({preventScroll:true})})
+}
+function quizline(i){
+ let [q,opts,ok,info]=checks01[i],a=answers[i];
+ return q+'　'+(a===undefined?'미응답':(a===ok?'정답':'복습 필요')+' · '+opts[a]+' — '+info)
+}
+
+let resume=false;
+window.addEventListener('beforeprint',()=>{resume=$('report').hidden;if(resume)report()});
+window.addEventListener('afterprint',()=>{if(resume)go(n);resume=false});fromHash()
+</script></body></html>
